@@ -83,7 +83,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--ink);
-  font: 700 14px var(--font-figtree), system-ui, sans-serif;
+  font: 700 .875rem var(--font-figtree), system-ui, sans-serif;
   box-shadow: var(--cardshadow);
   cursor: pointer;
   pointer-events: auto;
@@ -137,13 +137,13 @@
   text-align: center;
 
   b {
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 400;
   }
 
   span {
     color: var(--muted);
-    font-size: 15px;
+    font-size: .9375rem;
   }
 }
 
@@ -192,17 +192,17 @@
 
   small {
     color: var(--muted);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
   }
 
   h3 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
 
   p {
     color: var(--muted);
-    font-size: 15px;
+    font-size: .9375rem;
   }
 }
 
@@ -240,7 +240,7 @@
     border-radius: 999px;
     background: var(--surface);
     color: var(--ink);
-    font: 700 14px var(--font-figtree), system-ui, sans-serif;
+    font: 700 .875rem var(--font-figtree), system-ui, sans-serif;
     cursor: pointer;
     transition: border-color .3s, background-color .3s;
 
@@ -296,7 +296,7 @@
   animation: craftArrive .6s var(--ease) both;
 
   b {
-    font-size: 34px;
+    font-size: min(2.125rem, 12.75vw);
     font-weight: 400;
     line-height: 1.15;
   }
@@ -310,7 +310,7 @@
     padding: 5px 14px;
     border: 1px solid var(--tone);
     border-radius: 99px;
-    font-size: 12px;
+    font-size: .8125rem;
     font-weight: 700;
   }
 }
@@ -327,7 +327,7 @@
 .craftSymbol {
   margin-bottom: auto;
   padding-top: 36px;
-  font-size: clamp(96px, 11vw, 150px);
+  font-size: clamp(min(6rem, 36vw), 11vw, 9.375rem);
   line-height: 1;
   color: var(--tone);
   text-shadow: 0 0 50px color-mix(in srgb, var(--tone) 60%, transparent);
@@ -381,7 +381,7 @@
   span {
     position: relative;
     margin-top: 6px;
-    font-size: 30px;
+    font-size: 1.875rem;
     line-height: 1;
   }
 
@@ -390,7 +390,7 @@
     max-width: 100%;
     overflow: hidden;
     color: var(--muted);
-    font: 700 12px/1.25 var(--font-figtree), system-ui, sans-serif;
+    font: 700 .8125rem/1.25 var(--font-figtree), system-ui, sans-serif;
     text-overflow: ellipsis;
   }
 
@@ -531,13 +531,13 @@
   justify-content: center;
 
   span {
-    font-size: 56px;
+    font-size: min(3.5rem, 21vw);
     font-variant-numeric: tabular-nums;
   }
 
   small {
     color: var(--muted);
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
   }
 }
@@ -557,7 +557,7 @@
   gap: 18px;
 
   h2 {
-    font-size: clamp(32px, 4vw, 52px);
+    font-size: clamp(min(2rem, 12vw), 4vw, 3.25rem);
   }
 
   p {
@@ -583,7 +583,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .portraitHero {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -626,7 +626,7 @@
 }
 
 // On phones the orbit becomes a row of chips under the logo.
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .portraitStage {
     aspect-ratio: auto;
   }
@@ -655,7 +655,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .phasesRow {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -670,16 +670,16 @@
     padding: 10px 8px;
 
     span {
-      font-size: 24px;
+      font-size: 1.5rem;
     }
 
     small {
-      font-size: 11px;
+      font-size: .8125rem;
     }
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .craftGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

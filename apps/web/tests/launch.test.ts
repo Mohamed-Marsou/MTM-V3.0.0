@@ -1,4 +1,4 @@
-/** The release checks, the saved sky and the loading screen's numbers. */
+/** The release checks, the saved choices and the loading screen's numbers. */
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { ECLIPSE_MS, MARK } from "@/lib/eclipse";
@@ -6,6 +6,7 @@ import details from "@/config/contact.json";
 import { checkLaunch, mayBuild, siteAddress, withContactDetails } from "@/lib/launch";
 import { LOADER_CYCLE_MS, LOADER_LIMIT_MS, loaderFrames } from "@/lib/loader";
 import { isIndexable, pageMetadata, TITLE_LIMIT } from "@/lib/seo";
+import { prefsScript } from "@/lib/prefs";
 import { themeScript } from "@/lib/theme";
 
 const content = { samplePosts: 0, unansweredQuestions: 0 };
@@ -74,6 +75,15 @@ describe("going live", () => {
   });
 });
 
+describe("what waits for the owner", () => {
+  it("names placeholder quotes and a missing CV without stopping the build", () => {
+    const report = checkLaunch(ready, { ...content, sampleQuotes: 3, hasCv: false });
+    expect(report.notes.join(" ")).toContain("3 quotes on the home page are placeholders");
+    expect(report.notes.join(" ")).toContain("cv.pdf");
+    expect(mayBuild(ready, report, true)).toBe(true);
+  });
+});
+
 describe("search engines", () => {
   it("are let in only on the real site", () => {
     expect(isIndexable({})).toBe(false);
@@ -90,64 +100,119 @@ describe("search engines", () => {
   });
 });
 
-/** Runs the head script in a pretend browser. */
-function visit({ stored, blocked }: { stored?: string; blocked?: boolean }) {
-  const values = new Map<string, string>(stored ? [["mtm-theme", stored]] : []);
+/** Runs the head scripts in a pretend browser. */
+function visit({ stored = {}, blocked, light }: { stored?: Record<string, string>; blocked?: boolean; light?: boolean } = {}) {
+  const values = new Map<string, string>(Object.entries(stored));
   const attributes = new Map<string, string>([["data-theme", "dark"]]);
-  const listeners = new Map<string, (event: object) => void>();
+  const listeners = new Map<string, ((event: object) => void)[]>();
+  const listen = (type: string, listener: (event: object) => void) => void listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+  const device = { matches: Boolean(light), addEventListener: (_: string, listener: (event: object) => void) => listen("device", listener) };
   const document = {
     documentElement: {
       getAttribute: (name: string) => attributes.get(name) ?? null,
       setAttribute: (name: string, value: string) => void attributes.set(name, value),
+      removeAttribute: (name: string) => void attributes.delete(name),
     },
+  };
+  const guard = () => {
+    if (blocked) throw new Error("blocked");
   };
   const localStorage = {
     getItem: (key: string) => {
-      if (blocked) throw new Error("blocked");
+      guard();
       return values.get(key) ?? null;
     },
-    setItem: (key: string, value: string) => void values.set(key, value),
+    setItem: (key: string, value: string) => void (guard(), values.set(key, value)),
+    removeItem: (key: string) => void (guard(), values.delete(key)),
   };
-  runInNewContext(themeScript, {
-    document,
-    localStorage,
-    Event,
-    dispatchEvent: () => true,
-    addEventListener: (type: string, listener: (event: object) => void) => void listeners.set(type, listener),
-  });
-  return { theme: () => attributes.get("data-theme"), saved: () => values.get("mtm-theme"), fire: (type: string, event: object) => listeners.get(type)?.(event), values };
+  const matchMedia = () => device;
+  for (const script of [themeScript, prefsScript]) {
+    runInNewContext(script, { document, localStorage, Event, matchMedia, window: { matchMedia }, dispatchEvent: () => true, addEventListener: listen });
+  }
+  return {
+    theme: () => attributes.get("data-theme"),
+    attribute: (name: string) => attributes.get(name),
+    saved: (key = "mtm-sky") => values.get(key),
+    fire: (type: string, event: object = {}) => listeners.get(type)?.forEach((listener) => listener(event)),
+    setDevice: (isLight: boolean) => {
+      device.matches = isLight;
+      listeners.get("device")?.forEach((listener) => listener({}));
+    },
+    values,
+  };
 }
 
-describe("the saved sky", () => {
-  it("is dark on a first visit, and saved", () => {
-    const page = visit({});
+describe("the sky", () => {
+  it("follows the device on a first visit, and saves nothing", () => {
+    expect(visit().theme()).toBe("dark");
+    const page = visit({ light: true });
+    expect(page.theme()).toBe("light");
+    expect(page.saved()).toBeUndefined();
+    page.setDevice(false);
     expect(page.theme()).toBe("dark");
-    expect(page.saved()).toBe("dark");
   });
 
-  it("keeps a saved choice", () => {
-    expect(visit({ stored: "light" }).theme()).toBe("light");
+  it("keeps a saved choice over the device", () => {
+    const page = visit({ stored: { "mtm-sky": "dark" }, light: true });
+    expect(page.theme()).toBe("dark");
+    page.setDevice(true);
+    expect(page.theme()).toBe("dark");
   });
 
-  it("repairs a broken value", () => {
-    const page = visit({ stored: "blue" });
-    expect(page.theme()).toBe("dark");
-    expect(page.saved()).toBe("dark");
+  it("ignores a broken value", () => {
+    expect(visit({ stored: { "mtm-sky": "blue" }, light: true }).theme()).toBe("light");
+  });
+
+  it("carries over only a light choice from the first version", () => {
+    const chosen = visit({ stored: { "mtm-theme": "light" } });
+    expect(chosen.theme()).toBe("light");
+    expect(chosen.saved()).toBe("light");
+    expect(chosen.saved("mtm-theme")).toBeUndefined();
+    // That version saved "dark" by itself, so it says nothing about the visitor.
+    const automatic = visit({ stored: { "mtm-theme": "dark" }, light: true });
+    expect(automatic.theme()).toBe("light");
+    expect(automatic.saved()).toBeUndefined();
   });
 
   it("works with storage blocked", () => {
-    expect(visit({ blocked: true }).theme()).toBe("dark");
+    expect(visit({ blocked: true, light: true }).theme()).toBe("light");
   });
 
   it("follows another tab and the back button", () => {
-    const page = visit({});
-    page.fire("storage", { key: "mtm-theme", newValue: "light" });
+    const page = visit();
+    page.fire("storage", { key: "mtm-sky", newValue: "light" });
     expect(page.theme()).toBe("light");
     page.fire("storage", { key: "other", newValue: "dark" });
     expect(page.theme()).toBe("light");
-    page.values.set("mtm-theme", "dark");
+    page.values.set("mtm-sky", "dark");
     page.fire("pageshow", { persisted: true });
     expect(page.theme()).toBe("dark");
+  });
+});
+
+describe("the saved display choices", () => {
+  it("are off until chosen", () => {
+    const page = visit();
+    expect(page.attribute("data-motion")).toBeUndefined();
+    expect(page.attribute("data-pointer")).toBeUndefined();
+  });
+
+  it("apply before the page is drawn", () => {
+    const page = visit({ stored: { "mtm-motion": "paused", "mtm-pointer": "system" } });
+    expect(page.attribute("data-motion")).toBe("paused");
+    expect(page.attribute("data-pointer")).toBe("system");
+  });
+
+  it("follow another tab", () => {
+    const page = visit();
+    page.fire("storage", { key: "mtm-motion", newValue: "paused" });
+    expect(page.attribute("data-motion")).toBe("paused");
+    page.fire("storage", { key: "mtm-motion", newValue: null });
+    expect(page.attribute("data-motion")).toBeUndefined();
+  });
+
+  it("do nothing harmful with storage blocked", () => {
+    expect(visit({ blocked: true }).attribute("data-motion")).toBeUndefined();
   });
 });
 

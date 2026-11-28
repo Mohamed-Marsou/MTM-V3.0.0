@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "@/lib/motion";
+import { motionOff } from "@/lib/motion";
+import { isSwitchedOff, PLAIN_POINTER_QUERY, subscribePrefs } from "@/lib/prefs";
 
 /** A click keeps the ring large at least this long, so a quick one is still seen. */
 const PRESS_MIN_MS = 170;
@@ -41,7 +42,8 @@ const isTypingTarget = (target: EventTarget | null) =>
 
 /**
  * For a mouse or pen: the cursor, the page glow, magnetic buttons, card tilt and
- * hero parallax. A click makes the cursor's ring swell and settle back.
+ * hero parallax. A click makes the cursor's ring swell and settle back. The
+ * device keeps its own cursor when the visitor chooses it, and in high contrast.
  */
 export default function PointerEffects() {
   const spotRef = useRef<HTMLDivElement>(null);
@@ -59,6 +61,8 @@ export default function PointerEffects() {
     if (!spot || !cursor) return;
 
     const root = document.documentElement;
+    const plain = window.matchMedia(PLAIN_POINTER_QUERY);
+    const ownCursor = () => plain.matches || isSwitchedOff("pointer");
     const active = new Map<string, HTMLElement>();
     let pressedAt = 0;
     let releaseTimer = 0;
@@ -93,10 +97,10 @@ export default function PointerEffects() {
       const kind = !hit
         ? ""
         : (hit.getAttribute("data-cursor-kind") ?? (hit.matches("input:not([type=checkbox]), textarea") ? "text" : "link"));
-      root.setAttribute("data-cursor-on", "");
+      root.toggleAttribute("data-cursor-on", !ownCursor());
       root.setAttribute("data-cursor", kind);
 
-      if (prefersReducedMotion()) return;
+      if (motionOff()) return;
       for (const { selector } of REACTIONS) {
         const element = target?.closest<HTMLElement>(selector) ?? null;
         if (active.get(selector) !== element) release(selector);
@@ -117,7 +121,7 @@ export default function PointerEffects() {
         return;
       }
       follow(event);
-      if (event.button !== 0 || isTypingTarget(event.target) || prefersReducedMotion()) return;
+      if (event.button !== 0 || isTypingTarget(event.target) || ownCursor() || motionOff()) return;
       window.clearTimeout(releaseTimer);
       pressedAt = event.timeStamp;
       cursor.classList.add("press");
@@ -131,6 +135,17 @@ export default function PointerEffects() {
       releaseTimer = window.setTimeout(() => cursor.classList.remove("press"), wait);
     };
 
+    // A new choice applies at once, without waiting for the pointer to move.
+    const changed = () => {
+      if (ownCursor()) {
+        root.removeAttribute("data-cursor-on");
+        unpress();
+      }
+      if (motionOff()) REACTIONS.forEach(({ selector }) => release(selector));
+    };
+
+    const unfollow = subscribePrefs(changed);
+    plain.addEventListener("change", changed);
     const passive = { passive: true } as const;
     window.addEventListener("pointermove", move, passive);
     window.addEventListener("pointerdown", down, passive);
@@ -139,6 +154,8 @@ export default function PointerEffects() {
     window.addEventListener("blur", unpress);
     root.addEventListener("mouseleave", hide);
     return () => {
+      unfollow();
+      plain.removeEventListener("change", changed);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);

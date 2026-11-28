@@ -117,11 +117,38 @@ Your name, job title and site description are in
 | `/blog/<post>/` | One post |
 | `/blog/feed.xml` | RSS feed |
 | `/contact/` | The letter studio, direct channels and both local times |
+| `/cv/` | The CV, to read, print or download |
 | `/privacy/` | What the site does with information |
+| `/accessibility/` | What visitors can adjust, the known limits and how to report a problem |
 | `/thank-you/` | After a note is sent (hidden from search engines) |
 | any other | The 404 page |
 
-`sitemap.xml`, `robots.txt` and `manifest.webmanifest` are generated.
+`sitemap.xml`, `robots.txt`, `manifest.webmanifest` and
+`.well-known/security.txt` are generated.
+
+## Your CV
+
+Save your CV as `apps/web/public/cv/cv.pdf` (under 2 MB) and build again, or push.
+The footer's CV icon and the button on `/cv/` start downloading it; until then
+both say it is coming. The words on the page come from
+`apps/web/src/content/cv.json` (profile, experience, education, languages; an
+empty list is not shown), the projects and the About page's craft table.
+
+## What visitors can adjust
+
+| Choice | Where | Kept in the browser as |
+| --- | --- | --- |
+| Day, night or the device's setting | Navigation bar, footer | `mtm-sky` |
+| Pause motion | Navigation bar, footer, `/accessibility/` | `mtm-motion` |
+| The sun pointer or the device's own | Footer, `/accessibility/` | `mtm-pointer` |
+
+A first visit follows the device. The device's reduced motion, high contrast and
+"more contrast" settings are honoured, text follows the browser's text size, and
+pages print without decoration. The opening animation plays once per browser.
+
+New styles: write text sizes in `rem` (13px, `.8125rem`, is the smallest for real
+content) and width breakpoints in `em`. Anything that moves by itself must stop
+for `lib/motion.ts` (`motionOff()`); CSS animations already do.
 
 ## How the contact form behaves
 
@@ -188,6 +215,8 @@ so touch screens never get stuck hovering.
 | `content/posts.json` | Blog posts |
 | `content/services.json` | The four packs, goals, the free design offer, stops and payment plan |
 | `content/faq.json` | Questions and answers |
+| `content/quotes.json` | The quotes on the home page |
+| `content/cv.json` | The words of the CV page |
 | `content/about.ts` | The About page's skills, phases and craft table |
 
 The shapes are defined in `packages/shared/src/content.ts` and checked on every
@@ -196,6 +225,9 @@ build, so a mistake stops the build with the name of the field.
 - A post with `"sample": true` is labelled as a sample and hidden from search
   engines. Set it to `false` once the text is yours.
 - A question whose answer is `null` is not shown.
+- A quote with `"sample": true` is labelled "Sample quote". The three that ship
+  are placeholders: replace them with real words you have permission to publish,
+  or empty the list to hide the section.
 - Every statement should only claim what you deliver.
 
 ### The logo
@@ -203,7 +235,8 @@ build, so a mistake stops the build with the name of the field.
 The mark is drawn in `components/ui/Logo.tsx`, with its geometry and animation in
 `lib/eclipse.ts`. The home page draws it in 3D (`lib/mark3d`): visitors can drag
 the sun and turn the ring, and the flat drawing stays where 3D is unavailable.
-The loading screen uses the mark alone; `NEXT_PUBLIC_SITE_LOADER=off` removes it.
+The loading screen uses the mark alone and plays once per browser;
+`NEXT_PUBLIC_SITE_LOADER=off` removes it.
 After changing the mark, update `app/icon.svg` and run `npm run brand`.
 
 ### The letter animations
@@ -215,12 +248,13 @@ After changing the mark, update `app/icon.svg` and run `npm run brand`.
   (`components/effects/ContactTransition.tsx`, geometry in `lib/unzip.ts`).
   Remove `<ContactTransition />` from `app/layout.tsx` to switch it off.
 
-Both are skipped for visitors who ask their device for less motion.
+Both are skipped when motion is off.
 
 ### Pictures
 
 Pictures that ship are WebP, apart from the few icons that phones and browsers
-require as PNG or ICO. Project pictures live in `apps/web/public/work/<project>`
+require as PNG or ICO, and the share cards in `public/og`, which are JPEG because
+some apps that preview links do not show WebP. Project pictures live in `apps/web/public/work/<project>`
 in several widths; `npm run images -w @mtm/web -- <folder> <project>` makes them
 from your originals (the file names are listed in the script). Add the source and licence of anything new to
 [CREDITS.md](CREDITS.md). The project covers are drawn and animated in code.
@@ -232,6 +266,7 @@ from your originals (the file names are listed in the script). Add the source an
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Putting the site on Vercel |
 | [docs/SECURITY.md](docs/SECURITY.md) | What protects the site, and what a back end must add |
 | [docs/TESTING.md](docs/TESTING.md) | What is tested, on which screens |
+| [docs/MONITORING.md](docs/MONITORING.md) | Automatic checks, uptime, visit and speed data, search consoles |
 | [apps/api/README.md](apps/api/README.md) | Connecting a back end |
 
 ## If something goes wrong

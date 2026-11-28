@@ -1,21 +1,12 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useMotionOff } from "@/components/theme/usePrefs";
 import { countdown, HOLD_SECONDS } from "@/lib/demos";
 
-function subscribeMotion(onChange: () => void) {
-  const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-/** The little bus drives the route. With reduced motion it waits at a stop. */
+/** The little bus drives the route. With motion off it waits at a stop. */
 export function RouteBus() {
-  const still = useSyncExternalStore(
-    subscribeMotion,
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    () => false,
-  );
+  const still = useMotionOff();
   return (
     <g className="csBus" transform={still ? "translate(130 30)" : undefined}>
       <rect x="-11" y="-9" width="22" height="14" />
@@ -32,12 +23,14 @@ export function RouteBus() {
   );
 }
 
-/** The ticket on the cover keeps counting down. */
+/** The ticket on the cover keeps counting down, unless motion is off. */
 export function TicketClock() {
   const [left, setLeft] = useState(HOLD_SECONDS - 48);
+  const still = useMotionOff();
   useEffect(() => {
+    if (still) return;
     const timer = window.setInterval(() => setLeft((value) => value - 1), 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [still]);
   return <b>{countdown(left)}</b>;
 }

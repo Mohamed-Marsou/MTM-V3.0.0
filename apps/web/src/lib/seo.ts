@@ -2,11 +2,25 @@ import type { Metadata } from "next";
 import { contactConfig, FEED_PATH, pages, site } from "@/config/site";
 import { serviceAnchor } from "./anchors";
 
-export type SocialImage = "home" | "about" | "work" | "case-study" | "services" | "faq" | "blog" | "contact" | "privacy";
+export type SocialImage =
+  | "home"
+  | "about"
+  | "work"
+  | "case-study"
+  | "services"
+  | "faq"
+  | "blog"
+  | "contact"
+  | "cv"
+  | "privacy"
+  | "accessibility";
 
-/** The share cards in public/og, drawn by `npm run brand`. */
+/**
+ * The share cards in public/og, drawn by `npm run brand`. They are JPEG, the one
+ * exception to WebP: some apps that preview links do not show WebP.
+ */
 export function socialImage(name: SocialImage = "home") {
-  return { url: `/og/${name}.webp`, width: 1200, height: 630, alt: `${site.name}, designer and developer.` };
+  return { url: `/og/${name}.jpg`, width: 1200, height: 630, alt: `${site.name}, designer and developer.` };
 }
 
 /** True only for the real site: preview builds ask search engines to stay away. */

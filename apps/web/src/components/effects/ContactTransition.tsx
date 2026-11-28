@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import Logo from "@/components/ui/Logo";
 import { pages } from "@/config/site";
 import { animate } from "@/lib/flight";
-import { prefersReducedMotion } from "@/lib/motion";
+import { motionOff } from "@/lib/motion";
 import { contactTarget, crossingPath, UNZIP_MS, zipFrame, type Point } from "@/lib/unzip";
 import "@/styles/sections/_unzip.scss";
 
@@ -117,7 +117,7 @@ export default function ContactTransition() {
     // Caught on the way down, before the link starts its own navigation.
     const onClick = (event: MouseEvent) => {
       const target = contactTarget(event, window.location, pages.contact.href);
-      if (!target || prefersReducedMotion()) return;
+      if (!target || motionOff()) return;
       event.preventDefault();
       router.prefetch(target);
       setHref((current) => current ?? target);

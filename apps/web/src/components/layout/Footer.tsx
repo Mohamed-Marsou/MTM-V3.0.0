@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SocialDock from "@/components/layout/SocialDock";
-import SkySwitch from "@/components/theme/SkySwitch";
+import DisplaySettings from "@/components/theme/DisplaySettings";
 import Clock from "@/components/ui/Clock";
 import Icon from "@/components/ui/Icon";
 import { contactConfig, navLinks, pages, site } from "@/config/site";
@@ -23,7 +23,7 @@ export default function Footer() {
 
         <nav className="col" aria-label="Footer">
           <span>Explore</span>
-          {[...navLinks, pages.contact].map((link) => (
+          {[...navLinks, pages.contact, pages.cv].map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
@@ -46,8 +46,7 @@ export default function Footer() {
               ))}
             </>
           )}
-          <span className={channels.length > 0 ? "skyLabel" : undefined}>Choose your sky</span>
-          <SkySwitch />
+          <DisplaySettings />
         </div>
 
         <div className="badgeBox">
@@ -77,9 +76,13 @@ export default function Footer() {
         <span>
           <Clock /> in {site.location}
         </span>
-        <Link className="footLink" href={pages.privacy.href}>
-          {pages.privacy.label}
-        </Link>
+        <span className="footLinks">
+          {[pages.accessibility, pages.privacy].map((page) => (
+            <Link key={page.href} className="footLink" href={page.href}>
+              {page.label}
+            </Link>
+          ))}
+        </span>
       </div>
       <div className="horizonWrap" aria-hidden="true">
         <div className="horizon">

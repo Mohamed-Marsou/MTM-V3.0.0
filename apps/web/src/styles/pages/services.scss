@@ -23,20 +23,20 @@
 .freeRun { fill: none; stroke: #ff9e6b; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; animation: freeRun 6s cubic-bezier(.6, 0, .3, 1) infinite; }
 .freeHand { position: absolute; inset: 7%; animation: spin 6s cubic-bezier(.6, 0, .3, 1) infinite; }
 .freeHand i { position: absolute; left: 50%; top: -9px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #ff9e6b; box-shadow: 0 0 22px 6px rgba(255, 158, 107, .6); }
-.freeClock b { font-size: 86px; line-height: 1; }
-.freeClock small { font-size: 14px; font-weight: 700; color: #b4b6c8; }
+.freeClock b { font-size: min(5.375rem, 32.25vw); line-height: 1; }
+.freeClock small { font-size: .875rem; font-weight: 700; color: #b4b6c8; }
 @keyframes freeRun { 0% { stroke-dashoffset: 1; } 80%, 100% { stroke-dashoffset: 0; } }
 .freeText { display: flex; flex-direction: column; gap: 18px; }
 .freeSteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 6px 0; padding: 0; list-style: none; }
 .freeSteps li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; }
-.freeSteps small { font-size: 12px; font-weight: 700; color: #ff9e6b; }
-.freeSteps span { font-size: 14px; color: var(--muted); }
-.freeNote { font-size: 13px; color: var(--muted); }
+.freeSteps small { font-size: .8125rem; font-weight: 700; color: #ff9e6b; }
+.freeSteps span { font-size: .875rem; color: var(--muted); }
+.freeNote { font-size: .8125rem; color: var(--muted); }
 .freeNote a { display: inline-block; padding: 12px 0; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Goals and packs ---------- */
 .svGoals { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-.svGoal { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 700 14px var(--font-figtree), system-ui, sans-serif; cursor: pointer; transition: translate .45s var(--ease), border-color .35s, box-shadow .35s; }
+.svGoal { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 700 .875rem var(--font-figtree), system-ui, sans-serif; cursor: pointer; transition: translate .45s var(--ease), border-color .35s, box-shadow .35s; }
 @media (hover: hover) { .svGoal:hover { translate: 0 -3px; border-color: var(--ember); } }
 .svGoal[aria-pressed="true"] { border-color: var(--ember); background: linear-gradient(135deg, color-mix(in srgb, var(--glowA) 28%, var(--surface)), color-mix(in srgb, var(--glowB) 28%, var(--surface))); box-shadow: 0 14px 34px color-mix(in srgb, var(--glowA) 26%, transparent); }
 .svGoal svg { color: var(--muted); transition: rotate .5s var(--ease), color .3s; }
@@ -47,16 +47,16 @@
 .packCard.featured { border-color: color-mix(in srgb, var(--ember) 60%, var(--line)); }
 @media (hover: hover) { .packCard:hover { translate: 0 -6px; } }
 .packText { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 12px 14px 10px; }
-.packName { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 700; }
+.packName { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: .8125rem; font-weight: 700; }
 .packName span { color: var(--muted); }
-.packName b { font-size: 15px; }
+.packName b { font-size: .9375rem; }
 .packName .packBadge { margin-left: auto; padding: 4px 12px; border-radius: 99px; background: var(--ember); -webkit-background-clip: border-box; background-clip: border-box; color: var(--on-ember); font-weight: 700; }
-.packText h3 { font-size: 34px; line-height: 1.12; }
+.packText h3 { font-size: min(2.125rem, 12.75vw); line-height: 1.12; }
 .packLead, .packFit { color: var(--muted); }
-.packText ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 4px 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; }
+.packText ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 4px 0; padding: 0; list-style: none; font-size: .875rem; font-weight: 600; }
 .packText li { display: flex; gap: 10px; align-items: baseline; }
 .packText li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--ember), var(--peri)); translate: 0 -1px; }
-.packFit { font-size: 14px; }
+.packFit { font-size: .875rem; }
 .packFit b { color: var(--ink); }
 .packText .btn { margin-top: auto; align-self: flex-start; }
 /* The others step back, but their words stay readable. */
@@ -92,7 +92,7 @@
 
 #packs, #free-design { scroll-margin-top: 80px; }
 .svBar { position: sticky; z-index: 5; bottom: calc(16px + env(safe-area-inset-bottom)); align-self: center; display: flex; align-items: center; gap: 24px; width: min(720px, 100%); padding: 14px 14px 14px 28px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--cardshadow); animation: fade .5s var(--ease) both; }
-.svBar p { flex: 1; font-size: 15px; color: var(--muted); }
+.svBar p { flex: 1; font-size: .9375rem; color: var(--muted); }
 .svBar b { color: var(--ink); }
 
 /* ---------- Flight path ---------- */
@@ -101,44 +101,44 @@
 .svMap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .svMap path { fill: none; stroke: color-mix(in srgb, var(--peri) 55%, transparent); stroke-width: 2; stroke-dasharray: 4 9; vector-effect: non-scaling-stroke; animation: dash 3s linear infinite; }
 .svComet { position: absolute; left: var(--cx, 6%); top: var(--cy, 70%); width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ember) 70%, transparent); box-shadow: 0 0 40px color-mix(in srgb, var(--glowA) 55%, transparent); transition: left .9s var(--ease), top .9s var(--ease); }
-.svStop { position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 88px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 700 15px var(--font-figtree), system-ui, sans-serif; cursor: pointer; translate: -50% -11px; transition: color .3s; }
+.svStop { position: absolute; left: var(--x); top: var(--y); display: flex; flex-direction: column; align-items: center; gap: 22px; min-width: 88px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 700 .9375rem var(--font-figtree), system-ui, sans-serif; cursor: pointer; translate: -50% -11px; transition: color .3s; }
 .svStop span { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 2px solid var(--peri); transition: background-color .35s, border-color .35s, scale .35s var(--ease); }
 .svStop[aria-selected="true"] { color: var(--ink); }
 .svStop[aria-selected="true"] span { background: var(--ember); border-color: var(--ember); scale: 1.15; }
 @media (hover: hover) { .svStop:hover { color: var(--ink); } .svStop:hover span { scale: 1.25; } }
 .svDetail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 32px; border-top: 1px solid var(--line); }
 .svDetail > div:first-child { display: flex; flex-direction: column; gap: 10px; animation: fade .5s var(--ease) both; }
-.svDetail h3 { font-size: 40px; }
+.svDetail h3 { font-size: min(2.5rem, 15vw); }
 .svDetail p { color: var(--muted); }
 .svTicket { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px 32px; border-radius: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--glowA) 24%, var(--surface2)), color-mix(in srgb, var(--glowB) 24%, var(--surface2))); mask: radial-gradient(12px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(12px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; animation: fade .6s var(--ease) both; }
-.svTicket small { font-size: 13px; font-weight: 700; color: var(--ink); }
-.svTicket b { font-size: 28px; font-weight: 400; line-height: 1.25; }
+.svTicket small { font-size: .8125rem; font-weight: 700; color: var(--ink); }
+.svTicket b { font-size: 1.75rem; font-weight: 400; line-height: 1.25; }
 
 /* ---------- In every pack ---------- */
 .inc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .inc li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 6px 16px; padding: 22px; }
 .inc .capIcon { grid-row: span 2; }
-.inc h3 { font-size: 20px; align-self: center; }
-.inc p { color: var(--muted); font-size: 14px; }
+.inc h3 { font-size: 1.25rem; align-self: center; }
+.inc p { color: var(--muted); font-size: .875rem; }
 
 /* ---------- Payment plan ---------- */
 .pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .pay li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 8px 16px; padding: 28px; }
-.pay b { font-size: 72px; line-height: 1; }
-.pay h3 { grid-column: 1 / -1; font-size: 18px; }
-.pay p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+.pay b { font-size: min(4.5rem, 27vw); line-height: 1; }
+.pay h3 { grid-column: 1 / -1; font-size: 1.125rem; }
+.pay p { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; }
 .payMoon { grid-column: 2; grid-row: 1; align-self: center; width: 58px; height: 58px; border: 1px solid var(--line); border-radius: 50%; background: conic-gradient(var(--ember) 0, var(--peri) var(--paid), transparent var(--paid)); }
-.payNote { margin-top: 20px; color: var(--muted); font-size: 14px; text-align: center; }
+.payNote { margin-top: 20px; color: var(--muted); font-size: .875rem; text-align: center; }
 
 .svFaq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .svFaqHead { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .svHero { grid-template-columns: minmax(0, 1fr); }
   .svThread { justify-self: center; max-width: 420px; }
   .free { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 32px 22px; }
   .freeClock { max-width: 200px; }
-  .freeClock b { font-size: 60px; }
+  .freeClock b { font-size: min(3.75rem, 22.5vw); }
   .freeSteps { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .packText ul { grid-template-columns: minmax(0, 1fr); }
   .inc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -157,35 +157,35 @@
 }
 
 /* Phones show one pack at a time, chosen with the tabs, so nothing is crowded. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   /* Two columns, so every goal is in view without crowding. */
   .svGoals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
-  .svGoal { gap: 8px; min-width: 0; padding: 6px 12px; border-radius: 18px; font-size: 13px; line-height: 1.3; text-align: left; }
+  .svGoal { gap: 8px; min-width: 0; padding: 6px 12px; border-radius: 18px; font-size: .8125rem; line-height: 1.3; text-align: left; }
   .svGoal svg { flex: none; }
   .packTabs { position: sticky; z-index: 6; top: 86px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 14px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .packTabs button { position: relative; min-height: 44px; min-width: 0; padding: 0 2px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 13px var(--font-figtree), system-ui, sans-serif; cursor: pointer; }
+  .packTabs button { position: relative; min-height: 44px; min-width: 0; padding: 0 2px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 .8125rem var(--font-figtree), system-ui, sans-serif; cursor: pointer; }
   .packTabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .packTabs button.match::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--ember); }
   .packs { grid-template-columns: minmax(0, 1fr); gap: 0; }
   /* Hidden cards keep their place at the top, so links can still reach them. */
   .packCard:not(.shown) { position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; padding-block: 0; border-width: 0; }
   .packCard.shown { animation: fade .45s var(--ease) both; }
-  .packText h3 { font-size: 28px; }
+  .packText h3 { font-size: 1.75rem; }
   .packText .btn { align-self: stretch; justify-content: center; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .inc li { grid-template-columns: minmax(0, 1fr); justify-items: start; padding: 16px; }
   .inc .capIcon { grid-row: auto; }
-  .inc h3 { font-size: 17px; }
-  .inc p { font-size: 13px; }
+  .inc h3 { font-size: 1.0625rem; }
+  .inc p { font-size: .8125rem; }
   .pay li { padding: 20px; }
-  .pay b { font-size: 52px; }
+  .pay b { font-size: min(3.25rem, 19.5vw); }
   .svArtDesign { gap: 16px; } .svArtDesign b { font-size: 60px; } .svArtDesign .sw i { width: 28px; height: 28px; margin-left: -12px; } .svArtDesign .pills i { width: 56px; height: 24px; }
   .svArtStore { padding: 18px 16px; gap: 10px; }
   .svArtLaunch { padding: 16px; gap: 8px; } .svArtLaunch span { padding: 0 12px; }
-  .svTicket { padding: 20px 26px; } .svTicket b { font-size: 22px; }
+  .svTicket { padding: 20px 26px; } .svTicket b { font-size: 1.375rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .svArtDesign .pills { display: none; }
 }

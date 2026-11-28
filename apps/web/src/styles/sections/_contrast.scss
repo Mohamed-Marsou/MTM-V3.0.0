@@ -1,0 +1,128 @@
+// For visitors who ask their device for stronger contrast.
+
+// Words painted with a gradient, which both modes below turn into solid colour.
+$gradient-words: "html em, html .csNo, html .ctNo, html .nfNumber > span, html .farewellTitle .farewellWord:last-child span";
+
+/* ---------- "More contrast": the same design, with stronger ink and edges ---------- */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #dcdde8;
+    --line: rgba(238, 237, 244, .55);
+    --ember: #ffbd99;
+    --peri: #c3ccff;
+    --glow: transparent;
+    --star: 0;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface2: #f4f4fa;
+    --ink: #000000;
+    --muted: #222138;
+    --line: rgba(0, 0, 0, .6);
+    --ember: #842c04;
+    --peri: #20259b;
+    --glow: transparent;
+  }
+
+  #{$gradient-words} {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ember);
+  }
+
+  // Nothing behind the words.
+  html .spot,
+  html .starfield {
+    display: none;
+  }
+
+  html[data-theme="light"] .site,
+  html[data-theme="light"] .footer {
+    background-image: none;
+  }
+
+  html .pill,
+  html .menuScrim {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html main p a,
+  html main li a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  html :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* ---------- High contrast (forced colours): the visitor's palette wins ---------- */
+@media (forced-colors: active) {
+  #{$gradient-words} {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
+
+  // Soft lights and glows only get in the way.
+  html .spot,
+  html .starfield,
+  html .horizonWrap,
+  html .bigMoon .glowDisc,
+  html .quote::after,
+  html .cvHalo {
+    display: none;
+  }
+
+  html .site,
+  html .footer {
+    background-image: none;
+  }
+
+  // The drawings are pictures: they keep their own colours, as a photograph would.
+  html :is(.cover, .csWindow, .csPhone, .csTicket, .svArt, .serp, .device, .hand, .vault, .envelope, .phase, .portraitArt, .cvPaper) {
+    forced-color-adjust: none;
+  }
+
+  // Choices shown only by a fill need the system's selection colours.
+  html :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-current="true"]):not(.star) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+
+    * {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+  }
+
+  // Lines and dots drawn with a background colour would vanish.
+  html :is(.burger i, .marquee .set i, .status i, .rail i, .progress, .capBar, .kicker::before, .st) {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  html .btn::before {
+    display: none;
+  }
+
+  html :is(button, [role="tab"]):disabled {
+    color: GrayText;
+  }
+
+  html :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible,
+  html .search:focus-within {
+    outline: 3px solid Highlight;
+  }
+
+  html .search input:focus-visible,
+  html div.sendScene:focus-visible {
+    outline: 0;
+  }
+}

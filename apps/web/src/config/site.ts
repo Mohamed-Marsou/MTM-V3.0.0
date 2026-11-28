@@ -5,6 +5,7 @@
  */
 import { FREE_DESIGN_ANCHOR } from "../lib/anchors";
 import details from "./contact.json";
+import codes from "./verification.json";
 
 const env = (value: string | undefined) => (value ?? "").trim();
 const or = (value: string | undefined, fallback: string) => env(value) || fallback;
@@ -46,8 +47,28 @@ export const contactConfig = {
 };
 
 export const features = {
-  /** The logo screen while the site loads. NEXT_PUBLIC_SITE_LOADER=off removes it. */
+  /** The logo screen on a first visit. NEXT_PUBLIC_SITE_LOADER=off removes it. */
   loader: env(process.env.NEXT_PUBLIC_SITE_LOADER).toLowerCase() !== "off",
+  /**
+   * Cookie-free visit counts and real speed measurements from the host (Vercel).
+   * next.config.ts turns this on for Vercel production builds.
+   */
+  analytics: env(process.env.NEXT_PUBLIC_ANALYTICS).toLowerCase() === "on",
+};
+
+/** Codes that prove to search engines the site is yours. Public by design. */
+export const verification = {
+  google: or(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION, codes.google),
+  bing: or(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION, codes.bing),
+};
+
+/**
+ * The downloadable CV. Put the file at public/cv/cv.pdf and build again:
+ * next.config.ts notices it. Until then the download says it is coming.
+ */
+export const cvFile = {
+  href: env(process.env.NEXT_PUBLIC_CV_FILE),
+  downloadName: "Mohamed-Taoufik-Marsou-CV.pdf",
 };
 
 /** One page per topic. */
@@ -58,7 +79,9 @@ export const pages = {
   blog: { label: "Blog", href: "/blog/" },
   faq: { label: "FAQ", href: "/faq/" },
   contact: { label: "Contact", href: "/contact/" },
+  cv: { label: "CV", href: "/cv/" },
   privacy: { label: "Privacy", href: "/privacy/" },
+  accessibility: { label: "Accessibility", href: "/accessibility/" },
 } as const;
 
 /** The free design offer, on the services page. */

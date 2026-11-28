@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { playEclipse } from "@/lib/eclipse";
-import { prefersReducedMotion } from "@/lib/motion";
+import { motionOff } from "@/lib/motion";
 
 /**
  * Plays the Eclipse animation on one mark. Asking again while it plays does not
- * restart it; only the newest follow-up runs when it ends. With reduced motion
- * the follow-up runs straight away.
+ * restart it; only the newest follow-up runs when it ends. With motion off the
+ * follow-up runs straight away.
  */
 export function useEclipse() {
   const mark = useRef<SVGSVGElement>(null);
@@ -23,7 +23,7 @@ export function useEclipse() {
       stop.current = null;
       followUp.current?.();
     };
-    if (!mark.current || prefersReducedMotion()) finish();
+    if (!mark.current || motionOff()) finish();
     else stop.current = playEclipse(mark.current, finish);
   }, []);
 

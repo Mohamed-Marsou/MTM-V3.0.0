@@ -19,7 +19,7 @@
 }
 
 .cover1 h3 {
-  font-size: clamp(34px, 4.2vw, 58px);
+  font-size: clamp(min(2.125rem, 12.75vw), 4.2vw, 3.625rem);
   transition: translate .6s var(--ease);
 }
 
@@ -114,7 +114,7 @@
 }
 
 .phasePost h3 {
-  font-size: 27px;
+  font-size: 1.6875rem;
   line-height: 1.18;
   transition: color .3s;
 }
@@ -127,7 +127,7 @@
 
 .phasePost p {
   color: var(--muted);
-  font-size: 15px;
+  font-size: .9375rem;
 }
 
 .p2 {
@@ -169,7 +169,7 @@
   box-shadow: 0 24px 70px rgba(132, 142, 255, .24);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .cover1 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -201,7 +201,7 @@
 }
 
 // The moon first, then its post.
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .cover1 .bigMoon {
     order: -1;
     display: block;

@@ -1,6 +1,6 @@
 // Runs before every build. Says what is missing before the site is ready for
 // visitors; a Vercel production build (or `npm run release`) stops on a gap.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
@@ -12,6 +12,7 @@ nextEnv.loadEnvConfig(root, false, { info: () => {}, error: console.error });
 const read = (file: string) => JSON.parse(readFileSync(join(root, "src", "content", file), "utf8"));
 const posts = read("posts.json") as { sample: boolean }[];
 const faq = read("faq.json") as { groups: { questions: { answer: string | null }[] }[] };
+const quotes = read("quotes.json") as { sample: boolean }[];
 // With an API as the source, its content is checked while the pages build.
 const fromFiles = (process.env.DATA_SOURCE ?? "json").trim() !== "api";
 
@@ -20,6 +21,8 @@ const details = JSON.parse(readFileSync(join(root, "src", "config", "contact.jso
 const report = checkLaunch(withContactDetails(process.env, details), {
   samplePosts: fromFiles ? posts.filter((post) => post.sample).length : 0,
   unansweredQuestions: fromFiles ? faq.groups.flatMap((group) => group.questions).filter((item) => !item.answer).length : 0,
+  sampleQuotes: fromFiles ? quotes.filter((quote) => quote.sample).length : 0,
+  hasCv: existsSync(join(root, "public", "cv", "cv.pdf")),
 });
 
 const list = (title: string, items: string[]) => {

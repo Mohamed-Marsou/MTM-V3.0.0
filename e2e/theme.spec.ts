@@ -1,18 +1,32 @@
 import { expect, isCompact, open, openMenu, test } from "./fixtures";
 
-const html = "html";
-const saved = () => localStorage.getItem("mtm-theme");
+test.use({ colorScheme: "dark" });
 
-test("a first visit is dark and saves it", async ({ page }) => {
+const html = "html";
+const saved = () => localStorage.getItem("mtm-sky");
+
+test("a first visit follows the device, and saves nothing", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
   await open(page, "/");
   await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(saved)).toBe("dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#f9f8fd");
+  await expect(page.locator("footer").getByRole("button", { name: "Auto" })).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(saved)).toBeNull();
 });
 
-test("dark stays the default even when the device prefers light", async ({ page }) => {
+test("a chosen sky outlasts the device setting, until Auto is chosen", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await open(page, "/about/");
+  const footer = page.locator("footer");
+  await footer.getByRole("button", { name: "Night" }).click();
+  await page.reload();
+  await open(page, "/about/");
   await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+  await footer.getByRole("button", { name: "Auto" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  expect(await page.evaluate(saved)).toBeNull();
 });
 
 test("switches, remembers across pages and reloads, and colours the browser bar", async ({ page }) => {
@@ -43,7 +57,7 @@ test("switches, remembers across pages and reloads, and colours the browser bar"
 
 test("a saved light sky is applied before the page is drawn", async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("mtm-theme", "light");
+    localStorage.setItem("mtm-sky", "light");
     // Records the theme the moment <body> appears, before the first paint.
     new MutationObserver((_, observer) => {
       if (!document.body) return;
@@ -55,11 +69,11 @@ test("a saved light sky is applied before the page is drawn", async ({ page }) =
   expect(await page.evaluate(() => (window as unknown as { first: string }).first)).toBe("light");
 });
 
-test("a broken saved value falls back to dark", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("mtm-theme", "purple"));
+test("a broken saved value falls back to the device", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("mtm-sky", "purple"));
+  await page.emulateMedia({ colorScheme: "light" });
   await open(page, "/");
-  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(saved)).toBe("dark");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
 });
 
 test("works when the browser blocks storage", async ({ page }) => {
@@ -69,6 +83,7 @@ test("works when the browser blocks storage", async ({ page }) => {
     };
     Object.defineProperty(window, "localStorage", { get: blocked });
   });
+  await page.emulateMedia({ colorScheme: "dark" });
   await open(page, "/");
   await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Switch to light mode" }).click();

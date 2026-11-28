@@ -1,0 +1,26 @@
+[
+  {
+    "id": "deverda-redesign",
+    "project": "deverda",
+    "text": "Placeholder: the client's words about the new store go here, in one or two sentences about what changed for them.",
+    "name": "Client name",
+    "role": "Role, company",
+    "sample": true
+  },
+  {
+    "id": "theo-booking",
+    "project": "theo-hartley-bus-tours",
+    "text": "Placeholder: what someone says about booking a seat, from the first tap to the confirmation.",
+    "name": "Client name",
+    "role": "Role, company",
+    "sample": true
+  },
+  {
+    "id": "halfway-orders",
+    "project": "halfway",
+    "text": "Placeholder: how the live order board feels during a busy hour, told by the person who runs it.",
+    "name": "Client name",
+    "role": "Role, company",
+    "sample": true
+  }
+]

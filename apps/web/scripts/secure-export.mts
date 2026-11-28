@@ -1,15 +1,18 @@
 // After the build: gives every page a content security policy that allows only
-// its own scripts, listed by hash. The headers in vercel.json add the rest.
+// its own scripts, listed by hash (the headers in vercel.json add the rest), and
+// writes /.well-known/security.txt.
 import { createHash } from "node:crypto";
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
 import { inlineScripts, policy, withPolicy } from "../src/lib/csp.ts";
+import { siteAddress } from "../src/lib/launch.ts";
+import { securityTxt } from "../src/lib/security-txt.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 nextEnv.loadEnvConfig(root, false, { info: () => {}, error: console.error });
-const details = JSON.parse(await readFile(join(root, "src", "config", "contact.json"), "utf8")) as { formEndpoint: string };
+const details = JSON.parse(await readFile(join(root, "src", "config", "contact.json"), "utf8")) as { email: string; formEndpoint: string };
 const setting = (name: string, fallback = "") => (process.env[name] ?? "").trim() || fallback;
 const originOf = (address: string) => (address && address.toLowerCase() !== "off" ? new URL(address).origin : "");
 // The only other places a page may send to.
@@ -32,3 +35,14 @@ for (const file of files) {
   await writeFile(file, withPolicy(html, policy(hashes, ...origins)));
 }
 console.log(`Added a script policy to ${files.length} pages.`);
+
+const security = securityTxt({
+  email: setting("NEXT_PUBLIC_CONTACT_EMAIL", details.email),
+  site: siteAddress(process.env),
+  now: new Date(),
+});
+if (security) {
+  await mkdir(join(root, "out", ".well-known"), { recursive: true });
+  await writeFile(join(root, "out", ".well-known", "security.txt"), security);
+  console.log("Wrote .well-known/security.txt.");
+}

@@ -21,5 +21,7 @@ export function apiSource(baseUrl: string, request: typeof fetch = fetch): Conte
     caseStudies: () => read("/content/case-studies"),
     services: () => read("/content/services"),
     faq: () => read("/content/faq"),
+    quotes: () => read("/content/quotes"),
+    cv: () => read("/content/cv"),
   };
 }

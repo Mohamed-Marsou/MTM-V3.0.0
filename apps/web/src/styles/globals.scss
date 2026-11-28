@@ -15,3 +15,6 @@
 @use "sections/light";
 @use "sections/motion";
 @use "app";
+// Last, so they win: high contrast, more contrast and paper.
+@use "sections/contrast";
+@use "sections/print";

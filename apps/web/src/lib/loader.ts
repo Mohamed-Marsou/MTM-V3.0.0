@@ -1,11 +1,14 @@
 /**
  * The logo screen shown while the site loads. A tiny script in <head> runs it, so
- * it starts before the rest of the code arrives. Without JavaScript, or with
- * reduced motion, it never appears.
+ * it starts before the rest of the code arrives. It is shown once per browser,
+ * and never without JavaScript, without storage to remember it, with reduced
+ * motion or with motion paused.
  */
 import { ECLIPSE_MS, eclipseFrame } from "./eclipse";
 
 export const LOADER_ID = "loader";
+/** Remembers that the screen has been shown. */
+export const LOADER_KEY = "mtm-loader";
 /** One eclipse of the mark, then a short rest. */
 export const LOADER_CYCLE_MS = ECLIPSE_MS + 140;
 /** How long the screen takes to fade away. Matches the transition in the styles. */
@@ -31,7 +34,8 @@ export function loaderFrames(): number[][] {
  */
 export function loaderScript(): string {
   return `(function(f){var d=document.documentElement;
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(d.getAttribute("data-motion")==="paused"||window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+try{if(localStorage.getItem("${LOADER_KEY}"))return;localStorage.setItem("${LOADER_KEY}","1")}catch(e){return}
 var S=${STEP_MS},C=${LOADER_CYCLE_MS},t0=performance.now(),gone=false;d.setAttribute("data-loading","run");
 function draw(now){if(gone)return;var s=document.querySelector("#${LOADER_ID} svg");if(s){var p=(Math.max(0,now-t0)%C)/S,i=Math.min(Math.floor(p),f.length-1),j=Math.min(i+1,f.length-1),m=Math.min(p-i,1),v=f[i].map(function(a,k){return a+(f[j][k]-a)*m});
 var sun=s.querySelector('[data-part="sun"]'),bite=s.querySelector('[data-part="bite"]');if(sun&&bite){sun.setAttribute("cx",v[0]);sun.setAttribute("cy",v[1]);sun.setAttribute("r",v[2]);bite.setAttribute("cx",v[0]);bite.setAttribute("cy",v[1]);bite.setAttribute("r",v[3])}}requestAnimationFrame(draw)}

@@ -17,7 +17,7 @@ for (const theme of ["dark", "light"] as const) {
   for (const path of [...PAGES, "/nothing-here/"]) {
     test(`${path} passes accessibility checks in ${theme} mode`, async ({ page, errors }, info) => {
       test.skip(!["desktop-chrome", "iphone-14-pro-max"].includes(info.project.name), "one desktop and one phone");
-      await page.addInitScript((value) => localStorage.setItem("mtm-theme", value), theme);
+      await page.addInitScript((value) => localStorage.setItem("mtm-sky", value), theme);
       await open(page, path);
       expect(await scan(page)).toEqual([]);
       if (path === "/nothing-here/") errors.splice(0, errors.length, ...errors.filter((text) => !text.includes("404")));

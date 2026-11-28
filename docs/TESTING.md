@@ -19,7 +19,7 @@ checking, lint, unit tests, a build, the SEO check and the browser tests.
 | Pages | Helpers behind the blog, work, services and article pages |
 | 3D mark and logo | Geometry, spring motion, the eclipse timing |
 | Security | The page policy, the headers, escaping |
-| Going live | The release check, search engine rules, saved theme, loader |
+| Going live | The release check, search engine rules, the sky, saved choices, loader |
 | Repository | No old names, no forbidden words, WebP only, credits, no secrets |
 
 ## Browser tests (`e2e`)
@@ -41,7 +41,11 @@ console or script error.
 Covered: every page loads, no sideways scrolling or clipped text, tap target and
 input sizes, accessibility rules in both themes, navigation, page features, the
 contact form (with the email service faked), the theme, the loader, the cursor, the 3D mark and the security
-policy.
+policy. Also: pausing motion, the pointer switch, focus never hidden, the
+browser's text size doubled (Chrome), the smallest text, high and more contrast,
+printing, the CV and the accessibility page.
+
+GitHub runs the same command on every push (`.github/workflows/check.yml`).
 
 Run one screen or one file:
 

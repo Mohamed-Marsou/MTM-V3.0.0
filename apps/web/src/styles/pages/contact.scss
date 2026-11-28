@@ -40,12 +40,12 @@ div.ctPlace.ctPlace {
   transition: translate .5s var(--ease), border-color .35s;
 
   h3 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 
   p {
     color: var(--muted);
-    font-size: 15px;
+    font-size: .9375rem;
   }
 }
 
@@ -106,18 +106,18 @@ div.ctPlace.ctPlace {
   }
 
   small {
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
   }
 
   b {
-    font-size: clamp(40px, 5vw, 64px);
+    font-size: clamp(min(2.5rem, 15vw), 5vw, 4rem);
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
 
   > span:last-child {
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: 700;
     overflow-wrap: anywhere;
   }
@@ -181,7 +181,7 @@ div.ctPlace.ctPlace {
   }
 
   h3 {
-    font-size: 32px;
+    font-size: min(2rem, 12vw);
   }
 
   p {
@@ -190,7 +190,7 @@ div.ctPlace.ctPlace {
 }
 
 .ctNo {
-  font: 300 76px/1 var(--display);
+  font: 300 min(4.75rem, 28.5vw)/1 var(--display);
   background: linear-gradient(100deg, var(--ember), var(--peri));
   -webkit-background-clip: text;
   background-clip: text;
@@ -212,7 +212,7 @@ div.ctPlace.ctPlace {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .ctHead {
     padding-top: 32px;
 
@@ -244,7 +244,7 @@ div.ctPlace.ctPlace {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .ctPair {
     grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
   }
@@ -282,12 +282,12 @@ div.ctPlace.ctPlace {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 23.75em) {
   .ctSky {
     padding: 14px;
 
     b {
-      font-size: 31px;
+      font-size: 1.9375rem;
     }
   }
 }

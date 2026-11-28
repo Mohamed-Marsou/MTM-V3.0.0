@@ -85,7 +85,7 @@ html[data-cursor-on][data-cursor="text"] .cur {
 
 .lbl {
   display: none;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 700;
   color: var(--bg);
 }
@@ -172,4 +172,11 @@ html[data-cursor="quiet"] .curOrbit {
 
 html[data-cursor="quiet"] .cur.press .curRing {
   scale: 2;
+}
+
+// High contrast: the device's own cursor stays, and the sun leaves entirely.
+@media (forced-colors: active), (prefers-contrast: more) {
+  .cur {
+    display: none;
+  }
 }

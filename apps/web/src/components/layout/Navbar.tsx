@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import MotionToggle from "@/components/theme/MotionToggle";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import Icon from "@/components/ui/Icon";
 import { navLinks, pages } from "@/config/site";
@@ -11,7 +12,7 @@ import Brand from "./Brand";
 import LanguageSwitch, { LanguageOptions } from "./LanguageSwitch";
 import SocialDock from "./SocialDock";
 
-const DESKTOP = "(min-width: 961px)";
+const DESKTOP = "(min-width: 60.0625em)";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -59,6 +60,7 @@ export default function Navbar() {
           </div>
           <div className="navEnd">
             <LanguageSwitch />
+            <MotionToggle />
             <ThemeToggle />
             <Link className="btn navCta" href={pages.contact.href} data-magnetic>
               Contact me

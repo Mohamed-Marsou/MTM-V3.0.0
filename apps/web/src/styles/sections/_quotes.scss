@@ -1,0 +1,127 @@
+// Words about the projects: three panels, each with its own moon.
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.quote {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  overflow: hidden;
+  transition: transform .5s var(--ease), border-color .4s;
+
+  figure {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+  }
+
+  blockquote {
+    flex: 1;
+    margin: 0;
+  }
+
+  blockquote p {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    b,
+    small {
+      display: block;
+    }
+
+    small {
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+  }
+
+  .phase {
+    width: 52px;
+    height: 52px;
+  }
+
+  // A soft light in the card's colour, brighter under the pointer.
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -80px;
+    top: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 28%, transparent), transparent);
+    opacity: .6;
+    transition: opacity .5s, scale .8s var(--ease);
+  }
+
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+  }
+}
+
+.quoteMark {
+  height: .45em;
+  color: var(--tone);
+  font-size: 5.5rem;
+  line-height: .9;
+  transform-origin: 20% 20%;
+  transition: rotate .6s var(--ease), scale .6s var(--ease);
+}
+
+.quoteFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .noteTag {
+    align-self: center;
+  }
+}
+
+@media (hover: hover) {
+  .quote:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--tone) 60%, transparent);
+
+    &::after {
+      opacity: 1;
+      scale: 1.25;
+    }
+
+    .quoteMark {
+      rotate: -10deg;
+      scale: 1.12;
+    }
+  }
+}
+
+@media (max-width: 60em) {
+  .quotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quote {
+    padding: 24px;
+  }
+}

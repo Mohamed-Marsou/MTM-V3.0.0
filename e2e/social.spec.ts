@@ -1,18 +1,18 @@
-/** The profile icons in the middle of the footer. */
+/** The profile icons and the CV download in the middle of the footer. */
 import { expect, isCompact, open, PAGES, test } from "./fixtures";
 
 const NAMES = ["Instagram", "LinkedIn", "WhatsApp", "Dribbble", "Behance"];
 
 for (const path of PAGES) {
-  test(`${path} has the five profiles in the middle of its footer`, async ({ page }, info) => {
+  test(`${path} has the profiles and the CV in the middle of its footer`, async ({ page }, info) => {
     test.skip(!["desktop-chrome", "android-small", "iphone-14-pro-max"].includes(info.project.name), "three widths are enough");
     await open(page, path);
     const row = page.locator("footer .social");
     await row.scrollIntoViewIfNeeded();
-    await expect(row.locator(".socialItem")).toHaveCount(5);
+    await expect(row.locator(".socialItem")).toHaveCount(6);
     const boxes = await row.locator(".socialItem").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON() as DOMRect));
     const width = await page.evaluate(() => document.documentElement.clientWidth);
-    expect(Math.abs((boxes[0].left + boxes[4].right) / 2 - width / 2), "centred").toBeLessThan(2);
+    expect(Math.abs((boxes[0].left + boxes[5].right) / 2 - width / 2), "centred").toBeLessThan(2);
     expect(new Set(boxes.map((box) => Math.round(box.top))).size, "one row").toBe(1);
     for (const box of boxes) expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
   });
@@ -55,7 +55,7 @@ test("each icon wakes up its own way", async ({ page }) => {
   const row = page.locator("footer .social");
   await row.scrollIntoViewIfNeeded();
   const effects: string[] = [];
-  for (const id of ["instagram", "linkedin", "whatsapp", "dribbble", "behance"]) {
+  for (const id of ["instagram", "linkedin", "whatsapp", "dribbble", "behance", "cv"]) {
     const item = row.locator(`.${id}`);
     await item.hover();
     await expect(item.locator(".socialName")).toHaveCSS("opacity", "1");
@@ -72,7 +72,7 @@ test("each icon wakes up its own way", async ({ page }) => {
       ),
     );
   }
-  expect(new Set(effects).size).toBe(5);
+  expect(new Set(effects).size).toBe(6);
 });
 
 test("every icon takes the keyboard and shows its name", async ({ page, hasTouch }) => {
@@ -81,7 +81,7 @@ test("every icon takes the keyboard and shows its name", async ({ page, hasTouch
   // A key press first, so the browser treats the focus as the keyboard's.
   await page.keyboard.press("Tab");
   const items = page.locator("footer .socialItem");
-  for (let index = 0; index < 5; index++) {
+  for (let index = 0; index < 6; index++) {
     await items.nth(index).focus();
     await expect(items.nth(index)).toBeFocused();
     await expect(items.nth(index).locator(".socialName")).toHaveCSS("opacity", "1");

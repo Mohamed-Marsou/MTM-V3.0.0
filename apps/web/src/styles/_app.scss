@@ -28,7 +28,7 @@ summary {
 }
 
 // iPhone: keep content clear of the notch and the home bar.
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .wrap {
     padding-left: max(20px, env(safe-area-inset-left));
     padding-right: max(20px, env(safe-area-inset-right));
@@ -85,10 +85,6 @@ summary {
   a.btn:hover {
     color: var(--on-ember);
   }
-}
-
-.col > .skyLabel {
-  margin-top: 16px;
 }
 
 // Short link names are still easy to tap.

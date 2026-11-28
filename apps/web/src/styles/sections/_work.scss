@@ -57,11 +57,17 @@
 }
 
 .pname {
-  font-size: 50px;
+  font-size: min(3.125rem, 18.75vw);
 }
 
 .info p {
   color: var(--muted);
+}
+
+// The card holding the keyboard comes to the front, so the next card in the
+// stack can never cover the focused link.
+.card:focus-within {
+  z-index: 2;
 }
 
 // Links on a card sit above the card's glow.
@@ -71,21 +77,21 @@
 }
 
 // Each project card sticks a little lower than the one before it.
-@media (min-width: 961px) and (min-height: 700px) {
+@media (min-width: 60.0625em) and (min-height: 43.75em) {
   .card {
     top: calc(104px + var(--stack, 0) * 18px);
   }
 }
 
 // Short screens: stacking would hide the bottom of each card, so they scroll by.
-@media (min-width: 961px) and (max-height: 699px) {
+@media (min-width: 60.0625em) and (max-height: 43.6875em) {
   .card {
     position: relative;
     top: auto;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .card {
     position: relative;
     top: auto;
@@ -104,6 +110,6 @@
   }
 
   .pname {
-    font-size: 40px;
+    font-size: min(2.5rem, 15vw);
   }
 }

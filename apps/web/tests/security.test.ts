@@ -5,6 +5,8 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { inlineScripts, policy, withPolicy } from "@/lib/csp";
 import { loaderScript } from "@/lib/loader";
+import { prefsScript } from "@/lib/prefs";
+import { securityTxt } from "@/lib/security-txt";
 import { jsonLdText } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 
@@ -34,11 +36,11 @@ describe("source", () => {
     expect(files.filter((file) => pattern.test(file.text)).map((file) => file.name)).toEqual([]);
   });
 
-  it("writes raw HTML only for escaped structured data and the two fixed head scripts", () => {
+  it("writes raw HTML only for escaped structured data and the three fixed head scripts", () => {
     const users = files.filter((file) => file.text.includes("dangerouslySetInnerHTML")).map((file) => file.name);
     expect(users.sort()).toEqual(["apps/web/src/app/layout.tsx", "apps/web/src/components/ui/JsonLd.tsx"]);
     const layout = files.find((file) => file.name === "apps/web/src/app/layout.tsx")!.text;
-    expect([...layout.matchAll(/__html: (\w+)/g)].map((match) => match[1])).toEqual(["themeScript", "loaderScript"]);
+    expect([...layout.matchAll(/__html: (\w+)/g)].map((match) => match[1])).toEqual(["themeScript", "prefsScript", "loaderScript"]);
   });
 
   it("opens new tabs without a way back", () => {
@@ -55,7 +57,7 @@ describe("source", () => {
   });
 
   it("has head scripts that are plain, valid JavaScript", () => {
-    for (const script of [themeScript, loaderScript()]) {
+    for (const script of [themeScript, prefsScript, loaderScript()]) {
       expect(() => new Function(script)).not.toThrow();
       expect(script).not.toContain("</script");
     }
@@ -88,6 +90,22 @@ describe("the script policy", () => {
     expect(secured.indexOf("Content-Security-Policy")).toBeLessThan(secured.indexOf("<script"));
     expect(secured.indexOf('charSet="utf-8"')).toBeLessThan(secured.indexOf("Content-Security-Policy"));
     expect(withPolicy(secured, "default-src 'self'")).toBe(secured);
+  });
+});
+
+describe("security.txt", () => {
+  const now = new Date("2026-01-01T10:00:00.000Z");
+
+  it("says where to write, and until when it holds", () => {
+    const text = securityTxt({ email: "hi@mtm.dev", site: "https://mtm.dev", now })!;
+    expect(text).toContain("Contact: mailto:hi@mtm.dev\n");
+    expect(text).toContain("Contact: https://mtm.dev/contact/\n");
+    expect(text).toContain("Expires: 2027-01-01T10:00:00Z\n");
+    expect(text).toContain("Canonical: https://mtm.dev/.well-known/security.txt\n");
+  });
+
+  it("is left out when there is no way to write", () => {
+    expect(securityTxt({ email: "", site: "", now })).toBeNull();
   });
 });
 

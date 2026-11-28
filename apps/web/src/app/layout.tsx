@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Outfit } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import ContactTransition from "@/components/effects/ContactTransition";
 import PointerEffects from "@/components/effects/PointerEffects";
@@ -8,8 +10,9 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import SiteLoader from "@/components/loader/SiteLoader";
 import JsonLd from "@/components/ui/JsonLd";
-import { features, site } from "@/config/site";
+import { features, site, verification } from "@/config/site";
 import { loaderScript } from "@/lib/loader";
+import { prefsScript } from "@/lib/prefs";
 import { isIndexable, siteGraph, socialImage } from "@/lib/seo";
 import { BROWSER_COLORS, themeScript } from "@/lib/theme";
 import "@/styles/globals.scss";
@@ -39,6 +42,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [socialImage()] },
   // Stops iPhone from turning numbers such as the clock into phone links.
   formatDetection: { telephone: false },
+  // Proof of ownership for Google Search Console and Bing Webmaster Tools.
+  verification: {
+    ...(verification.google && { google: verification.google }),
+    ...(verification.bing && { other: { "msvalidate.01": verification.bing } }),
+  },
   // Preview builds stay out of search engines.
   ...(indexable ? {} : { robots: { index: false, follow: false } }),
 };
@@ -63,6 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: prefsScript }} />
         {features.loader && <script dangerouslySetInnerHTML={{ __html: loaderScript() }} />}
       </head>
       {/* Browser extensions such as Grammarly add attributes to <body> before React starts. */}
@@ -80,6 +89,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {children}
           <Footer />
         </div>
+        {features.analytics && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

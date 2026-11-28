@@ -8,7 +8,9 @@
 | No framing, no plugins, forms only to this site | `vercel.json` |
 | HTTPS only, for two years | `Strict-Transport-Security` in `vercel.json` |
 | No type guessing, short referrers, device features switched off | `vercel.json` |
-| No third-party scripts, fonts, cookies or analytics | The whole site |
+| No third-party scripts or fonts, and no cookies | The whole site |
+| Visit and speed measurement from the host, on this site's own address, without cookies | `app/layout.tsx`, the privacy page |
+| Where to report a weakness | `/.well-known/security.txt`, written by `lib/security-txt.ts` |
 | The page may send data only to this site and the form service | `scripts/secure-export.mts` |
 | Contact fields validated with length limits and no control characters | `packages/shared/src/contact.ts` |
 | Hidden honeypot field, a minimum writing time and a send limit | `ContactStudio.tsx`, `lib/contact/guard.ts` |
@@ -51,4 +53,5 @@ page is the strict one, and a browser applies both.
 
 ## Reporting a problem
 
-Write to the address in `apps/web/src/config/contact.json`.
+Write to the address in `apps/web/src/config/contact.json`. The live site repeats
+it in `/.well-known/security.txt`, the standard place (RFC 9116) researchers look.

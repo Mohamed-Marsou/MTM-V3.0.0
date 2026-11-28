@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-size: clamp(56px, 7.2vw, 104px);
+  font-size: clamp(min(3.5rem, 21vw), 7.2vw, 6.5rem);
   line-height: 1;
 }
 
@@ -252,7 +252,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -278,7 +278,7 @@
 }
 
 // Phones and tablets: the eclipse comes first, then the words.
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -301,19 +301,19 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .orb {
     max-width: min(300px, 74vw);
   }
 
   // Sized so "the portrait." stays on one line down to 320px.
   .title {
-    font-size: clamp(40px, 13.4vw, 66px);
+    font-size: clamp(min(2.5rem, 15vw), 13.4vw, 4.125rem);
   }
 
   .hero .kicker {
     gap: 8px;
-    font-size: 12.5px;
+    font-size: .8125rem;
   }
 
   .hero .kicker::before {

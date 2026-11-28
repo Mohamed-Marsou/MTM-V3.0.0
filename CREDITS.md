@@ -9,7 +9,7 @@ picture is original, drawn for this site.
 
 | Files | What they are | Made with |
 | --- | --- | --- |
-| `apps/web/public/og/*.webp` | The share cards, one per page | `npm run brand` (the logo and text drawn in a browser, saved as WebP) |
+| `apps/web/public/og/*.jpg` | The share cards, one per page | `npm run brand` (the logo and text drawn in a browser, saved as JPEG for link previews) |
 | `apps/web/public/icons/*.png`, `apps/web/src/app/apple-icon.png`, `favicon.ico`, `icon.svg` | The logo as home screen and browser icons | `npm run brand` |
 | Project previews, covers, screens, moons, planets, skies | Drawn in HTML, CSS and SVG in the page itself | Source code |
 | The logo in the home page eclipse | Drawn live in the browser (WebGL) | `apps/web/src/lib/mark3d` |
@@ -25,8 +25,9 @@ are shown as examples of work done for it. Several pictures are device mockups
 built on stock photographs: confirm the licence of each mockup before publishing,
 or replace it. Originals are converted with `npm run images -w @mtm/web`.
 
-The icons are PNG and ICO because phones and browsers require those formats.
-Every other picture is WebP.
+The icons are PNG and ICO because phones and browsers require those formats, and
+the share cards in `public/og` are JPEG because some apps that preview links do
+not show WebP. Every other picture is WebP.
 
 **If photographs are added later:** use only your own, or free-licence photos
 whose licence you have read (for example Unsplash, Pexels or Pixabay), at 2400
@@ -54,6 +55,7 @@ trademarks of their owners.
 
 ## Libraries
 
-Next.js and React (MIT), zod (MIT) and Sass (MIT) run the site. Development
+Next.js and React (MIT), zod (MIT), Sass (MIT), `@vercel/analytics` (MIT) and
+`@vercel/speed-insights` (Apache-2.0) run the site. Development
 tools: TypeScript (Apache-2.0), ESLint (MIT), Vitest (MIT), Playwright
 (Apache-2.0), axe-core (MPL-2.0) and sharp (Apache-2.0).

@@ -40,7 +40,7 @@
 
 .svc h2,
 .svc h3 {
-  font-size: 40px;
+  font-size: min(2.5rem, 15vw);
 }
 
 .svc p {
@@ -70,7 +70,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .svc {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;

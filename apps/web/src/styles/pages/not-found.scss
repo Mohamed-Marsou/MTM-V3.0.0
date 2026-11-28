@@ -1,7 +1,7 @@
 // Not found: the mark stands in for the zero, with a lost moon circling it.
 .nfSky { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; min-height: calc(100svh - 96px); padding-top: 56px; padding-bottom: 72px; text-align: center; }
 .nfNumber { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 44px); margin-block: 14px 4px; }
-.nfNumber > span { font-size: clamp(110px, 21vw, 300px); line-height: 1; background: linear-gradient(180deg, var(--ink) 35%, color-mix(in srgb, var(--ink) 18%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nfNumber > span { font-size: clamp(min(6.875rem, 41.25vw), 21vw, 18.75rem); line-height: 1; background: linear-gradient(180deg, var(--ink) 35%, color-mix(in srgb, var(--ink) 18%, transparent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nfZero { position: relative; display: grid; place-items: center; width: clamp(130px, 22vw, 300px); aspect-ratio: 1; border-radius: 50%; cursor: pointer; translate: calc(var(--lx, 0) * 14px) calc(var(--ly, 0) * 14px); transition: translate .9s var(--ease); }
 .nfZero .logo { position: relative; width: 66%; height: auto; }
 .nfCorona { position: absolute; inset: 8%; border-radius: 50%; background: conic-gradient(var(--glowA), transparent 30%, var(--glowB) 55%, transparent 80%, var(--glowA)); filter: blur(34px); opacity: var(--corona); animation: spin 14s linear infinite; }
@@ -11,14 +11,14 @@
 .nfSky .lead { margin: 0 auto; }
 .nfActions { display: flex; gap: 12px; }
 .nfStars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin-top: 20px; }
-.nfStars a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; border-radius: 99px; font-weight: 700; font-size: 15px; transition: border-color .35s, translate .45s var(--ease); }
+.nfStars a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 1px solid transparent; border-radius: 99px; font-weight: 700; font-size: .9375rem; transition: border-color .35s, translate .45s var(--ease); }
 .nfStars i { width: 9px; height: 9px; border-radius: 50%; background: #ffd9c4; box-shadow: 0 0 14px 4px color-mix(in srgb, var(--glowA) 70%, transparent); animation: twinkle 2.6s ease-in-out infinite alternate; }
 .nfStars a:nth-child(even) i { background: var(--peri); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--glowB) 70%, transparent); animation-delay: -1.3s; }
 [data-theme="light"] .nfStars i { background: var(--ember); }
 [data-theme="light"] .nfStars a:nth-child(even) i { background: var(--peri); }
 @media (hover: hover) { .nfStars a:hover { translate: 0 -4px; border-color: var(--line); } }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .nfSky { gap: 22px; min-height: 0; padding-top: 40px; }
   .nfActions, .nfActions .btn { width: 100%; }
 }

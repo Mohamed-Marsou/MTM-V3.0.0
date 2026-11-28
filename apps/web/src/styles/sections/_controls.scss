@@ -12,7 +12,7 @@
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--bg);
-  font: 700 15px var(--font-figtree), system-ui, sans-serif;
+  font: 700 .9375rem var(--font-figtree), system-ui, sans-serif;
   cursor: pointer;
   transform: translate(var(--tx, 0px), var(--ty, 0px));
   transition: transform .35s var(--ease), color .35s, border-color .35s;
@@ -70,7 +70,7 @@
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font: 700 14px var(--font-figtree), system-ui, sans-serif;
+  font: 700 .875rem var(--font-figtree), system-ui, sans-serif;
   cursor: pointer;
   transition: background-color .35s, color .35s, border-color .35s;
 }
@@ -91,7 +91,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 14px;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -103,8 +103,7 @@
   border: 1px solid var(--line);
   background: var(--surface2);
   color: var(--ink);
-  font: 500 16px var(--font-figtree), system-ui, sans-serif;
-  outline: none;
+  font: 500 1rem var(--font-figtree), system-ui, sans-serif;
   transition: border-color .3s, box-shadow .4s;
 }
 
@@ -128,8 +127,20 @@
   min-height: 92px;
 }
 
-a:focus-visible,
-button:focus-visible {
+// One ring for the keyboard, everywhere.
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--peri);
   outline-offset: 3px;
+}
+
+// Fields keep their glow and add the solid ring, close to the edge.
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--peri);
+  outline-offset: 2px;
+}
+
+// A control scrolled into view by the keyboard stops below the navigation bar.
+:is(main, footer) :is(a, button, input, textarea, select, summary, [tabindex]) {
+  scroll-margin-block: 100px 24px;
 }

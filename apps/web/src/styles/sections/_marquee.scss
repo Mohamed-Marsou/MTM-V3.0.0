@@ -23,7 +23,7 @@
   gap: 44px;
   padding-right: 44px;
   white-space: nowrap;
-  font-size: 42px;
+  font-size: min(2.625rem, 15.75vw);
 }
 
 .set i {
@@ -33,9 +33,9 @@
   background: var(--ember);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .set {
-    font-size: 30px;
+    font-size: 1.875rem;
     gap: 28px;
     padding-right: 28px;
   }

@@ -165,7 +165,7 @@
   color: #eeedf4;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .cover {
     min-height: 300px;
   }
@@ -176,7 +176,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .mockPad {
     padding: 14px;
   }
@@ -474,7 +474,7 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
   .shop {
     padding: 14px 14px 0;
   }
@@ -529,7 +529,7 @@
 }
 
 // The shop needs its full height on phones and tablets, so the search line shows.
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .coverShop {
     min-height: 430px;
   }

@@ -1,18 +1,23 @@
 "use client";
 
-import { setTheme } from "@/lib/theme";
-import { useTheme } from "./useTheme";
+import { setTheme, type ThemeChoice } from "@/lib/theme";
+import { useThemeChoice } from "./useTheme";
+
+const SKIES: { id: ThemeChoice; label: string }[] = [
+  { id: "light", label: "Day" },
+  { id: "dark", label: "Night" },
+  { id: "auto", label: "Auto" },
+];
 
 export default function SkySwitch() {
-  const theme = useTheme();
+  const choice = useThemeChoice();
   return (
     <div className="seg" role="group" aria-label="Theme">
-      <button type="button" aria-pressed={theme === "light"} onClick={(event) => setTheme("light", event.currentTarget)}>
-        Day
-      </button>
-      <button type="button" aria-pressed={theme === "dark"} onClick={(event) => setTheme("dark", event.currentTarget)}>
-        Night
-      </button>
+      {SKIES.map((sky) => (
+        <button key={sky.id} type="button" aria-pressed={choice === sky.id} onClick={(event) => setTheme(sky.id, event.currentTarget)}>
+          {sky.label}
+        </button>
+      ))}
     </div>
   );
 }

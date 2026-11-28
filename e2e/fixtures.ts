@@ -13,7 +13,9 @@ export const PAGES = [
   "/blog/designing-for-dark-mode/",
   "/blog/workmanship-like-a-pro/",
   "/contact/",
+  "/cv/",
   "/privacy/",
+  "/accessibility/",
   "/thank-you/",
 ];
 

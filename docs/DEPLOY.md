@@ -38,6 +38,8 @@ only when you need them, then redeploy:
 | `NEXT_PUBLIC_SITE_URL` | You use your own domain. Without it the Vercel production domain is used |
 | `NEXT_PUBLIC_REPLY_TIME` | You want "You'll hear back within ..." |
 | `NEXT_PUBLIC_SITE_LOADER` | `off` removes the loading screen |
+| `NEXT_PUBLIC_ANALYTICS` | `off` removes visit and speed measurement |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Search console codes, instead of `config/verification.json` |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Another form service address, or `off` |
 | `NEXT_PUBLIC_API_URL` | The back end exists |
 | `DATA_SOURCE`, `CONTENT_API_URL` | Content comes from the back end |
@@ -50,7 +52,8 @@ The full list is in `apps/web/.env.example`.
    if the site has no address or no way to reach you.
 2. Next.js writes the pages to `apps/web/out`.
 3. `fix-export` corrects the page data file names on Windows builds.
-4. `secure-export` adds a script policy to every page.
+4. `secure-export` adds a script policy to every page and writes
+   `.well-known/security.txt`.
 
 Preview deployments are always hidden from search engines.
 
@@ -72,8 +75,8 @@ addresses use that value.
 
 - Open the site on your own phones and try the contact buttons.
 - Check the headers at https://securityheaders.com.
-- Submit `https://your-domain/sitemap.xml` in Google Search Console.
-- Test a share card by pasting the address into a chat.
+- Set up analytics, uptime, Google Search Console, Bing and check a share card:
+  see [MONITORING.md](MONITORING.md).
 
 ## Going back
 

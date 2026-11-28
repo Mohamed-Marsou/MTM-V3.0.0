@@ -74,7 +74,7 @@ for (const { address, html } of pages) {
   for (const name of ["og:title", "og:description", "og:image", "twitter:card"]) if (!meta(html, name)) report(address, `missing ${name}`);
   const card = meta(html, "og:image");
   if (card && !existsSync(join(out, new URL(card, site).pathname))) report(address, `share card missing: ${card}`);
-  if (card && !card.endsWith(".webp")) report(address, `share card is not WebP: ${card}`);
+  if (card && !card.endsWith(".jpg")) report(address, `share card is not JPEG: ${card}`);
 
   for (const block of all(html.replaceAll("&", "&amp;"), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
@@ -121,15 +121,16 @@ if (indexable) {
 
 const notFound = join(out, "404.html");
 if (!existsSync(notFound) || !/noindex/.test(readFileSync(notFound, "utf8"))) report("404.html", "missing, or not hidden from search");
-for (const file of ["blog/feed.xml", "manifest.webmanifest", "icon.svg", "favicon.ico"]) {
+for (const file of ["blog/feed.xml", "manifest.webmanifest", "icon.svg", "favicon.ico", ".well-known/security.txt"]) {
   if (!existsSync(join(out, file))) report(file, "missing");
 }
 
-// Only WebP pictures ship; the home screen icons are the exception phones require.
+// Only WebP pictures ship. The exceptions: the home screen icons phones require,
+// and the JPEG share cards for apps that do not show WebP.
 for (const file of files) {
   const address = addressOf(file);
   if (!/\.(png|jpe?g|gif|avif|bmp|tiff?)$/i.test(address)) continue;
-  if (!/^\/(icons\/icon-[\w-]+\.png|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png)$/.test(address)) {
+  if (!/^\/(icons\/icon-[\w-]+\.png|og\/[\w-]+\.jpg|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png)$/.test(address)) {
     report(address, "picture is not WebP");
   }
 }

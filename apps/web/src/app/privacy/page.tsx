@@ -1,12 +1,14 @@
 import Link from "next/link";
 import JsonLd from "@/components/ui/JsonLd";
-import { contactConfig, pages, site } from "@/config/site";
+import { contactConfig, features, pages, site } from "@/config/site";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/privacy.scss";
 
 export const metadata = pageMetadata({
   title: pages.privacy.label,
-  description: "How this site treats your information: no cookies, no analytics, and your message goes only where you send it. Plain words, nothing hidden.",
+  description: features.analytics
+    ? "How this site treats your information: no cookies, anonymous visit counts and speed data, and your message goes only where you send it."
+    : "How this site treats your information: no cookies, no analytics, and your message goes only where you send it. Plain words, nothing hidden.",
   path: pages.privacy.href,
   image: "privacy",
 });
@@ -36,20 +38,59 @@ export default function PrivacyPage() {
       <div className="policyBody">
         <section aria-labelledby="not-collected">
           <h2 className="disp" id="not-collected">
-            No cookies, no tracking
+            {features.analytics ? "No cookies, no advertising" : "No cookies, no tracking"}
           </h2>
           <p>
-            The site sets no cookies, runs no analytics or advertising tools and loads no scripts from other companies. Fonts
-            and images come from this site itself.
+            {features.analytics
+              ? "The site sets no cookies and runs no advertising tools. Nothing follows you to other sites."
+              : "The site sets no cookies, runs no analytics or advertising tools and loads no scripts from other companies."}{" "}
+            Fonts and images come from this site itself.
           </p>
         </section>
+
+        {features.analytics && (
+          <section aria-labelledby="measuring">
+            <h2 className="disp" id="measuring">
+              Counting visits and speed
+            </h2>
+            <p>
+              To see which pages are read and how fast they load on real devices, the site uses Web Analytics and Speed
+              Insights from Vercel, the company that hosts it. Their scripts are served from this site&apos;s own address.
+            </p>
+            <ul>
+              <li>
+                Visit counts: the page, the time, the site you came from, an approximate location, and your type of device,
+                operating system and browser.
+              </li>
+              <li>
+                Speed: how long a page took to appear and respond, the page, the network speed, your type of device and
+                browser, and your country.
+              </li>
+              <li>
+                No cookies. Vercel tells visits apart with a short code made from the request, which it discards after 24
+                hours. I only see totals.
+              </li>
+            </ul>
+            <p>
+              A content blocker stops both, and the site works the same. Details are in{" "}
+              <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener noreferrer">
+                Vercel&apos;s analytics privacy notes
+              </a>
+              .
+            </p>
+          </section>
+        )}
 
         <section aria-labelledby="your-browser">
           <h2 className="disp" id="your-browser">
             What stays in your browser
           </h2>
           <ul>
-            <li>Your choice of the day or night sky, so the site looks the same next time.</li>
+            <li>
+              Your choices of day or night sky, paused motion and pointer, if you make them, so the site looks and behaves the
+              same next time.
+            </li>
+            <li>A note that the opening animation has played, so it does not play again.</li>
             <li>The times you sent a message in this visit, to stop automated sending. Closing the tab removes them.</li>
             <li>The note you just sent, so the thank-you page can greet you. Closing the tab removes it.</li>
           </ul>

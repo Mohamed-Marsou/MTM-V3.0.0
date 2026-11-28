@@ -62,7 +62,7 @@
   translate: -120% 0;
   opacity: 0;
   font-family: var(--display);
-  font-size: 21px;
+  font-size: 1.3125rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: .14em;
@@ -91,7 +91,7 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: .9375rem;
   font-weight: 600;
   color: var(--muted);
   transition: color .3s, background-color .3s;
@@ -103,7 +103,7 @@
 }
 
 // Six links need closer spacing on small laptops and sideways tablets.
-@media (min-width: 961px) and (max-width: 1180px) {
+@media (min-width: 60.0625em) and (max-width: 73.75em) {
   .pill {
     gap: 8px;
     padding-left: 18px;
@@ -114,7 +114,7 @@
 
     a {
       padding: 0 9px;
-      font-size: 14px;
+      font-size: .875rem;
       white-space: nowrap;
     }
   }
@@ -150,6 +150,11 @@
   transition: transform .4s var(--ease), border-color .3s;
 }
 
+// The pause and play marks pop in as they swap.
+.motionBtn svg {
+  animation: appear .45s var(--ease) both;
+}
+
 .langBtn {
   display: flex;
   align-items: center;
@@ -160,7 +165,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 700;
   cursor: pointer;
   transition: border-color .3s;
@@ -225,7 +230,7 @@
   border-radius: 14px;
   background: transparent;
   color: var(--ink);
-  font-size: 15px;
+  font-size: .9375rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -240,7 +245,7 @@
 }
 
 .langOptions small {
-  font-size: 12px;
+  font-size: .8125rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -281,7 +286,7 @@
   rotate: -45deg;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .links,
   .navCta,
   .lang {
@@ -341,7 +346,7 @@
     padding: 0 16px;
     border-radius: 18px;
     font-family: var(--display);
-    font-size: 27px;
+    font-size: 1.6875rem;
     font-weight: 300;
     letter-spacing: -.02em;
   }
@@ -368,21 +373,21 @@
     border-top: 1px solid var(--line);
 
     > p {
-      font-size: 13px;
+      font-size: .8125rem;
       font-weight: 600;
       color: var(--muted);
     }
 
     .social {
-      justify-content: space-evenly;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 0;
       padding: 0;
     }
 
-    // Five marks fit side by side down to the narrowest phones.
+    // Six marks fit side by side down to the narrowest phones.
     .socialItem {
-      width: clamp(44px, 13vw, 52px);
-      height: clamp(44px, 13vw, 52px);
+      width: clamp(44px, 12vw, 52px);
+      height: clamp(44px, 12vw, 52px);
     }
 
     // The names of the two outer marks open inwards, so none leaves the menu.
@@ -423,6 +428,10 @@
       &:nth-child(5) {
         animation-delay: .54s;
       }
+
+      &:nth-child(6) {
+        animation-delay: .59s;
+      }
     }
   }
 
@@ -435,7 +444,7 @@
   }
 
   .menuLang > p {
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
     color: var(--muted);
   }
@@ -465,13 +474,13 @@
 }
 
 // Shorter phones: tighter rows, so more of the menu fits without scrolling.
-@media (max-width: 960px) and (max-height: 760px) {
+@media (max-width: 60em) and (max-height: 47.5em) {
   .menuPanel {
     gap: 8px;
 
     nav a {
       min-height: 44px;
-      font-size: 22px;
+      font-size: 1.375rem;
     }
   }
 
@@ -487,7 +496,7 @@
 
 // Very short screens (small phones, phones held sideways): the links share two
 // columns, so the profiles stay in view.
-@media (max-width: 960px) and (max-height: 620px) {
+@media (max-width: 60em) and (max-height: 38.75em) {
   .menuPanel nav ul {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -498,5 +507,17 @@
     gap: 6px;
     padding-inline: 12px;
     white-space: nowrap;
+  }
+}
+
+// The narrowest phones: the menu uses more of the screen, so all six marks fit.
+@media (max-width: 22.5em) {
+  .menuPanel {
+    left: 8px;
+    right: 8px;
+  }
+
+  .menuPanel .menuSocial {
+    padding-inline: 0;
   }
 }

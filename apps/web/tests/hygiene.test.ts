@@ -40,9 +40,11 @@ describe("the repository", () => {
     expect(site.filter((file) => words.test(file.text)).map((file) => file.name)).toEqual([]);
   });
 
-  it("ships only WebP pictures, plus the icons phones and browsers require", () => {
+  it("ships only WebP pictures, plus the required icons and the share cards", () => {
     const pictures = files.filter(({ name }) => /^apps\/web\/(public|src)\//.test(name) && /\.(png|jpe?g|gif|avif|bmp|tiff?|ico)$/i.test(name));
-    expect(pictures.map((file) => file.name).sort()).toEqual([
+    // Share cards are JPEG: some apps that preview links do not show WebP.
+    const others = pictures.filter(({ name }) => !/^apps\/web\/public\/og\/[\w-]+\.jpg$/.test(name));
+    expect(others.map((file) => file.name).sort()).toEqual([
       "apps/web/public/icons/icon-192.png",
       "apps/web/public/icons/icon-512.png",
       "apps/web/public/icons/icon-maskable-512.png",
@@ -53,8 +55,13 @@ describe("the repository", () => {
 
   it("keeps every shipped picture small", () => {
     for (const { path, name } of files.filter((file) => file.name.startsWith("apps/web/public/"))) {
+      // The CV is the one document that ships.
+      if (name === "apps/web/public/cv/cv.pdf") {
+        expect(statSync(path).size, name).toBeLessThan(2 * 1024 * 1024);
+        continue;
+      }
       expect(statSync(path).size, name).toBeLessThan(200 * 1024);
-      expect([".webp", ".png", ".svg", ".txt"], name).toContain(extname(path));
+      expect([".webp", ".png", ".svg", ".txt", ".jpg"], name).toContain(extname(path));
     }
   });
 

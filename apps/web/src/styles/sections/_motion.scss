@@ -107,3 +107,26 @@
     transition: none !important;
   }
 }
+
+// "Pause motion" in the navigation bar. Every animation jumps to its end instead
+// of running, so nothing is left hidden half way, and pressing play again does
+// not replay the entrances.
+html[data-motion="paused"] {
+  scroll-behavior: auto;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+
+  // These follow the scroll, which has no duration to shorten.
+  .reveal,
+  .rail i,
+  .progress {
+    animation: none !important;
+  }
+}

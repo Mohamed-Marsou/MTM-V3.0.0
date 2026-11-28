@@ -65,7 +65,7 @@ test("the phone menu opens, locks the page and closes again", async ({ page }) =
   await expect(menu).toBeHidden();
 });
 
-test("the phone menu fills the screen and shows the five profiles", async ({ page }) => {
+test("the phone menu fills the screen and shows the five profiles and the CV", async ({ page }) => {
   test.skip(!isCompact(page), "the menu is for phones and tablets");
   await open(page, "/");
   await openMenu(page);
@@ -76,7 +76,7 @@ test("the phone menu fills the screen and shows the five profiles", async ({ pag
   expect(view.height - (box.y + box.height)).toBeGreaterThanOrEqual(4);
   expect(view.height - (box.y + box.height)).toBeLessThan(60);
   const icons = menu.locator(".socialItem");
-  await expect(icons).toHaveCount(5);
+  await expect(icons).toHaveCount(6);
   await expect(menu.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/212772692178");
   for (const icon of await icons.all()) {
     await icon.scrollIntoViewIfNeeded();

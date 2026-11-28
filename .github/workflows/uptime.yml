@@ -1,0 +1,31 @@
+# A second pair of eyes on the live site: twice an hour it asks for the home page
+# and the contact page. A failed run makes GitHub email you. Set the repository
+# variable SITE_URL (Settings > Secrets and variables > Actions > Variables) to
+# switch it on. GitHub may run it late, so keep an outside monitor too.
+name: Uptime
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: The site answers
+        run: |
+          base="${SITE_URL%/}"
+          for path in / /contact/; do
+            page=$(curl --fail --silent --show-error --location \
+              --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors "$base$path")
+            # An empty or parked page is also a failure.
+            grep --quiet 'id="main"' <<< "$page" || { echo "::error::$base$path answered without the page content"; exit 1; }
+            echo "$base$path is up"
+          done

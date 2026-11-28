@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CONTACT_NEEDS } from "@mtm/shared";
 import { apiSource } from "@/lib/content/api-source";
 import { jsonSource } from "@/lib/content/json-source";
-import { createRepository, getCaseStudies, getFaq, getPosts, getProjects, getServices, pickSource } from "@/lib/content/repository";
+import { createRepository, getCaseStudies, getCv, getFaq, getPosts, getProjects, getQuotes, getServices, pickSource } from "@/lib/content/repository";
 
 describe("content", () => {
   it("parses every project, post, case study and service", async () => {
@@ -16,6 +16,15 @@ describe("content", () => {
   it("lists posts newest first", async () => {
     const dates = (await getPosts()).map((post) => post.date);
     expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  it("ties every quote to a real project, and gives the CV a profile", async () => {
+    const [projects, quotes, cv] = await Promise.all([getProjects(), getQuotes(), getCv()]);
+    const slugs = projects.map((project) => project.slug);
+    expect(quotes.length).toBeGreaterThan(0);
+    for (const quote of quotes) expect(slugs, quote.id).toContain(quote.project);
+    expect(new Set(quotes.map((quote) => quote.id)).size).toBe(quotes.length);
+    expect(cv.summary.length).toBeGreaterThan(40);
   });
 
   it("links every case study to a real project, and its next project too", async () => {
@@ -93,6 +102,8 @@ describe("content sources", () => {
       "/content/case-studies": await jsonSource.caseStudies(),
       "/content/services": await jsonSource.services(),
       "/content/faq": await jsonSource.faq(),
+      "/content/quotes": await jsonSource.quotes(),
+      "/content/cv": await jsonSource.cv(),
     };
     const request = (async (url: string) => new Response(JSON.stringify(answers[new URL(url).pathname]))) as typeof fetch;
     const repository = createRepository(apiSource("https://api.test", request));
@@ -101,6 +112,8 @@ describe("content sources", () => {
     expect(await repository.getCaseStudies()).toEqual(await getCaseStudies());
     expect(await repository.getServices()).toEqual(await getServices());
     expect(await repository.getFaq()).toEqual(await getFaq());
+    expect(await repository.getQuotes()).toEqual(await getQuotes());
+    expect(await repository.getCv()).toEqual(await getCv());
     expect(await repository.getPost("designing-for-dark-mode")).toMatchObject({ topic: "interface" });
     expect(await repository.getPost("nothing")).toBeNull();
   });

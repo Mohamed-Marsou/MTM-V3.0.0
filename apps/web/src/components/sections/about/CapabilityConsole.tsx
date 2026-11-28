@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useMotionOff } from "@/components/theme/usePrefs";
 import Icon from "@/components/ui/Icon";
 import { capabilities, type CapabilityId } from "@/content/capabilities";
 import { AppsScene, DashboardScene, MobileScene, SecureScene, SeoScene } from "./scenes";
@@ -23,6 +24,7 @@ export default function CapabilityConsole({ className }: { className: "reveal" |
   const [visible, setVisible] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const Scene = SCENES[current];
+  const still = useMotionOff();
 
   useEffect(() => {
     const element = rootRef.current;
@@ -74,7 +76,7 @@ export default function CapabilityConsole({ className }: { className: "reveal" |
               </span>
               <b>{item.name}</b>
               <small>{item.line}</small>
-              {selected && auto && <span className="capBar" onAnimationEnd={advance} aria-hidden="true" />}
+              {selected && auto && !still && <span className="capBar" onAnimationEnd={advance} aria-hidden="true" />}
             </button>
           );
         })}

@@ -23,7 +23,7 @@
   padding-top: 56px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .pageBody {
     padding-top: 48px;
   }
@@ -34,7 +34,7 @@
 }
 
 // Phones get full-width buttons.
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .moreRow .btn,
   .lede .btn {
     width: 100%;

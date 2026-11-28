@@ -5,14 +5,18 @@
  */
 import {
   caseStudySchema,
+  cvSchema,
   faqSchema,
   postSchema,
   projectSchema,
+  quoteSchema,
   servicesSchema,
   type CaseStudy,
+  type Cv,
   type Faq,
   type Post,
   type Project,
+  type Quote,
   type ServicesContent,
 } from "@mtm/shared";
 import type { z } from "zod";
@@ -57,8 +61,14 @@ export function createRepository(source: ContentSource) {
 
   const faq = async (): Promise<Faq> => check(faqSchema, await source.faq(), "questions", source);
 
+  const quotes = async (): Promise<Quote[]> => check(quoteSchema.array(), await source.quotes(), "quotes", source);
+
+  const cv = async (): Promise<Cv> => check(cvSchema, await source.cv(), "CV", source);
+
   return {
     getFaq: faq,
+    getQuotes: quotes,
+    getCv: cv,
     getProjects: projects,
     getPosts: posts,
     getPost: async (slug: string) => (await posts()).find((post) => post.slug === slug) ?? null,
@@ -68,6 +78,6 @@ export function createRepository(source: ContentSource) {
   };
 }
 
-export const { getProjects, getPosts, getPost, getCaseStudies, getCaseStudy, getServices, getFaq } = createRepository(
+export const { getProjects, getPosts, getPost, getCaseStudies, getCaseStudy, getServices, getFaq, getQuotes, getCv } = createRepository(
   pickSource({ DATA_SOURCE: process.env.DATA_SOURCE, CONTENT_API_URL: process.env.CONTENT_API_URL }),
 );

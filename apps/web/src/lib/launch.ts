@@ -57,7 +57,10 @@ export function siteAddress(env: Env): string {
   return vercel ? `https://${vercel}` : "";
 }
 
-export function checkLaunch(env: Env, content: { samplePosts: number; unansweredQuestions: number }): LaunchReport {
+export function checkLaunch(
+  env: Env,
+  content: { samplePosts: number; unansweredQuestions: number; sampleQuotes?: number; hasCv?: boolean },
+): LaunchReport {
   const errors: string[] = [];
   const missing: string[] = [];
   const notes: string[] = [];
@@ -96,6 +99,10 @@ export function checkLaunch(env: Env, content: { samplePosts: number; unanswered
   if (content.unansweredQuestions > 0) {
     notes.push(`${content.unansweredQuestions} questions on the FAQ page have no answer yet, so they are not shown.`);
   }
+  if (content.sampleQuotes) {
+    notes.push(`${content.sampleQuotes} quotes on the home page are placeholders: replace them in src/content/quotes.json.`);
+  }
+  if (content.hasCv === false) notes.push("No CV file yet: add public/cv/cv.pdf so the download works.");
   const waiting = Object.entries(CONTACT_SETTINGS)
     .filter(([, name]) => profiles.includes(name) && !value(env, name))
     .map(([key]) => (key === "linkedin" ? "LinkedIn" : key[0].toUpperCase() + key.slice(1)));

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/ui/Logo";
 import { site } from "@/config/site";
-import { prefersReducedMotion } from "@/lib/motion";
+import { motionOff } from "@/lib/motion";
+import { subscribePrefs } from "@/lib/prefs";
 import { afterLoader } from "@/lib/ready";
 import type { Mark3D } from "@/lib/mark3d/scene";
 
@@ -22,6 +23,7 @@ export default function HeroMark() {
   useEffect(() => {
     let cancelled = false;
     let created: Mark3D | null = null;
+    let unfollow: (() => void) | undefined;
     const cancel = afterLoader(async () => {
       const { createMark3D } = await import("@/lib/mark3d/scene");
       const canvas = canvasRef.current;
@@ -32,15 +34,19 @@ export default function HeroMark() {
         canvas,
         handle,
         surface,
-        still: prefersReducedMotion(),
+        still: motionOff(),
         onLost: () => setSolid(false),
         onRestore: () => setSolid(true),
       });
-      if (created) setSolid(true);
+      if (created) {
+        setSolid(true);
+        unfollow = subscribePrefs(() => created?.setStill(motionOff()));
+      }
     });
     return () => {
       cancelled = true;
       cancel();
+      unfollow?.();
       created?.destroy();
     };
   }, []);

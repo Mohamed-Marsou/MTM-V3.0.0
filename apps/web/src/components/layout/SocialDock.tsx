@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { contactConfig } from "@/config/site";
+import { contactConfig, cvFile } from "@/config/site";
 import { socialLinks, type SocialId } from "@/lib/contact/channels";
 
 /**
@@ -66,9 +66,42 @@ const EXTRAS: Partial<Record<SocialId, ReactNode>> = {
   ),
 };
 
+/** A sheet whose arrow drops into the tray. */
+const CV_MARK = (
+  <svg viewBox="0 0 24 24">
+    <path className="sheet" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" />
+    <path className="drop" d="M12 10.5v5.5M9.5 13.8l2.5 2.5 2.5-2.5" />
+    <path className="tray" d="M9 18.6h6" />
+  </svg>
+);
+
+/** The last mark in the row downloads the CV. */
+function CvDownload() {
+  const content = (
+    <>
+      <span className="socialFace" aria-hidden="true">
+        <span className="socialFill" />
+        {CV_MARK}
+      </span>
+      <span className="socialName" aria-hidden="true">
+        {cvFile.href ? "Download CV" : "CV · soon"}
+      </span>
+    </>
+  );
+  return cvFile.href ? (
+    <a className="socialItem cv" href={cvFile.href} download={cvFile.downloadName} aria-label="Download CV (PDF)" data-magnetic>
+      {content}
+    </a>
+  ) : (
+    <button type="button" className="socialItem cv" aria-disabled="true" aria-label="CV download coming soon" data-magnetic>
+      {content}
+    </button>
+  );
+}
+
 export default function SocialDock() {
   return (
-    <ul className="social" aria-label="MTM elsewhere">
+    <ul className="social" aria-label="MTM elsewhere, and the CV">
       {socialLinks(contactConfig).map((item) => {
         const content = (
           <>
@@ -97,6 +130,9 @@ export default function SocialDock() {
           </li>
         );
       })}
+      <li>
+        <CvDownload />
+      </li>
     </ul>
   );
 }

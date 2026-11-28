@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useMotionOff } from "@/components/theme/usePrefs";
 import Logo from "@/components/ui/Logo";
 import { useEclipse } from "@/components/ui/useEclipse";
 import { skills } from "@/content/about";
-import { prefersReducedMotion } from "@/lib/motion";
+import { motionOff } from "@/lib/motion";
 import { CARD_EVERY_MS, CARD_PAINTED_MS, CARD_TURN_MS, nextIndex } from "@/lib/portrait";
 
 /**
@@ -25,6 +26,7 @@ export default function Portrait() {
   const timers = useRef<number[]>([]);
   const { mark, play } = useEclipse();
   const eclipse = () => play(() => undefined);
+  const still = useMotionOff();
 
   const target = coming ?? shown;
   const skill = shown === null ? null : skills[shown];
@@ -38,7 +40,7 @@ export default function Portrait() {
   const turnTo = (index: number) => {
     if (index === target) return;
     clear();
-    if (prefersReducedMotion()) {
+    if (motionOff()) {
       setComing(null);
       setShown(index);
       return;
@@ -67,7 +69,7 @@ export default function Portrait() {
 
   // Moves on by itself while on screen and nobody is holding it.
   useEffect(() => {
-    if (!seen || held || coming !== null || prefersReducedMotion()) return;
+    if (!seen || held || coming !== null || still) return;
     const timer = window.setTimeout(() => {
       setChosen(false);
       turnTo(nextIndex(shown, skills.length));

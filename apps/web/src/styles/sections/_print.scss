@@ -1,0 +1,107 @@
+// Paper: the words and pictures, black on white, without the page's furniture.
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface2: #ffffff;
+    --ink: #111111;
+    --muted: #333333;
+    --line: #bbbbbb;
+    --ember: #842c04;
+    --peri: #20259b;
+    --cardshadow: none;
+    --glow: transparent;
+  }
+
+  // Everything is shown as it ends up, with nothing waiting for an entrance.
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body,
+  html .site {
+    background: #ffffff !important;
+    color: #111111;
+  }
+
+  html em,
+  html .csNo,
+  html .ctNo,
+  html .nfNumber > span {
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ember) !important;
+  }
+
+  html :is(.navbar, .footer, .skipLink, .cur, .spot, .progress, .loader, .starfield, .menuScrim, .marquee, .orb, .scrollCue, .actions, .moreRow, .sendScene, .studio, .backLink) {
+    display: none !important;
+  }
+
+  html .block {
+    padding-top: 28px;
+    padding-bottom: 0;
+  }
+
+  html .pageHero,
+  html .policy,
+  html .hero {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  html .h2,
+  html .pageTitle,
+  html .hero .title {
+    max-width: none;
+    font-size: 26pt;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  html :is(.panel, .tile, figure, .step, .quote) {
+    break-inside: avoid;
+  }
+
+  // The stacked project cards become a plain list.
+  html .card {
+    position: static !important;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    break-inside: avoid;
+  }
+
+  html .card .cover {
+    display: none;
+  }
+
+  // Where an outside link goes is written after it.
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+}

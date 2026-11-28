@@ -9,4 +9,6 @@ export interface ContentSource {
   caseStudies(): Promise<unknown>;
   services(): Promise<unknown>;
   faq(): Promise<unknown>;
+  quotes(): Promise<unknown>;
+  cv(): Promise<unknown>;
 }

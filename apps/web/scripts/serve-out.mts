@@ -20,6 +20,8 @@ const types: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".pdf": "application/pdf",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
 };
@@ -59,8 +61,8 @@ function pathOf(url: string): string | null {
 }
 
 function resolveFile(path: string): string | null {
-  // Hidden files are never served.
-  if (path.split("/").some((part) => part.startsWith("."))) return null;
+  // Hidden files are never served; /.well-known is the public exception.
+  if (path.split("/").some((part) => part.startsWith(".") && part !== ".well-known")) return null;
   let file = normalize(join(root, path));
   if (file !== root && !file.startsWith(root + sep)) return null;
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");

@@ -9,6 +9,8 @@ import { drift, FLOAT_MS, limit, restingSun, settled, spring } from "./motion";
 import { FRAGMENT_SHADER, VERTEX_SHADER } from "./shaders";
 
 export interface Mark3D {
+  /** Stops or restarts the motion the mark makes by itself. */
+  setStill(still: boolean): void;
   destroy(): void;
 }
 
@@ -72,7 +74,8 @@ export function parseColor(value: string): [number, number, number] {
 }
 
 export function createMark3D(options: Mark3DOptions): Mark3D | null {
-  const { canvas, handle, surface, still } = options;
+  const { canvas, handle, surface } = options;
+  let still = options.still;
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: "low-power" });
   if (!gl) return null;
   let uniforms = setUp(gl);
@@ -368,6 +371,12 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
   draw(performance.now());
 
   return {
+    setStill(next) {
+      still = next;
+      if (still) tilt.yaw = tilt.pitch = 0;
+      previous = 0;
+      wake();
+    },
     destroy() {
       cancelAnimationFrame(request);
       watchSize.disconnect();

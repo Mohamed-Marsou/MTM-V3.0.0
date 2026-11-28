@@ -1,7 +1,8 @@
-// Draws the share card of every page (public/og/*.webp) and the home screen icons.
+// Draws the share card of every page (public/og/*.jpg) and the home screen icons.
 // Run after changing the brand: npm run brand
 // Uses the installed Google Chrome. The icons stay PNG and ICO because phones and
-// browsers require those formats; every other image is WebP.
+// browsers require those formats, and the share cards are JPEG because some apps
+// that preview links do not show WebP. Every other image is WebP.
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,7 +24,9 @@ const CARDS: { file: string; kicker: string; title: string }[] = [
   { file: "faq", kicker: "Questions", title: "Straight<br><em>answers.</em>" },
   { file: "blog", kicker: "The MTM blog", title: "Notes from<br><em>the night side.</em>" },
   { file: "contact", kicker: "Contact MTM", title: "Let's make<br>it <em>glow.</em>" },
+  { file: "cv", kicker: "Curriculum vitae", title: "The short<br><em>version.</em>" },
   { file: "privacy", kicker: "Privacy", title: "Your words<br>stay <em>yours.</em>" },
+  { file: "accessibility", kicker: "Accessibility", title: "Made for<br><em>everyone.</em>" },
 ];
 
 const stars = [
@@ -63,8 +66,9 @@ try {
     await page.setContent(card(kicker, title), { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     const shot = await page.screenshot({ type: "png" });
-    const target = join("public", "og", `${file}.webp`);
-    await sharp(shot).webp({ quality: 82 }).toFile(join(root, target));
+    const target = join("public", "og", `${file}.jpg`);
+    // Full colour sampling keeps the thin coloured lettering sharp.
+    await sharp(shot).jpeg({ quality: 88, chromaSubsampling: "4:4:4", mozjpeg: true }).toFile(join(root, target));
     written.push(target);
   }
 } finally {
@@ -104,7 +108,7 @@ header.writeUInt32LE(22, 18);
 await save(join("src", "app", "favicon.ico"), Buffer.concat([header, small]));
 
 for (const file of written) console.log(`${file}: ${(statSync(join(root, file)).size / 1024).toFixed(1)} KB`);
-// Fails early if a card was not written as WebP.
+// Fails early if a card was not written as JPEG.
 for (const { file } of CARDS) {
-  if (readFileSync(join(root, "public", "og", `${file}.webp`)).subarray(8, 12).toString() !== "WEBP") throw new Error(`${file} is not WebP`);
+  if (readFileSync(join(root, "public", "og", `${file}.jpg`)).readUInt16BE(0) !== 0xffd8) throw new Error(`${file} is not JPEG`);
 }

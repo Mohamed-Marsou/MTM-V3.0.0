@@ -56,6 +56,22 @@ test("leaves even if the rest of the site never arrives", async ({ page, errors 
   errors.splice(0);
 });
 
+test("plays only on the first visit", async ({ page }) => {
+  await open(page, "/");
+  await page.reload();
+  expect(await page.evaluate(state)).toBeNull();
+  await expect(page.locator("#loader")).toBeHidden();
+  await page.goto("/about/");
+  expect(await page.evaluate(state)).toBeNull();
+});
+
+test("stays away with motion paused", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("mtm-motion", "paused"));
+  await page.goto("/");
+  expect(await page.evaluate(state)).toBeNull();
+  await expect(page.locator("#loader")).toBeHidden();
+});
+
 test("stays away with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

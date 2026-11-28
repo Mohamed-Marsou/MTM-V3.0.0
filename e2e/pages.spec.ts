@@ -8,7 +8,7 @@ for (const path of PAGES) {
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{50,160}/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\/[\w-]+\.webp$/);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\/[\w-]+\.jpg$/);
       expect((await page.title()).length).toBeLessThanOrEqual(60);
       const data = await page.$$eval('script[type="application/ld+json"]', (scripts) => scripts.map((script) => JSON.parse(script.textContent!)));
       expect(data.length).toBeGreaterThan(0);
@@ -110,7 +110,7 @@ test("serves the files search engines and phones ask for", async ({ request }, i
     ["/sitemap.xml", "xml"],
     ["/blog/feed.xml", "rss"],
     ["/manifest.webmanifest", "manifest"],
-    ["/og/home.webp", "image/webp"],
+    ["/og/home.jpg", "image/jpeg"],
     ["/icon.svg", "svg"],
     ["/favicon.ico", "icon"],
     ["/apple-icon.png", "image/png"],

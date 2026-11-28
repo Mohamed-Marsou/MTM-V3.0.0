@@ -205,6 +205,31 @@ export const faqSchema = z.object({
     .min(1),
 });
 
+/* ---------- Quotes ---------- */
+
+export const quoteSchema = z.object({
+  id: slug,
+  /** The project the words are about. */
+  project: slug,
+  text,
+  name: text,
+  role: text,
+  /** Sample quotes are placeholders, and are labelled as samples on the page. */
+  sample: z.boolean(),
+});
+
+/* ---------- CV ---------- */
+
+/** An empty list is simply not shown. */
+export const cvSchema = z.object({
+  summary: text,
+  experience: z.array(z.object({ title: text, place: text, period: text, points: z.array(text) })),
+  education: z.array(z.object({ title: text, place: text, period: text })),
+  languages: z.array(z.object({ name: text, level: text })),
+});
+
+export type Quote = z.infer<typeof quoteSchema>;
+export type Cv = z.infer<typeof cvSchema>;
 export type Picture = z.infer<typeof pictureSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Post = z.infer<typeof postSchema>;
