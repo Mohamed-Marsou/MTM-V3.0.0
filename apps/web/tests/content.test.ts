@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CONTACT_NEEDS } from "@mtm/shared";
+import quickAnswers from "@/content/answer-moon.json";
 import { apiSource } from "@/lib/content/api-source";
 import { jsonSource } from "@/lib/content/json-source";
 import { createRepository, getCaseStudies, getCv, getFaq, getPosts, getProjects, getQuotes, getServices, pickSource } from "@/lib/content/repository";
@@ -80,6 +81,15 @@ describe("the Altio offer", () => {
     // No question is left without an answer, and no price is quoted.
     expect(answers.every((item) => item.answer)).toBe(true);
     expect(JSON.stringify(answers)).not.toMatch(/\bMAD\b|dirham/i);
+  });
+});
+
+describe("the moon that answers", () => {
+  it("only shows numbers the site already states", async () => {
+    const [faq, services] = await Promise.all([getFaq(), getServices()]);
+    const stated = JSON.stringify([faq, services]).replaceAll(" hours", "h");
+    for (const item of quickAnswers) expect(stated, item.ask).toContain(item.number);
+    expect(new Set(quickAnswers.map((item) => item.ask)).size).toBe(quickAnswers.length);
   });
 });
 

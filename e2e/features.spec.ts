@@ -145,11 +145,13 @@ test("the offer promises a free design in 48 hours and leads to the questions", 
 test("the FAQ answers the 72 hours and the payment plan, by subject", async ({ page }) => {
   await open(page, "/faq/");
   await expect(page.locator(".qs details")).toHaveCount(11);
-  await expect(page.getByText("it can take up to 72 hours")).toBeVisible();
+  // The list of questions, apart from the short answers beside the moon.
+  const list = page.locator("#questions");
+  await expect(list.getByText("it can take up to 72 hours")).toBeVisible();
   await page.getByRole("button", { name: "Price and payment" }).click();
   await expect(page.locator(".fqGroup:visible")).toHaveCount(1);
   // The first question of a subject is open; a click closes it and opens it again.
-  const answer = page.getByText("30% when you approve the design");
+  const answer = list.getByText("30% when you approve the design");
   await expect(answer).toBeVisible();
   await page.getByText("Is there a payment plan?").click();
   await expect(answer).toBeHidden();

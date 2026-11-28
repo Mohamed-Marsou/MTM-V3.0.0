@@ -145,7 +145,7 @@ test("on phones every drawing comes before its words", async ({ page }) => {
     ["/services/", ".svThread", ".svHero .intro"],
     ["/services/", ".packCard.shown .svArt", ".packCard.shown .packText"],
     ["/services/", ".freeClock", ".freeText"],
-    ["/faq/", ".fqOrbit", ".fqHero .intro"],
+    ["/faq/", ".fqMoon", ".fqHero .intro"],
     ["/about/", ".portrait", ".portraitHero .intro"],
     ["/about/", ".craftBig", ".craftGrid"],
     ["/about/", ".where .dial", ".whereText"],

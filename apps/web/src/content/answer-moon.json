@@ -1,0 +1,26 @@
+[
+  {
+    "ask": "How fast is my design?",
+    "number": "48h",
+    "label": "Free design",
+    "answer": "Usually within 48 hours, up to 72 for complex work.",
+    "tone": "tEmber",
+    "moon": "m5"
+  },
+  {
+    "ask": "What do I pay to start?",
+    "number": "30%",
+    "label": "To get started",
+    "answer": "30% when you approve the design, then 30% and 40%.",
+    "tone": "tPeri",
+    "moon": "m7"
+  },
+  {
+    "ask": "Who answers after launch?",
+    "number": "24/7",
+    "label": "Priority answers",
+    "answer": "The Managed pack gives you priority answers.",
+    "tone": "tMint",
+    "moon": "m9"
+  }
+]

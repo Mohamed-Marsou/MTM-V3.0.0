@@ -1,8 +1,10 @@
 import Link from "next/link";
+import AnswerMoon from "@/components/pages/faq/AnswerMoon";
 import FaqBrowser from "@/components/pages/faq/FaqBrowser";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { contactConfig, pages } from "@/config/site";
+import quickAnswers from "@/content/answer-moon.json";
 import { FAQ_ANCHOR, FREE_DESIGN_ANCHOR } from "@/lib/anchors";
 import { whatsappAddress } from "@/lib/contact/channels";
 import { getFaq } from "@/lib/content/repository";
@@ -34,14 +36,7 @@ export default async function FaqPage() {
 
       <section className="pageHero fqHero wrap">
         <Stars count={40} />
-        <div className="fqOrbit fade f2" aria-hidden="true">
-          <span className="fqRing" />
-          <span className="fqRing two" />
-          <b className="disp">?</b>
-          <i>48h</i>
-          <i>30%</i>
-          <i>24/7</i>
-        </div>
+        <AnswerMoon items={quickAnswers} />
         <div className="intro">
           <p className="kicker fade f1">Questions</p>
           <h1 className="disp pageTitle fade">
