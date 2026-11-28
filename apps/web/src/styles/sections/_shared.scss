@@ -2,19 +2,25 @@
 
 /* ---------- Entrances ---------- */
 .fade {
-  animation: fade 1.2s var(--ease) both;
+  animation: fade .6s var(--ease) both;
 }
 
 .f1 {
-  animation-delay: .1s;
+  animation-delay: .04s;
 }
 
 .f2 {
-  animation-delay: .85s;
+  animation-delay: .16s;
 }
 
 .f3 {
-  animation-delay: 1.05s;
+  animation-delay: .24s;
+}
+
+// A headline only slides. Text that starts invisible shows late, and browsers
+// count it late.
+.pageTitle.fade {
+  animation-name: settle;
 }
 
 .actions {

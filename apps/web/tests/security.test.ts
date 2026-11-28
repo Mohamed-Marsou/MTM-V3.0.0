@@ -111,4 +111,12 @@ describe("hosting headers", () => {
     const rule = config.headers.find((item) => item.source.startsWith("/_next/static"))!;
     expect(rule.headers[0].value).toContain("immutable");
   });
+
+  it("keeps project pictures for a week, without touching the pages beside them", () => {
+    const rule = config.headers.find((item) => item.source.startsWith("/work/"))!;
+    expect(rule.headers[0].value).toContain("max-age=604800");
+    const matches = new RegExp(`^${rule.source}$`);
+    expect(matches.test("/work/deverda/every-screen-640.webp")).toBe(true);
+    expect(matches.test("/work/deverda/")).toBe(false);
+  });
 });

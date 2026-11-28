@@ -4,7 +4,15 @@ import { describe, expect, it } from "vitest";
 import { ECLIPSE_MS, MARK } from "@/lib/eclipse";
 import details from "@/config/contact.json";
 import { checkLaunch, mayBuild, siteAddress, withContactDetails } from "@/lib/launch";
-import { LOADER_CYCLE_MS, LOADER_LIMIT_MS, loaderFrames } from "@/lib/loader";
+import {
+  LOADER_CYCLE_MS,
+  LOADER_FADE_MS,
+  LOADER_LIMIT_MS,
+  LOADER_MIN_MS,
+  LOADER_SKIP_AFTER_MS,
+  loaderFrames,
+  loaderScript,
+} from "@/lib/loader";
 import { isIndexable, pageMetadata, TITLE_LIMIT } from "@/lib/seo";
 import { themeScript } from "@/lib/theme";
 
@@ -160,8 +168,22 @@ describe("the loading screen", () => {
     expect(Math.max(...frames.map((frame) => frame[2]))).toBeGreaterThan(MARK.sun.r);
   });
 
-  it("always leaves after a few seconds", () => {
+  it("never holds a page back", () => {
     expect(LOADER_CYCLE_MS).toBeGreaterThanOrEqual(ECLIPSE_MS);
-    expect(LOADER_LIMIT_MS).toBeLessThanOrEqual(5000);
+    expect(LOADER_MIN_MS + LOADER_FADE_MS).toBeLessThan(1000);
+    expect(LOADER_LIMIT_MS).toBeLessThanOrEqual(2000);
+  });
+
+  it("is skipped when the visit has already been slow", () => {
+    const start = (waited: number) => {
+      const set: string[] = [];
+      const document = { documentElement: { setAttribute: (name: string) => set.push(name) }, readyState: "loading" };
+      const nothing = () => 0;
+      const run = new Function("document", "window", "performance", "requestAnimationFrame", "addEventListener", "setTimeout", loaderScript());
+      run(document, {}, { now: () => waited }, nothing, nothing, nothing);
+      return set;
+    };
+    expect(start(200)).toEqual(["data-loading"]);
+    expect(start(LOADER_SKIP_AFTER_MS + 1)).toEqual([]);
   });
 });
