@@ -137,6 +137,18 @@ export default function PrivacyPage() {
           <p>I keep messages only as long as needed to answer you and to follow up on the work we discuss.</p>
         </section>
 
+        {features.chat && (
+          <section aria-labelledby="chat">
+            <h2 className="disp" id="chat">
+              The chat helper
+            </h2>
+            <p>
+              The helper in the corner gives automatic replies. What you type stays on the page you are using and is not saved.
+              It is sent only if you open one of the links it offers, such as WhatsApp or email, and press send there.
+            </p>
+          </section>
+        )}
+
         <section aria-labelledby="hosting">
           <h2 className="disp" id="hosting">
             Hosting

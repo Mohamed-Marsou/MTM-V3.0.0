@@ -47,6 +47,8 @@ export const contactConfig = {
 };
 
 export const features = {
+  /** The chat helper in the corner. NEXT_PUBLIC_CHAT=off removes it. */
+  chat: env(process.env.NEXT_PUBLIC_CHAT).toLowerCase() !== "off",
   /** The logo screen on a first visit. NEXT_PUBLIC_SITE_LOADER=off removes it. */
   loader: env(process.env.NEXT_PUBLIC_SITE_LOADER).toLowerCase() !== "off",
   /**

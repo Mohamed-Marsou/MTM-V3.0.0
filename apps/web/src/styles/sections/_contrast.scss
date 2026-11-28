@@ -108,6 +108,11 @@ $gradient-words: "html em, html .csNo, html .ctNo, html .nfNumber > span, html .
     background: CanvasText;
   }
 
+  html .chatLauncher,
+  html .chatBubble {
+    forced-color-adjust: none;
+  }
+
   html .btn::before {
     display: none;
   }

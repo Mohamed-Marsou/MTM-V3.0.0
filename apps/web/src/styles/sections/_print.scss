@@ -46,7 +46,7 @@
     color: var(--ember) !important;
   }
 
-  html :is(.navbar, .footer, .skipLink, .cur, .spot, .progress, .loader, .starfield, .menuScrim, .marquee, .orb, .scrollCue, .actions, .moreRow, .sendScene, .studio, .backLink) {
+  html :is(.navbar, .footer, .skipLink, .cur, .spot, .progress, .loader, .starfield, .menuScrim, .marquee, .orb, .scrollCue, .actions, .moreRow, .sendScene, .studio, .backLink, .chat) {
     display: none !important;
   }
 

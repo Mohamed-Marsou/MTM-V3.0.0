@@ -43,7 +43,7 @@ input sizes, accessibility rules in both themes, navigation, page features, the
 contact form (with the email service faked), the theme, the loader, the cursor, the 3D mark and the security
 policy. Also: pausing motion, the pointer switch, focus never hidden, the
 browser's text size doubled (Chrome), the smallest text, high and more contrast,
-printing, the CV and the accessibility page.
+printing, the CV, the accessibility page and the chat helper.
 
 GitHub runs the same command on every push (`.github/workflows/check.yml`).
 

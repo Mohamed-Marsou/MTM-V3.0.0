@@ -61,6 +61,7 @@ Run these from the project folder.
 | `npm run lint` | ESLint |
 | `npm run test` | Unit tests |
 | `npm run test:e2e` | Builds, then drives the site in real browsers |
+| `npm run speed` | Times every page on slower networks, after a build (about 20 minutes) |
 | `npm run seo` | Reads the built pages and checks titles, links, share cards and structured data |
 | `npm run audit:prod` | Looks for known problems in the packages the site ships with |
 | `npm run brand` | Redraws the share cards and app icons after the logo changes |
@@ -133,6 +134,22 @@ The footer's CV icon and the button on `/cv/` start downloading it; until then
 both say it is coming. The words on the page come from
 `apps/web/src/content/cv.json` (profile, experience, education, languages; an
 empty list is not shown), the projects and the About page's craft table.
+
+## The chat helper
+
+The round button in the corner opens a small chat. It has no server: five saved
+answers (chosen in `apps/web/src/content/chat.json`, taken word for word from
+`faq.json`), and for anything typed a short reply with links to Instagram, email
+and WhatsApp. Nothing typed is sent unless the visitor opens a link.
+`NEXT_PUBLIC_CHAT=off` removes it.
+
+## Installing it as an app
+
+Phones and computers can install the site. After the first visit a service worker
+keeps the pages, so they open without a connection; online visits always read the
+newest version. The worker is written at each build (`scripts/make-worker.mts`).
+For a new iPhone or iPad screen size add a line to `IOS_SCREENS` in
+`lib/pwa.ts` and run `npm run splash -w @mtm/web`.
 
 ## What visitors can adjust
 

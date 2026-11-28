@@ -36,7 +36,7 @@ summary {
 }
 
 .footBase {
-  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 
 // Touch screens have no hover, so buttons answer when pressed.
@@ -90,4 +90,13 @@ summary {
 // Short link names are still easy to tap.
 .col a {
   min-width: 44px;
+}
+
+// Very large text on a narrow screen (the em here follows the browser's text
+// size): long words may break rather than run off the side.
+@media (max-width: 15em) {
+  .site * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }

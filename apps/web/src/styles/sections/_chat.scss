@@ -1,0 +1,510 @@
+// The chat helper: a small sun in the corner that opens a short conversation.
+.chat {
+  position: fixed;
+  z-index: 48;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+// The phone menu has the whole screen.
+html.menuOpen .chat {
+  display: none;
+}
+
+/* ---------- The button ---------- */
+.chatLauncher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ember), var(--peri));
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--peri) 45%, transparent);
+  cursor: pointer;
+  animation: appear .8s var(--ease) .5s both;
+  transition: scale .45s var(--ease), box-shadow .45s;
+
+  // A soft ring that breathes out from the button.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--ember);
+    pointer-events: none;
+    animation: chatWave 3.4s ease-out infinite;
+  }
+}
+
+// A moon in orbit, like the pointer's.
+.chatOrbit {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: spin 5s linear infinite;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--peri);
+    box-shadow: 0 0 10px 2px var(--peri);
+  }
+}
+
+// A speech bubble with three dots; opening turns it into a cross.
+.chatBubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 30px;
+  height: 24px;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--bg);
+  transition: width .45s var(--ease), height .45s var(--ease), border-radius .45s var(--ease), background-color .3s, rotate .5s var(--ease);
+
+  i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+    animation: chatDot 1.8s ease-in-out infinite;
+    transition: all .45s var(--ease);
+
+    &:nth-child(2) {
+      animation-delay: .18s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: .36s;
+    }
+  }
+}
+
+.chat.open .chatBubble {
+  width: 24px;
+  height: 24px;
+  rotate: 90deg;
+  background: transparent;
+
+  i {
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--bg);
+    animation: none;
+    rotate: 45deg;
+
+    &:nth-child(2) {
+      rotate: -45deg;
+    }
+
+    &:nth-child(3) {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------- The panel ---------- */
+.chatPanel {
+  display: flex;
+  flex-direction: column;
+  width: min(25rem, calc(100vw - 32px));
+  height: min(38rem, calc(100vh - 190px));
+  height: min(38rem, calc(100dvh - 190px));
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(8, 8, 30, .4);
+  transform-origin: 100% 100%;
+  animation: chatOpen .5s var(--ease) both;
+
+  &:focus,
+  &:focus-visible {
+    outline: 0;
+  }
+}
+
+.chatHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 18px;
+  border-bottom: 1px solid var(--line);
+
+  > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  p {
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ember);
+      animation: pulse 2s ease-in-out infinite;
+    }
+  }
+
+  .chatClose {
+    font: 300 1.75rem/1 var(--display);
+  }
+}
+
+.chatFace {
+  display: flex;
+
+  .logo {
+    width: 34px;
+    height: 34px;
+    animation: bob 5s ease-in-out infinite;
+  }
+}
+
+.chatLog {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  > * {
+    flex: none;
+  }
+
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+// The greeting rises word by word.
+.chatHello {
+  .disp {
+    font-size: 1.75rem;
+    line-height: 1.2;
+
+    span {
+      display: inline-block;
+      white-space: pre;
+      animation: fade .7s var(--ease) calc(.15s + var(--i) * .09s) both;
+    }
+  }
+
+  > p + p {
+    margin-top: 6px;
+    color: var(--muted);
+    animation: fade .7s var(--ease) .6s both;
+  }
+}
+
+.chatMsg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 88%;
+  animation: chatIn .5s var(--ease) both;
+
+  > p {
+    padding: 11px 15px;
+    border: 1px solid var(--line);
+    border-radius: 20px 20px 20px 6px;
+    background: var(--surface2);
+    font-size: .9375rem;
+    overflow-wrap: anywhere;
+  }
+
+  &.visitor {
+    align-self: flex-end;
+    align-items: flex-end;
+
+    > p {
+      border-color: var(--ink);
+      border-radius: 20px 20px 6px 20px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+  }
+}
+
+.chatThinking {
+  align-self: flex-start;
+  display: flex;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--surface2);
+  animation: chatIn .35s var(--ease) both;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ember);
+    animation: chatDot 1s ease-in-out infinite;
+
+    &:nth-of-type(2) {
+      animation-delay: .15s;
+    }
+
+    &:nth-of-type(3) {
+      background: var(--peri);
+      animation-delay: .3s;
+    }
+  }
+}
+
+// Reply on WhatsApp, and the three ways to a person.
+.chatSend,
+.chatWay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 700;
+  transition: translate .4s var(--ease), box-shadow .4s, border-color .3s;
+}
+
+.chatSend,
+a.chatWay.whatsapp {
+  border-color: transparent;
+  background: #16813f;
+  color: #fff;
+}
+
+.chatSend {
+  position: relative;
+  animation: chatIn .5s var(--ease) .25s both, chatCall 2.6s ease-out 1.2s infinite;
+
+  svg {
+    animation: chatFly 2.6s var(--ease) 1.2s infinite;
+  }
+}
+
+.chatWays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    animation: chatIn .5s var(--ease) calc(.2s + var(--i) * .12s) both;
+  }
+
+  a.instagram {
+    border-color: transparent;
+    background: linear-gradient(110deg, #a8235f, #7a2fa8 60%, #3f49b8);
+    color: #fff;
+  }
+
+  .soon {
+    border-style: dashed;
+    color: var(--muted);
+  }
+}
+
+.chatPicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+
+  li {
+    animation: chatIn .55s var(--ease) calc(.7s + var(--i) * .08s) both;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 600 .875rem var(--font-figtree), system-ui, sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: translate .4s var(--ease), border-color .3s, background-color .3s;
+  }
+}
+
+.chatForm {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface2);
+    color: var(--ink);
+    font: 500 1rem var(--font-figtree), system-ui, sans-serif;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+  }
+
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    cursor: pointer;
+    transition: rotate .45s var(--ease), background-color .3s, color .3s;
+  }
+}
+
+@media (hover: hover) {
+  .chatLauncher:hover {
+    scale: 1.08;
+    box-shadow: 0 18px 44px color-mix(in srgb, var(--ember) 55%, transparent);
+  }
+
+  .chatPicks button:hover {
+    translate: 0 -3px;
+    border-color: var(--ember);
+    background: color-mix(in srgb, var(--ember) 12%, transparent);
+  }
+
+  .chatSend:hover,
+  a.chatWay:hover {
+    translate: 0 -3px;
+    box-shadow: var(--cardshadow);
+    color: #fff;
+  }
+
+  a.chatWay.gmail:hover {
+    border-color: var(--ember);
+    color: var(--ink);
+  }
+
+  .chatForm button:hover {
+    rotate: 20deg;
+    background: var(--ember);
+    color: var(--on-ember);
+  }
+}
+
+// A short screen gives the talk more of its height.
+@media (max-height: 37.5em) {
+  .chatPanel {
+    height: calc(100dvh - 104px);
+    min-height: 220px;
+  }
+
+  .chatHead {
+    padding-block: 8px;
+  }
+}
+
+@keyframes chatOpen {
+  from {
+    opacity: 0;
+    scale: .8;
+    translate: 0 24px;
+  }
+}
+
+@keyframes chatIn {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: .96;
+  }
+}
+
+@keyframes chatDot {
+  30% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes chatWave {
+  from {
+    opacity: .8;
+  }
+
+  70%,
+  to {
+    opacity: 0;
+    scale: 1.55;
+  }
+}
+
+@keyframes chatCall {
+  from {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, .55);
+  }
+
+  60%,
+  to {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
+
+@keyframes chatFly {
+  20% {
+    translate: 4px -4px;
+  }
+
+  40% {
+    translate: 0 0;
+  }
+}

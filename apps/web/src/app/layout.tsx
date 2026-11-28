@@ -3,6 +3,7 @@ import { Figtree, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
+import ChatHelper from "@/components/chat/ChatHelper";
 import ContactTransition from "@/components/effects/ContactTransition";
 import PointerEffects from "@/components/effects/PointerEffects";
 import ServiceWorker from "@/components/effects/ServiceWorker";
@@ -12,6 +13,9 @@ import Navbar from "@/components/layout/Navbar";
 import SiteLoader from "@/components/loader/SiteLoader";
 import JsonLd from "@/components/ui/JsonLd";
 import { features, site, verification } from "@/config/site";
+import chat from "@/content/chat.json";
+import { savedAnswers } from "@/lib/chat";
+import { getFaq } from "@/lib/content/repository";
 import { loaderScript } from "@/lib/loader";
 import { prefsScript } from "@/lib/prefs";
 import { startupImages } from "@/lib/pwa";
@@ -64,7 +68,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const answers = features.chat ? savedAnswers(await getFaq(), chat.picks) : [];
+
   return (
     // The head scripts change data-theme and data-loading before React starts.
     <html
@@ -95,6 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <Navbar />
           {children}
           <Footer />
+          {features.chat && <ChatHelper greeting={chat.greeting} intro={chat.intro} person={chat.person} answers={answers} />}
         </div>
         {features.analytics && (
           <>

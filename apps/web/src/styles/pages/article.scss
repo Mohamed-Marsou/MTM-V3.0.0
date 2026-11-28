@@ -104,7 +104,7 @@
 @media (hover: hover) { .arMore a:hover { translate: 0 -6px; border-color: var(--ember); } }
 
 /* The reading moon: a shadow slides off as the page goes by. */
-.arMoon { position: fixed; z-index: 40; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 10px 6px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--cardshadow); transition: opacity .4s, translate .5s var(--ease); }
+.arMoon { position: fixed; z-index: 40; right: 24px; bottom: calc(92px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 10px 6px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--cardshadow); transition: opacity .4s, translate .5s var(--ease); }
 .arMoon span { position: relative; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: linear-gradient(135deg, var(--peri), var(--ember)); }
 .arMoon i { position: absolute; inset: 0; border-radius: 50%; background: var(--surface2); translate: calc(var(--p, 0) * -104% - 4%) 0; }
 .arMoon small { font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }

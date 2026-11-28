@@ -1,0 +1,12 @@
+{
+  "greeting": "Hi, good to see you.",
+  "intro": "I give automatic replies. Pick a question, or write your own.",
+  "person": "Thanks for your message. This is better talked over with a person. Reach me here:",
+  "picks": [
+    { "label": "How fast is the free design?", "question": "How fast do I get my free design?" },
+    { "label": "How much does a website cost?", "question": "How much does a website cost?" },
+    { "label": "Is there a payment plan?", "question": "Is there a payment plan?" },
+    { "label": "How long does a website take?", "question": "How long does a website take?" },
+    { "label": "What happens after launch?", "question": "What happens after launch?" }
+  ]
+}
