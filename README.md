@@ -65,7 +65,8 @@ Run these from the project folder.
 | `npm run seo` | Reads the built pages and checks titles, links, share cards and structured data |
 | `npm run audit:prod` | Looks for known problems in the packages the site ships with |
 | `npm run brand` | Redraws the share cards and app icons after the logo changes |
-| `npm run check` | Typecheck, lint, unit tests, build, SEO check and browser tests |
+| `npm run check` | Typecheck, lint, unit tests, build, SEO check and browser tests on all nine screens |
+| `npm run check:quick` | The same, with the browser tests on three screens: desktop Chrome, an Android phone and an iPhone |
 
 Stop `npm run preview` before building again: Windows will not replace a folder
 that is being served.

@@ -21,7 +21,9 @@ test("shows one wide post and four more, and turns the page", async ({ page }) =
   const second = await cards.locator("h3").allInnerTexts();
   expect(second.filter((title) => first.includes(title))).toEqual([]);
   await expect(next).toHaveAttribute("aria-disabled", "true");
-  await next.click({ force: true });
+  // Sent straight to the button: the page may still be scrolling to its new top,
+  // and a click at a screen position could land on a card instead.
+  await next.dispatchEvent("click");
   await expect(shelf).toContainText("Page 2 of 2");
   for (const card of await cards.all()) await expect(card).toHaveCSS("opacity", "1");
 

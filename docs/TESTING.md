@@ -10,6 +10,18 @@ npm run check
 The first command is needed once per computer. `check` runs, in order: type
 checking, lint, unit tests, a build, the SEO check and the browser tests.
 
+## The quick check
+
+```bash
+npm run check:quick
+```
+
+The same steps, with the browser tests on three screens only: desktop Chrome, an
+Android phone (Pixel 7) and an iPhone 14 Pro Max. Use it before everyday pushes.
+It skips the small laptop, the 320 wide phone, desktop Safari, the iPhone SE, the
+iPhone held sideways and the iPad, so run `npm run check` after layout changes.
+GitHub runs the full set on every push.
+
 ## Unit tests (`apps/web/tests`)
 
 | Area | What is checked |
