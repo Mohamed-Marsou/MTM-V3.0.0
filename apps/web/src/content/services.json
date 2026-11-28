@@ -1,54 +1,52 @@
 {
   "services": [
     {
-      "id": "design",
-      "title": "Interface design",
-      "short": "Design",
-      "text": "Layouts, design systems and motion that explains instead of decorating.",
-      "deliverables": ["Screens for phone and desktop", "Colours, type and buttons that match", "Motion shown, not described"],
-      "goals": ["website", "mobile-app"],
-      "art": "design",
-      "onHome": true
-    },
-    {
-      "id": "front",
-      "title": "Front-end build",
-      "short": "Front end",
-      "text": "Next.js, React, TypeScript and hand-written SCSS. Responsive, accessible and quick to load.",
-      "deliverables": ["Fast pages on every screen size", "Keyboard and screen-reader friendly", "Light and dark, done properly"],
-      "goals": ["website", "seo", "booking"],
-      "art": "code",
-      "onHome": true
-    },
-    {
-      "id": "back",
-      "title": "Back end and admin",
-      "short": "Back end",
-      "text": "Express, Prisma and SQL, with dashboards that let owners run their business without touching code.",
-      "deliverables": ["An admin area for your content", "Bookings, orders and messages", "Roles, so each person sees their part"],
-      "goals": ["dashboard", "booking", "secure-app"],
-      "art": "dashboard",
-      "onHome": true
-    },
-    {
-      "id": "mobile",
-      "title": "Mobile app design",
-      "short": "Mobile",
-      "text": "Product design for the small screen, shaped around what people do with one thumb.",
-      "deliverables": ["The main flows, screen by screen", "A prototype you can tap", "Screens ready for building"],
-      "goals": ["mobile-app"],
-      "art": "phones",
-      "onHome": false
-    },
-    {
       "id": "launch",
-      "title": "Launch quality",
-      "short": "Launch",
-      "text": "SEO, mobile-friendly pages, security basics and automated tests before anything goes live.",
-      "deliverables": ["Sitemap and structured data", "Checked sign-in and form input", "Automated tests and a handover guide"],
-      "goals": ["website", "seo", "secure-app"],
-      "art": "launch",
-      "onHome": true
+      "pack": "Launch",
+      "title": "Business websites",
+      "text": "Your business online, properly. A fast, custom site, built so a visitor can reach you in one tap.",
+      "deliverables": ["5 custom pages", "SEO foundations", "WhatsApp integration", "Mobile-first build", "Domain setup included", "3 free changes after launch"],
+      "fit": "Restaurants, clinics, local shops, real estate and small companies.",
+      "goals": ["website", "seo"],
+      "art": "site",
+      "featured": false,
+      "cta": "Start with Launch"
+    },
+    {
+      "id": "commerce",
+      "pack": "Commerce",
+      "title": "Online stores",
+      "text": "Sell online with confidence. A catalogue, a clear checkout and a simple way to manage orders.",
+      "deliverables": ["Online store and catalogue", "Cart and checkout", "Orders and product management", "SEO foundations", "Mobile-first build", "3 free changes after launch"],
+      "fit": "Clothing, cosmetics, food, crafts and any shop ready to sell online.",
+      "goals": ["booking", "website", "seo"],
+      "art": "store",
+      "featured": false,
+      "cta": "Open my store"
+    },
+    {
+      "id": "custom",
+      "pack": "Custom",
+      "title": "Web apps and platforms",
+      "text": "Built around how you work. Booking, clients, reports and an admin panel, when a spreadsheet stops being enough.",
+      "deliverables": ["Web app or platform", "Admin panel and dashboard", "Custom integrations", "Roles and secure login", "Scoped together with you", "Dedicated project plan"],
+      "fit": "Teams that outgrew manual work, booking businesses and platforms.",
+      "goals": ["dashboard", "booking", "secure-app", "mobile-app"],
+      "art": "app",
+      "featured": true,
+      "cta": "Build my tool"
+    },
+    {
+      "id": "managed",
+      "pack": "Managed",
+      "title": "Managed care",
+      "text": "We run it, you grow. Hosting, updates and improvements every month, so the technical side is never yours.",
+      "deliverables": ["Hosting, updates and fixes handled", "Monthly improvements", "Priority answers, 24/7", "Monthly report in plain words", "You get access, we handle the rest", "No technical work on your side"],
+      "fit": "Owners who want a site that stays fast, safe and current without lifting a finger.",
+      "goals": ["seo", "secure-app"],
+      "art": "managed",
+      "featured": false,
+      "cta": "Hand it over"
     }
   ],
   "goals": [
@@ -59,40 +57,52 @@
     { "id": "secure-app", "label": "Keep accounts safe", "phrase": "a secure web app", "icon": "secure" },
     { "id": "mobile-app", "label": "An app in a pocket", "phrase": "a mobile app", "icon": "mobile" }
   ],
+  "offer": {
+    "title": { "text": "Free design", "accent": "in 48 hours." },
+    "text": "Tell us about your business and see your homepage before you pay anything. Love it? We build it. Not for you? You owe nothing.",
+    "note": "48 to 72 hours, depending on complexity. No payment, no commitment.",
+    "steps": [
+      { "when": "Today", "title": "You tell us", "text": "A short note or a WhatsApp message." },
+      { "when": "48 hours", "title": "You get your design", "text": "Your homepage in Figma, for computer and phone." },
+      { "when": "Your call", "title": "You decide", "text": "Approve it and we build, or walk away." }
+    ]
+  },
+  "included": [
+    { "title": "Free design first", "text": "Your homepage in Figma before any payment.", "icon": "website" },
+    { "title": "SEO foundations", "text": "Clean structure and Google Business setup.", "icon": "seo" },
+    { "title": "WhatsApp built in", "text": "One tap from any page to a conversation.", "icon": "chat" },
+    { "title": "Tracking from day one", "text": "You see calls, clicks and forms, not guesses.", "icon": "dashboard" },
+    { "title": "Mobile-first", "text": "Designed for the phone your customers use.", "icon": "mobile" },
+    { "title": "3 free changes", "text": "After launch, so the site fits real life.", "icon": "check" }
+  ],
   "stops": [
     {
-      "title": "Listen",
-      "text": "Your goal, your audience and what has to be true on launch day.",
-      "receive": "A one-page plan: goal, pages and timing"
+      "title": "Tell us",
+      "text": "What you do, the site you have now and your goals, on WhatsApp or with the short form.",
+      "receive": "A reply that confirms what you need"
     },
     {
       "title": "Design",
-      "text": "Real screens early, on phone and desktop, so you react to the thing itself.",
-      "receive": "Screens you can click through"
+      "text": "Within 48 hours, up to 72 for complex work, your homepage is designed. Free, with no obligation.",
+      "receive": "Your homepage, on computer and phone"
     },
     {
       "title": "Build",
-      "text": "Working versions you can open on your phone as they grow.",
-      "receive": "A private link that updates as it grows"
+      "text": "You approve the design and we build it in one week to one month, with free changes along the way.",
+      "receive": "A working first version to try"
     },
     {
-      "title": "Ship",
-      "text": "Testing, launch and a clear handover, with help afterwards.",
-      "receive": "A live site and a guide to run it"
+      "title": "Launch",
+      "text": "Your site goes live. The balance is due 14 days later, once you have seen it working.",
+      "receive": "A live site and 3 free changes"
     }
   ],
-  "questions": [
-    {
-      "question": "What do you need from me to start?",
-      "answer": "Your goal, any text and photos you already have, and one person who can make decisions."
-    },
-    { "question": "How long does a website take?", "answer": null },
-    { "question": "What does it cost?", "answer": null },
-    { "question": "Who owns the site and the code?", "answer": null },
-    {
-      "question": "Can you work on a site I already have?",
-      "answer": "Often, yes. I look at what already works first, then suggest fixing or rebuilding."
-    },
-    { "question": "What happens after launch?", "answer": "You get a handover guide, and help when you need it." }
-  ]
+  "payment": {
+    "parts": [
+      { "share": 30, "when": "Design approved", "text": "Nothing is due before you say yes to your free design." },
+      { "share": 30, "when": "First version ready", "text": "Due when you see the first working version." },
+      { "share": 40, "when": "14 days after launch", "text": "The balance, after your site has been live for two weeks." }
+    ],
+    "note": "A domain is included up to 25 USD. The Managed pack is a monthly plan. Prices follow once we understand your business."
+  }
 }

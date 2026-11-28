@@ -296,7 +296,7 @@
   border-radius: 22px;
   background: #fbfbff;
   color: #17162e;
-  box-shadow: 0 30px 60px rgba(10, 8, 40, .3);
+  box-shadow: 0 30px 60px rgba(10, 8, 40, .17);
   overflow: hidden;
   transition: width .9s var(--ease), border-radius .9s var(--ease);
 }
@@ -685,7 +685,7 @@
   background: #151729;
   color: #f1f0fa;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(10, 8, 40, .35);
+  box-shadow: 0 30px 60px rgba(10, 8, 40, .2);
 }
 
 .hand.sidePhone {
@@ -963,5 +963,12 @@
   .res.you span {
     font-size: 11.5px;
     line-height: 1.35;
+  }
+}
+
+// On phones the working picture comes first, with the choices under it.
+@media (max-width: 960px) {
+  .console .stage {
+    order: -1;
   }
 }

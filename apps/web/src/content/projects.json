@@ -5,13 +5,45 @@
     "shortTitle": "Altio",
     "status": "Agency website · launch preparation",
     "summary": "The website for my agency: a content dashboard, search-ready pages and forms with WhatsApp and email fallback.",
-    "tags": ["Next.js", "SEO", "Dashboard", "Playwright"],
+    "tags": [
+      "Next.js",
+      "SEO",
+      "Dashboard",
+      "Playwright"
+    ],
     "cover": "agency",
-    "kinds": ["website"],
+    "kinds": [
+      "website"
+    ],
     "ledger": {
       "what": "Agency website with a content dashboard, search-ready pages and contact fallbacks.",
       "builtWith": "Next.js · TypeScript",
       "status": "Launch preparation"
+    },
+    "badge": "Latest"
+  },
+  {
+    "slug": "deverda",
+    "title": "Deverda",
+    "shortTitle": "Deverda",
+    "status": "Client project · beauty e-commerce",
+    "summary": "An argan beauty store, redesigned from the ground up, then hosted and maintained, with a big jump in search visibility in the UAE.",
+    "tags": [
+      "E-commerce",
+      "Shopify",
+      "Redesign",
+      "SEO"
+    ],
+    "cover": "shop",
+    "kinds": [
+      "website",
+      "shop"
+    ],
+    "badge": "Client work",
+    "ledger": {
+      "what": "Beauty store redesign, hosting, maintenance and SEO for the UAE.",
+      "builtWith": "Shopify",
+      "status": "Earlier client work"
     }
   },
   {
@@ -20,9 +52,17 @@
     "shortTitle": "Theo Hartley",
     "status": "Template · fictional brand · in progress",
     "summary": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.",
-    "tags": ["Booking engine", "Dashboard", "Secure sign-in", "Express"],
+    "tags": [
+      "Booking engine",
+      "Dashboard",
+      "Secure sign-in",
+      "Express"
+    ],
     "cover": "booking",
-    "kinds": ["website", "booking"],
+    "kinds": [
+      "website",
+      "booking"
+    ],
     "ledger": {
       "what": "Seat booking, timed holds, a photo shop and an owner dashboard.",
       "builtWith": "Next.js · Express · Prisma",
@@ -35,9 +75,17 @@
     "shortTitle": "Halfway",
     "status": "Café template · in review",
     "summary": "A café site that runs the café too: menu, ordering, a live order board, table bookings and QR tables.",
-    "tags": ["Live orders", "Admin", "Mobile friendly", "SEO"],
+    "tags": [
+      "Live orders",
+      "Admin",
+      "Mobile friendly",
+      "SEO"
+    ],
     "cover": "cafe",
-    "kinds": ["website", "booking"],
+    "kinds": [
+      "website",
+      "booking"
+    ],
     "ledger": {
       "what": "Café site with ordering, a live order board, table bookings and QR tables.",
       "builtWith": "Next.js · Express · Prisma",
@@ -50,13 +98,20 @@
     "shortTitle": "Habit tracker",
     "status": "Mobile app · planning",
     "summary": "Consistency over motivation. A habit app that looks at months and years, welcomes you back after a rough patch and never guilts you.",
-    "tags": ["Mobile app", "Product design", "Long-term progress"],
+    "tags": [
+      "Mobile app",
+      "Product design",
+      "Long-term progress"
+    ],
     "cover": "habit",
-    "kinds": ["app"],
+    "kinds": [
+      "app"
+    ],
     "ledger": {
       "what": "A habit app focused on long-term consistency, with no guilt.",
       "builtWith": "Product design",
       "status": "Planning"
-    }
+    },
+    "badge": "Incoming"
   }
 ]

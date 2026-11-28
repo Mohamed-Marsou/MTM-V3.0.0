@@ -1,16 +1,20 @@
+import NextPlanet from "@/components/pages/work/NextPlanet";
 import WorkExplorer from "@/components/pages/work/WorkExplorer";
+import WorkNotes from "@/components/pages/work/WorkNotes";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { pages } from "@/config/site";
 import type { IconName } from "@/content/icons";
-import { getCaseStudies, getProjects } from "@/lib/content/repository";
+import { toCard } from "@/lib/blog";
+import { getCaseStudies, getPosts, getProjects } from "@/lib/content/repository";
+import { countWord } from "@/lib/format";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/work.scss";
 
 export const metadata = pageMetadata({
   title: pages.work.label,
-  description: "Selected projects by MTM: an agency website, a bus tour booking system, a café ordering system and a habit app in planning.",
+  description: "Selected work by MTM: an agency website, a beauty store redesign, a bus tour booking system, a café ordering system and a habit app.",
   path: pages.work.href,
   image: "work",
 });
@@ -23,7 +27,7 @@ const ALWAYS: { icon: IconName; tone: string; title: string; text: string }[] = 
 ];
 
 export default async function WorkPage() {
-  const [projects, studies] = await Promise.all([getProjects(), getCaseStudies()]);
+  const [projects, studies, posts] = await Promise.all([getProjects(), getCaseStudies(), getPosts()]);
 
   return (
     <main id="main">
@@ -38,7 +42,7 @@ export default async function WorkPage() {
               Made to <em>be used.</em>
             </h1>
             <p className="lead fade f2">
-              Four projects, each with its own character.<span className="wideOnly"> Pick a planet, or read them as a list.</span>
+              {countWord(projects.length)} projects, each with its own character.<span className="wideOnly"> Pick a planet, or read them as a list.</span>
             </p>
           </div>
         </div>
@@ -66,6 +70,9 @@ export default async function WorkPage() {
           ))}
         </ul>
       </section>
+
+      <WorkNotes posts={posts.map(toCard)} />
+      <NextPlanet />
     </main>
   );
 }

@@ -8,7 +8,7 @@ import { contactConfig, pages, site } from "@/config/site";
 import type { IconName } from "@/content/icons";
 import { FAQ_ANCHOR } from "@/lib/anchors";
 import { contactChannels, type ChannelId } from "@/lib/contact/channels";
-import { getServices } from "@/lib/content/repository";
+import { getFaq } from "@/lib/content/repository";
 import { breadcrumbs, contactPage, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/contact.scss";
 
@@ -25,7 +25,7 @@ const WAYS: Record<ChannelId, { icon: IconName; tone: string; text: string }> = 
 
 export default async function ContactPage() {
   const channels = contactChannels(contactConfig);
-  const hasAnswers = (await getServices()).questions.some((item) => item.answer);
+  const hasAnswers = (await getFaq()).groups.some((group) => group.questions.some((item) => item.answer));
   const reply = contactConfig.replyTime ? `You'll hear back within ${contactConfig.replyTime}.` : "You'll hear back as soon as I can.";
   const steps = [
     { title: "I read it", text: `Your note comes straight to me. ${reply}` },
@@ -125,7 +125,7 @@ export default async function ContactPage() {
         {hasAnswers && (
           <p className="ctAsk reveal">
             Wondering how it works?{" "}
-            <Link className="more" href={`${pages.services.href}#${FAQ_ANCHOR}`}>
+            <Link className="more" href={`${pages.faq.href}#${FAQ_ANCHOR}`}>
               Read the answers <span aria-hidden="true">→</span>
             </Link>
           </p>

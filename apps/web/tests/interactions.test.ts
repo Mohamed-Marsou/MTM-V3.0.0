@@ -75,11 +75,11 @@ describe("clocks", () => {
 });
 
 describe("goals", () => {
-  it("lights up the services that help and carries the choice to the letter", async () => {
+  it("lights up the packs that help and carries the choice to the letter", async () => {
     const { services } = await getServices();
     expect(matchingServices(services, [])).toEqual([]);
-    expect(matchingServices(services, ["dashboard"])).toEqual(["back"]);
-    expect(matchingServices(services, ["mobile-app"])).toEqual(["design", "mobile"]);
+    expect(matchingServices(services, ["dashboard"])).toEqual(["custom"]);
+    expect(matchingServices(services, ["booking"])).toEqual(["commerce", "custom"]);
     expect(contactLinkFor("/contact/", ["seo", "booking"])).toBe("/contact/?needs=seo,booking");
     expect(contactLinkFor("/contact/", [])).toBe("/contact/");
   });

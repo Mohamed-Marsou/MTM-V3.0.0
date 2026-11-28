@@ -149,7 +149,7 @@ void main() {
   vec3 behind = eye + aim * ((BEHIND - eye.z) / aim.z);
   vec3 thrown = uInverse * vec3(behind.xy + vec2(-0.13, 0.19), 0.0);
   float shadowed = min(flatRing(thrown.xy), length(thrown.xy - uSun.xy) - uSunRadius);
-  float under = smoothstep(0.2, -0.08, shadowed) * mix(0.6, 0.26, uDay);
+  float under = smoothstep(0.2, -0.08, shadowed) * mix(0.44, 0.11, uDay);
   under *= 1.0 - smoothstep(0.72, 0.99, max(frame.x, frame.y));
   vec3 shadowColor = mix(vec3(0.0), vec3(0.2, 0.17, 0.42), uDay);
 

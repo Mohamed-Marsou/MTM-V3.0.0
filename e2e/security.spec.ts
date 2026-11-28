@@ -19,6 +19,8 @@ test("every page sends the security headers", async ({ request }) => {
 });
 
 test("no page asks anything of another site or breaks its own policy", async ({ page }) => {
+  // Every page, each with its loading screen.
+  test.slow();
   const outside: string[] = [];
   const violations: string[] = [];
   page.on("request", (request) => {
@@ -38,6 +40,8 @@ test("no page asks anything of another site or breaks its own policy", async ({ 
   await open(page, "/");
   for (const name of ["About", "Work", "Services", "Blog", "Contact"]) {
     await page.locator("footer").getByRole("link", { name, exact: true }).click();
+    // The contact page is reached behind a letter; wait for it to open.
+    await expect(page.locator(".unzip")).toHaveCount(0, { timeout: 15_000 });
     await ready(page);
     await page.waitForTimeout(200);
   }

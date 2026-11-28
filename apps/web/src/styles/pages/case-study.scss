@@ -1,4 +1,5 @@
 // Case study: the product keeps its own "blue hour" look inside the MTM site.
+@use "../sections/covers";
 .csHero { --mist: #e6e9ef; --navy: #141a3a; --ultra: #2336c9; --lime: #c8f04b; }
 .csHero .pageTitle { max-width: 12ch; }
 .csMeta { display: grid; gap: 0; margin: 0; padding: 12px 28px; min-width: 320px; }
@@ -26,7 +27,7 @@
 .csTiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .csTiles span { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px; border: 1px solid #141a3a; background: linear-gradient(160deg, #cdd3e4, #e6e9ef); }
 .csTiles i { height: 8px; width: 80%; background: #141a3a; } .csTiles b { height: 8px; width: 45%; background: #2336c9; }
-.csPhone { right: 6%; top: 17%; width: 240px; height: 480px; display: flex; flex-direction: column; gap: 18px; padding: 30px 20px; border: 8px solid #0b0d14; border-radius: 40px; background: #fff; color: #141a3a; box-shadow: 0 40px 70px rgba(5, 8, 40, .45); transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px)); }
+.csPhone { right: 6%; top: 17%; width: 240px; height: 480px; display: flex; flex-direction: column; gap: 18px; padding: 30px 20px; border: 8px solid #0b0d14; border-radius: 40px; background: #fff; color: #141a3a; box-shadow: 0 40px 70px rgba(5, 8, 40, .26); transform: translate(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 12px)); }
 .csPhoneTitle { font: 400 22px var(--display); }
 .csPhoneSeats { display: grid; grid-template-columns: 1fr 1fr 18px 1fr 1fr; gap: 10px; }
 .csPhoneSeats i { aspect-ratio: 1; border: 2px solid #141a3a; }
@@ -210,3 +211,20 @@
 @media (max-width: 360px) {
   .csSeats { gap: 4px; grid-template-columns: 1fr 1fr 8px 1fr 1fr; }
 }
+
+/* ---------- Real pictures ---------- */
+.csPicture { overflow: hidden; border-radius: 22px; background: var(--surface2); }
+.csPicture .photo { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; transition: scale .9s var(--ease); }
+@media (hover: hover) { .csEntry:hover .csPicture .photo { scale: 1.04; } }
+.csPhotos { grid-auto-columns: min(520px, 82vw); }
+.csPhotos li .photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: var(--surface2); transition: translate .5s var(--ease); }
+@media (hover: hover) { .csPhotos li:hover .photo { translate: 0 -8px; } }
+/* On phones the picture or demo comes first, then its words. */
+@media (max-width: 960px) {
+  .csEntry .csEntryText, .csEntry.flip .csEntryText { order: 2; }
+  .csEntryText { padding-bottom: 14px; }
+}
+
+/* A project without a cover of its own shows its animated preview, large. */
+.csCoverWrap > .cover { height: 600px; border-radius: 36px; box-shadow: var(--cardshadow); }
+@media (max-width: 600px) { .csCoverWrap > .cover { height: 430px; } }

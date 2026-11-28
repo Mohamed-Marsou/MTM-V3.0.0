@@ -213,95 +213,230 @@
   }
 }
 
-.constellations {
+/* ---------- The table of crafts ---------- */
+.crafts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-areas:
+    "families families"
+    "big grid";
   gap: 20px;
+  align-items: stretch;
 }
 
-.constellation {
+.craftFamilies {
+  grid-area: families;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
 
-  h3 {
-    font-size: 28px;
-    padding-left: 4px;
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 14px var(--font-figtree), system-ui, sans-serif;
+    cursor: pointer;
+    transition: border-color .3s, background-color .3s;
+
+    &[aria-pressed="true"] {
+      border-color: var(--tone);
+      background: color-mix(in srgb, var(--tone) 22%, var(--surface));
+    }
+  }
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tone);
+    box-shadow: 0 0 10px var(--tone);
   }
 }
 
-// The night sky stays dark in both themes.
-.nightBox {
+// The chosen element, large. It stays dark in both themes.
+.craftBig {
+  grid-area: big;
   position: relative;
-  height: 280px;
   overflow: hidden;
+  min-height: 380px;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
   border-radius: 32px;
-  border: 1px solid #262a3c;
-  background: radial-gradient(ellipse at 70% 15%, #20264e, #0c0e18 64%);
+  background: radial-gradient(circle at 75% 12%, color-mix(in srgb, var(--tone) 38%, transparent), transparent 55%), #0e101b;
   color: #eeedf4;
+  transition: border-color .4s;
 
+  &::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    bottom: -90px;
+    width: 240px;
+    height: 240px;
+    border: 1px dashed color-mix(in srgb, var(--tone) 70%, transparent);
+    border-radius: 50%;
+    animation: spin 24s linear infinite;
+  }
+}
+
+.craftElement {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 100%;
+  padding: 32px;
+  animation: craftArrive .6s var(--ease) both;
+
+  b {
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  p {
+    color: #b4b6c8;
+  }
+
+  small {
+    align-self: flex-start;
+    padding: 5px 14px;
+    border: 1px solid var(--tone);
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.craftNo {
+  position: absolute;
+  left: 32px;
+  top: 28px;
+  color: #b4b6c8;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.craftSymbol {
+  margin-bottom: auto;
+  padding-top: 36px;
+  font-size: clamp(96px, 11vw, 150px);
+  line-height: 1;
+  color: var(--tone);
+  text-shadow: 0 0 50px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.craftGrid {
+  grid-area: grid;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+  }
+}
+
+.craftTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 92px;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: translate .45s var(--ease), border-color .3s, background-color .3s, opacity .35s;
+
+  // The family's colour along the top.
   &::before {
     content: "";
     position: absolute;
-    inset: 0;
-    opacity: .55;
-    background-image: radial-gradient(1px 1px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 120px 130px, #cfd6ff, transparent), radial-gradient(1.5px 1.5px at 210px 70px, #fff, transparent);
-    background-size: 240px 170px;
-    animation: twinkle 4s ease-in-out infinite alternate;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: var(--tone);
+    transition: height .45s var(--ease), opacity .3s;
   }
 
-  svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+  span {
+    position: relative;
+    margin-top: 6px;
+    font-size: 30px;
+    line-height: 1;
   }
 
-  polyline {
-    fill: none;
-    stroke: rgba(157, 172, 255, .38);
-    stroke-width: 1;
-    stroke-dasharray: 3 7;
-    vector-effect: non-scaling-stroke;
-    animation: dash 3s linear infinite;
-    transition: stroke .4s;
+  small {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--muted);
+    font: 700 12px/1.25 var(--font-figtree), system-ui, sans-serif;
+    text-overflow: ellipsis;
+  }
+
+  &.on {
+    translate: 0 -6px;
+    border-color: var(--tone);
+
+    &::before {
+      height: 100%;
+      opacity: .2;
+    }
+
+    small {
+      color: var(--ink);
+    }
   }
 }
 
-.node {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  translate: -50% -7px;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
+.craftGrid.sorting .craftTile:not(.lit) {
+  background: transparent;
+  box-shadow: none;
 
-  i {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #ffd9c4;
-    box-shadow: 0 0 18px 5px rgba(255, 158, 107, .55);
-    animation: twinkle 3s ease-in-out infinite alternate;
-    transition: scale .4s var(--ease);
+  &::before {
+    opacity: .25;
   }
 
-  &:nth-of-type(even) i {
-    background: #dfe4ff;
-    box-shadow: 0 0 18px 5px rgba(157, 172, 255, .6);
+  span {
+    color: var(--muted);
   }
+}
+
+.craftGrid.sorting .craftTile.lit {
+  border-color: var(--tone);
 }
 
 @media (hover: hover) {
-  .constellation:hover polyline {
-    stroke: rgba(255, 190, 150, .85);
+  .craftTile:hover {
+    translate: 0 -6px;
   }
+}
 
-  .node:hover i {
-    scale: 1.8;
+@keyframes craftArrive {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    filter: blur(6px);
   }
 }
 
@@ -462,8 +597,24 @@
     margin-top: 0;
   }
 
-  .constellations {
+  // The large element first, then the tiles.
+  .crafts {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "big"
+      "families"
+      "grid";
+  }
+
+  .craftBig {
+    min-height: 300px;
+  }
+
+  // On phones and tablets the drawing comes before its words.
+  .portrait,
+  .where .dial,
+  .desk .deskDots {
+    order: -1;
   }
 
   .where,
@@ -509,11 +660,98 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .nightBox {
-    height: 240px;
+  .craftGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
   }
 
-  .node {
-    font-size: 12px;
+  .craftTile {
+    min-height: 80px;
+    padding: 10px 8px;
+
+    span {
+      font-size: 24px;
+    }
+
+    small {
+      font-size: 11px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .craftGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- The skill card: light on glass, then paint ---------- */
+.portraitNote {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.noteGlass,
+.notePaint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+// A slanted band of light that sweeps over the card.
+.noteGlass {
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .08) 40%, rgba(255, 255, 255, .75) 50%, rgba(255, 255, 255, .08) 60%, transparent 70%);
+}
+
+.notePaint {
+  z-index: 1;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--tone) 70%, #fff), var(--tone) 55%, color-mix(in srgb, var(--tone) 75%, #1b1530));
+}
+
+.turning .noteGlass {
+  animation: noteGlass calc(var(--turn) * .45) cubic-bezier(.5, 0, .3, 1) both;
+}
+
+.turning .notePaint {
+  animation: notePaint var(--turn) both;
+}
+
+// The card keeps a trace of the colour it was painted with.
+.portraitNote {
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--line));
+  transition: border-color .6s;
+}
+
+@keyframes noteGlass {
+  from {
+    opacity: 1;
+    translate: -100% 0;
+  }
+  to {
+    opacity: 1;
+    translate: 100% 0;
+  }
+}
+
+// In from the left, hold while the words change, then out to the right.
+@keyframes notePaint {
+  0%,
+  22% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: cubic-bezier(.6, 0, .3, 1);
+  }
+  55%,
+  64% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    animation-timing-function: cubic-bezier(.6, 0, .3, 1);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 100%);
   }
 }

@@ -12,6 +12,19 @@ const needIds = CONTACT_NEEDS.map((need) => need.id) as [ContactNeed, ...Contact
 /** A heading with its last words drawn in the brand gradient. */
 const accented = z.object({ text, accent: text });
 
+/**
+ * A real picture, kept as WebP files in public/work. `src` has no size or
+ * ending: "deverda/laptop-about" is served as laptop-about-640.webp and so on.
+ */
+export const pictureSchema = z.object({
+  src: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/, "use project/name"),
+  alt: text,
+  /** Size of the largest file. */
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  widths: z.array(z.number().int().positive()).min(1),
+});
+
 /* ---------- Projects ---------- */
 
 export const projectSchema = z.object({
@@ -23,9 +36,11 @@ export const projectSchema = z.object({
   summary: text,
   tags: z.array(text).min(1),
   /** Which coded preview to draw until real screenshots exist. */
-  cover: z.enum(["agency", "booking", "cafe", "habit"]),
+  cover: z.enum(["agency", "booking", "cafe", "habit", "shop"]),
   /** Filters on the work page. */
-  kinds: z.array(z.enum(["website", "booking", "app"])).min(1),
+  kinds: z.array(z.enum(["website", "booking", "shop", "app"])).min(1),
+  /** A short tag on the work page's planet, such as "Latest" or "Incoming". */
+  badge: z.string().min(1).max(14).optional(),
   /** One row of the work page's list. */
   ledger: z.object({ what: text, builtWith: text, status: text }),
 });
@@ -88,7 +103,7 @@ export const postSchema = z.object({
 /* ---------- Case studies ---------- */
 
 const tone = z.enum(["tEmber", "tPeri", "tMint", "tRose", "tGold"]);
-const icon = z.enum(["secure", "mobile", "seo", "check", "website", "booking", "dashboard"]);
+const icon = z.enum(["secure", "mobile", "seo", "check", "website", "booking", "dashboard", "chat"]);
 
 export const caseStudySchema = z.object({
   /** The project this case study belongs to. */
@@ -102,7 +117,14 @@ export const caseStudySchema = z.object({
   log: z.object({
     title: accented,
     lead: text,
-    entries: z.array(z.object({ title: text, text, demo: z.enum(["seats", "limit", "photo", "desk"]) })).min(1),
+    /** Each step shows a working demo or a picture. */
+    entries: z
+      .array(
+        z
+          .object({ title: text, text, demo: z.enum(["seats", "limit", "photo", "desk"]).optional(), image: pictureSchema.optional() })
+          .refine((entry) => Boolean(entry.demo) !== Boolean(entry.image), "give a demo or an image"),
+      )
+      .min(1),
   }),
   proof: z.object({
     title: accented,
@@ -113,7 +135,11 @@ export const caseStudySchema = z.object({
   screens: z.object({
     title: accented,
     caption: text,
-    items: z.array(z.object({ label: text, art: z.enum(["home", "journeys", "seats", "shop", "dashboard"]) })),
+    items: z.array(
+      z
+        .object({ label: text, art: z.enum(["home", "journeys", "seats", "shop", "dashboard"]).optional(), image: pictureSchema.optional() })
+        .refine((screen) => Boolean(screen.art) !== Boolean(screen.image), "give a drawing or an image"),
+    ),
   }),
   standing: z.object({
     title: text,
@@ -123,35 +149,68 @@ export const caseStudySchema = z.object({
   next: z.object({ project: slug, title: text }),
 });
 
-/* ---------- Services ---------- */
+/* ---------- Services: the four packs ---------- */
 
 export const servicesSchema = z.object({
   services: z
     .array(
       z.object({
         id: slug,
+        /** The pack's name, such as "Launch". */
+        pack: text,
         title: text,
-        /** The label on the thread drawing. */
-        short: text,
         text,
         deliverables: z.array(text).min(1),
+        /** Who it suits. */
+        fit: text,
         goals: z.array(z.enum(needIds)).min(1),
-        art: z.enum(["design", "code", "dashboard", "phones", "launch"]),
-        /** Also listed on the home page. */
-        onHome: z.boolean(),
+        art: z.enum(["site", "store", "app", "managed"]),
+        /** Marked "Most used". */
+        featured: z.boolean(),
+        /** The words on its button. */
+        cta: text,
       }),
     )
     .min(1),
   goals: z.array(z.object({ id: z.enum(needIds), label: text, phrase: text, icon })).min(1),
+  offer: z.object({
+    title: accented,
+    text,
+    note: text,
+    steps: z.array(z.object({ when: text, title: text, text })).min(1),
+  }),
+  included: z.array(z.object({ title: text, text, icon })).min(1),
   stops: z.array(z.object({ title: text, text, receive: text })).min(2),
-  /** A question without an answer is not shown. */
-  questions: z.array(z.object({ question: text, answer: z.string().nullable() })),
+  payment: z.object({
+    parts: z
+      .array(z.object({ share: z.number().int().positive(), when: text, text }))
+      .min(2)
+      .refine((parts) => parts.reduce((sum, part) => sum + part.share, 0) === 100, "the shares must add up to 100"),
+    note: text,
+  }),
 });
 
+/* ---------- Questions ---------- */
+
+export const faqSchema = z.object({
+  groups: z
+    .array(
+      z.object({
+        id: slug,
+        title: text,
+        /** A question without an answer is not shown. */
+        questions: z.array(z.object({ question: text, answer: z.string().nullable() })).min(1),
+      }),
+    )
+    .min(1),
+});
+
+export type Picture = z.infer<typeof pictureSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Post = z.infer<typeof postSchema>;
 export type ArticlePart = z.infer<typeof articlePartSchema>;
 export type ArticleBlock = z.infer<typeof articleBlockSchema>;
 export type CaseStudy = z.infer<typeof caseStudySchema>;
 export type ServicesContent = z.infer<typeof servicesSchema>;
+export type Faq = z.infer<typeof faqSchema>;
 export type Service = ServicesContent["services"][number];

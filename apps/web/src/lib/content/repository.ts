@@ -3,7 +3,18 @@
  * DATA_SOURCE=api and CONTENT_API_URL to read from the back end instead. Pages
  * and components stay the same either way.
  */
-import { caseStudySchema, postSchema, projectSchema, servicesSchema, type CaseStudy, type Post, type Project, type ServicesContent } from "@mtm/shared";
+import {
+  caseStudySchema,
+  faqSchema,
+  postSchema,
+  projectSchema,
+  servicesSchema,
+  type CaseStudy,
+  type Faq,
+  type Post,
+  type Project,
+  type ServicesContent,
+} from "@mtm/shared";
 import type { z } from "zod";
 import { apiSource } from "./api-source";
 import { jsonSource } from "./json-source";
@@ -44,7 +55,10 @@ export function createRepository(source: ContentSource) {
 
   const services = async (): Promise<ServicesContent> => check(servicesSchema, await source.services(), "services", source);
 
+  const faq = async (): Promise<Faq> => check(faqSchema, await source.faq(), "questions", source);
+
   return {
+    getFaq: faq,
     getProjects: projects,
     getPosts: posts,
     getPost: async (slug: string) => (await posts()).find((post) => post.slug === slug) ?? null,
@@ -54,6 +68,6 @@ export function createRepository(source: ContentSource) {
   };
 }
 
-export const { getProjects, getPosts, getPost, getCaseStudies, getCaseStudy, getServices } = createRepository(
+export const { getProjects, getPosts, getPost, getCaseStudies, getCaseStudy, getServices, getFaq } = createRepository(
   pickSource({ DATA_SOURCE: process.env.DATA_SOURCE, CONTENT_API_URL: process.env.CONTENT_API_URL }),
 );

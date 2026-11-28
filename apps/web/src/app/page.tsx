@@ -20,7 +20,7 @@ export default async function HomePage() {
       <Marquee />
       <AboutSection />
       <WorkSection projects={projects} studies={studies.map((study) => study.slug)} />
-      <Services services={services.services.filter((service) => service.onHome)} />
+      <Services services={services.services} />
       <Process stops={services.stops} />
       <BlogPreview posts={posts.map(toCard)} />
       <Now />

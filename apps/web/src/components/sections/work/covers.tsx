@@ -112,11 +112,55 @@ function Habit() {
   );
 }
 
+function Shop() {
+  return (
+    <div className="screen web shop">
+      <div className="shopBar">
+        <span className="shopName">DEVERDA</span>
+        <span className="mockNav">
+          <span>Shop</span>
+          <span className="mockExtra">About</span>
+          <span>Contact</span>
+        </span>
+        <span className="shopBag">
+          <i />
+        </span>
+      </div>
+      <div className="shopHero">
+        <div className="shopWords">
+          <span className="disp shopTitle">Golden argan, every day.</span>
+          <span className="shopAdd">Add to bag</span>
+        </div>
+        <div className="shopShelf">
+          <span className="flask serum" />
+          <span className="flask tall" />
+          <span className="flask" />
+        </div>
+      </div>
+      <div className="shopRow">
+        {["Shampoo", "Argan oil", "Conditioner"].map((product, index) => (
+          <span key={product} className="shopItem">
+            <i className={index === 1 ? "flask serum" : "flask"} />
+            <small>{product}</small>
+          </span>
+        ))}
+      </div>
+      <div className="shopFind">
+        <span>Search visibility · UAE</span>
+        <svg viewBox="0 0 120 36" preserveAspectRatio="none">
+          <path pathLength={1} d="M2 32L20 29L36 31L52 24L68 22L84 13L100 11L118 3" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
 const COVERS: Record<Project["cover"], { Art: () => React.JSX.Element; className: string; label: string }> = {
   agency: { Art: Agency, className: "coverAltio", label: "Illustrated preview of the Altio website" },
   booking: { Art: Booking, className: "coverBus", label: "Illustrated preview of the bus tour seat booking screen" },
   cafe: { Art: Cafe, className: "coverCafe", label: "Illustrated preview of the café live order board" },
   habit: { Art: Habit, className: "coverHabit", label: "Concept preview of the habit tracker on a phone" },
+  shop: { Art: Shop, className: "coverShop", label: "Illustrated preview of the Deverda store, with product bottles and a rising search line" },
 };
 
 export default function Cover({ kind }: { kind: Project["cover"] }) {

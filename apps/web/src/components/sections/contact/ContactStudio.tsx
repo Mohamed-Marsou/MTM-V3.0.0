@@ -310,7 +310,17 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
 
         <div className="sendRow">
           {WAYS.map((way, index) => (
-            <button key={way.label} type="submit" className={index ? "btn ghost" : "btn"} value={way.value} data-magnetic disabled={scene !== null}>
+            <button
+              key={way.label}
+              type="submit"
+              className={index ? "btn ghost" : "btn"}
+              value={way.value}
+              data-magnetic
+              disabled={scene !== null}
+              // Pressing must not move focus first: the check that runs when a
+              // field is left could push this button away before the click lands.
+              onMouseDown={(event) => event.preventDefault()}
+            >
               {way.label}
               <Icon name={way.icon} size={18} strokeWidth={2} />
             </button>

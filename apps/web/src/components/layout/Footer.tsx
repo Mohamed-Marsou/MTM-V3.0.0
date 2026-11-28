@@ -23,7 +23,7 @@ export default function Footer() {
 
         <nav className="col" aria-label="Footer">
           <span>Explore</span>
-          {[...navLinks, pages.contact].map((link) => (
+          {[...navLinks, pages.faq, pages.contact].map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
@@ -82,7 +82,9 @@ export default function Footer() {
         </Link>
       </div>
       <div className="horizonWrap" aria-hidden="true">
-        <div className="horizon" />
+        <div className="horizon">
+          <span className="horizonSun" />
+        </div>
       </div>
     </footer>
   );

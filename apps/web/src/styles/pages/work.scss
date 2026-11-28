@@ -117,7 +117,7 @@
     width: 84px;
     height: 84px;
     border-radius: 50%;
-    box-shadow: inset -14px -16px 26px rgba(0, 0, 0, .28), 0 16px 34px rgba(10, 8, 40, .3);
+    box-shadow: inset -14px -16px 26px rgba(0, 0, 0, .28), 0 16px 34px rgba(10, 8, 40, .17);
     transition: scale .45s var(--ease), box-shadow .45s;
     animation: bob 7s ease-in-out infinite;
   }
@@ -176,6 +176,38 @@
 .pHabit .disc,
 .mini.pHabit {
   background: radial-gradient(circle at 30% 28%, #ffc3a2, #6a6f99 50%, #1b1f2e);
+}
+
+.pShop .disc,
+.mini.pShop {
+  background: radial-gradient(circle at 30% 28%, #ffe6cd, #e8a26a 34%, #5a3a28 62%, #17151a);
+}
+
+// The incoming app is still on its way: a ring of dashes turns round it.
+.pHabit .disc {
+  outline: 2px dashed color-mix(in srgb, var(--ember) 70%, transparent);
+  outline-offset: 9px;
+}
+
+.pBadge {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &.coming {
+    border-color: var(--ember);
+    color: var(--ember);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+}
+
+.planet .pBadge {
+  margin-top: -6px;
 }
 
 .planetCard {
@@ -361,16 +393,27 @@
     align-items: flex-start;
   }
 
+  .workArea {
+    padding-top: 24px;
+  }
+
+  // Tablets keep the planets, with the chosen project's card underneath.
+  .system {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .every {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Phones get the list, with each planet as a disc.
+@media (max-width: 700px) {
   .viewToggle,
   .wideOnly {
     display: none;
   }
 
-  .workArea {
-    padding-top: 24px;
-  }
-
-  // Phones get the list, with each planet as a disc.
   .workArea[data-view] .system {
     display: none;
   }
@@ -408,13 +451,312 @@
     font-weight: 700;
   }
 
-  .every {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .lName {
+    flex-wrap: wrap;
   }
 }
 
 @media (max-width: 600px) {
   .every {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- The newest posts ---------- */
+.wkNotesHead {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.wkAll {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--cardshadow);
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: border-color .3s, background-color .4s, color .4s, transform .35s var(--ease);
+
+  > svg:first-child {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 14s linear infinite;
+  }
+
+  text {
+    fill: currentColor;
+    font: 700 11px var(--font-figtree), system-ui, sans-serif;
+    letter-spacing: .22em;
+  }
+}
+
+@media (hover: hover) {
+  .wkAll:hover {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--ember), var(--peri));
+    color: var(--on-ember);
+  }
+}
+
+.wkDeck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 24px 0;
+  list-style: none;
+
+  // Dealt like cards: fanned and overlapping until one is picked up.
+  li:nth-child(1) {
+    rotate: -4deg;
+    translate: 14px 18px;
+  }
+
+  li:nth-child(2) {
+    z-index: 1;
+  }
+
+  li:nth-child(3) {
+    rotate: 4deg;
+    translate: -14px 18px;
+  }
+
+  li {
+    display: flex;
+    transition: rotate .6s var(--ease), translate .6s var(--ease);
+  }
+
+  li:focus-within {
+    z-index: 2;
+    rotate: 0deg;
+    translate: 0 -14px;
+  }
+}
+
+@media (hover: hover) {
+  .wkDeck li:hover {
+    z-index: 2;
+    rotate: 0deg;
+    translate: 0 -14px;
+  }
+}
+
+.wkCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 14px 24px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--cardshadow);
+
+  h3 {
+    padding: 0 10px;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+}
+
+// Each card's own night: the moon is as full as the read is long.
+.wkSky {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 70% 10%, #262e5c, #0b0d17 70%);
+
+  .phase {
+    width: 82px;
+    height: 82px;
+    animation: bob 6s ease-in-out infinite;
+  }
+}
+
+.wkMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wkRead {
+  margin-top: auto;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ember);
+}
+
+/* ---------- The empty orbit ---------- */
+.wkLaunch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 48px;
+  overflow: hidden;
+  padding: 56px;
+  border: 1px solid #262a3c;
+  border-radius: 40px;
+  background: radial-gradient(ellipse at 80% 40%, #2a2350, #0b0d17 62%);
+  color: #eeedf4;
+
+  --ink: #eeedf4;
+  --muted: #b4b6c8;
+  --line: rgba(238, 237, 244, .2);
+  --surface: #151826;
+
+  .btn:not(.ghost) {
+    background: #eeedf4;
+    color: #0b0d17;
+  }
+}
+
+.wkInvite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.wkWays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wkSystem {
+  order: 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.wkOrbit {
+  position: absolute;
+  inset: 4%;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  animation: spin 18s linear infinite;
+
+  i {
+    position: absolute;
+    left: 50%;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff9e6b;
+    box-shadow: 0 0 22px 6px rgba(255, 158, 107, .6);
+  }
+
+  &.o2 {
+    inset: 18%;
+    animation-duration: 11s;
+    animation-direction: reverse;
+
+    i {
+      width: 12px;
+      height: 12px;
+      top: -6px;
+      background: #9dacff;
+      box-shadow: 0 0 18px 5px rgba(157, 172, 255, .65);
+    }
+  }
+}
+
+// The planet that is not there yet.
+.wkEmpty {
+  display: grid;
+  place-items: center;
+  width: 38%;
+  aspect-ratio: 1;
+  border: 2px dashed rgba(238, 237, 244, .55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 190, 150, .5), rgba(157, 172, 255, .25) 55%, transparent 75%);
+  font-family: var(--display);
+  font-size: 30px;
+  animation: wkWaiting 3.4s ease-in-out infinite;
+  transition: border-style .3s, scale .6s var(--ease), background-color .6s;
+}
+
+@media (hover: hover) {
+  .wkLaunch:hover .wkEmpty {
+    scale: 1.14;
+    border-style: solid;
+    background-color: rgba(255, 158, 107, .28);
+  }
+}
+
+@keyframes wkWaiting {
+  50% {
+    box-shadow: 0 0 60px 8px rgba(157, 172, 255, .35);
+  }
+}
+
+@media (max-width: 960px) {
+  .wkDeck {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 0;
+
+    li:nth-child(n) {
+      rotate: 0deg;
+      translate: 0 0;
+    }
+  }
+
+  .wkLaunch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 32px 24px;
+  }
+
+  // The drawing comes first.
+  .wkSystem {
+    order: -1;
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wkNotesHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .wkAll {
+    width: 108px;
+    height: 108px;
+  }
+
+  .wkWays {
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      justify-content: center;
+    }
   }
 }

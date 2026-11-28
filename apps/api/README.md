@@ -54,6 +54,7 @@ CONTENT_API_URL=https://api.your-domain
 | `GET /content/posts` | An array | `postSchema` |
 | `GET /content/case-studies` | An array | `caseStudySchema` |
 | `GET /content/services` | An object | `servicesSchema` |
+| `GET /content/faq` | An object | `faqSchema` |
 
 The JSON files in `apps/web/src/content` are working examples of each answer.
 Slugs must be unique. A wrong shape or a failed request stops the build, so the

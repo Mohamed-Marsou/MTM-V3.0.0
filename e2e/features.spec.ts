@@ -26,7 +26,7 @@ test("the About portrait explains each skill", async ({ page }) => {
   await expect(note).toContainText("A portrait, in parts");
   // The orbit pauses under the pointer, so a skill can be picked.
   await page.locator(".portraitStage").hover();
-  await page.getByRole("button", { name: "Dashboards", exact: true }).click();
+  await page.locator(".orbitSet").getByRole("button", { name: "Dashboards", exact: true }).click();
   await expect(note).toContainText("without touching code");
   await expect(page.locator(".dayStatus")).toContainText("Morocco");
   await expect(page.locator(".dialTime span")).toHaveText(/^\d\d:\d\d$/);
@@ -38,14 +38,16 @@ test("the work page filters and picks projects", async ({ page }) => {
   const rows = page.locator(".ledger li");
   await page.getByRole("button", { name: "Apps", exact: true }).click();
   await expect(rows).toHaveCount(1);
-  if (!isCompact(page)) {
+  // Phones get the list; tablets and desktops get the planets.
+  const phone = page.viewportSize()!.width <= 700;
+  if (!phone) {
     await expect(card.getByRole("heading", { level: 2 })).toHaveText("Habit tracker");
     await expect(page.getByRole("button", { name: "Altio" })).toBeDisabled();
   }
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(5);
 
-  if (isCompact(page)) {
+  if (phone) {
     await expect(page.locator(".system")).toBeHidden();
     await expect(page.getByRole("link", { name: /Theo Hartley Bus Tours/ })).toBeVisible();
     return;
@@ -84,24 +86,78 @@ test("the case study demos work", async ({ page }) => {
   await expect(page.locator(".csCounts span").nth(1)).toContainText("2");
 });
 
-test("the services page lights up what helps and tells each stop", async ({ page }) => {
+test("the services page lights up the packs that help and tells each stop", async ({ page }) => {
   await open(page, "/services/");
   await page.getByRole("button", { name: "Run my own content" }).click();
-  await expect(page.locator("#service-back")).toHaveClass(/match/);
-  await expect(page.locator("#service-design")).not.toHaveClass(/match/);
-  await expect(page.locator(".svBar")).toContainText("1 of 5 parts help with a dashboard.");
+  await expect(page.locator("#service-custom")).toHaveClass(/match/);
+  await expect(page.locator("#service-launch")).not.toHaveClass(/match/);
+  await expect(page.locator(".svBar")).toContainText("1 of 4 packs help with a dashboard.");
   await page.getByRole("button", { name: "Run my own content" }).click();
   await expect(page.locator(".svBar")).toHaveCount(0);
 
   await page.getByRole("tab", { name: "Build" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("A private link that updates as it grows");
+  await expect(page.getByRole("tabpanel")).toContainText("A working first version to try");
   await page.getByRole("tab", { name: "Build" }).press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Ship" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Launch" })).toBeFocused();
+});
 
-  // Only answered questions are listed.
-  await expect(page.locator(".svQs details")).toHaveCount(3);
-  await page.getByText("What happens after launch?").click();
-  await expect(page.getByText("You get a handover guide")).toBeVisible();
+test("the four packs show together on wide screens and one at a time on phones", async ({ page }) => {
+  await open(page, "/services/");
+  const cards = page.locator(".packCard");
+  await expect(cards).toHaveCount(4);
+  const tabs = page.getByRole("group", { name: "Choose a pack" });
+  if (page.viewportSize()!.width > 700) {
+    await expect(tabs).toBeHidden();
+    for (const card of await cards.all()) await expect(card).toBeVisible();
+    return;
+  }
+  await expect(page.locator(".packCard:visible")).toHaveCount(1);
+  await expect(page.locator("#service-custom")).toBeVisible();
+  await tabs.getByRole("button", { name: "Commerce" }).click();
+  await expect(page.locator("#service-commerce")).toBeVisible();
+  await expect(page.locator("#service-custom")).toBeHidden();
+  // A goal turns to a pack that helps with it.
+  await page.getByRole("button", { name: "Run my own content" }).click();
+  await expect(page.locator("#service-custom")).toBeVisible();
+});
+
+test("a link to a pack opens it, and its button carries on to the letter", async ({ page }) => {
+  await open(page, "/services/#service-managed");
+  const card = page.locator("#service-managed");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Hosting, updates and fixes handled");
+  await card.getByRole("link", { name: /Hand it over/ }).press("Enter");
+  await expect(page).toHaveURL(/\/contact\/\?needs=seo$/);
+});
+
+test("the offer promises a free design in 48 hours and leads to the questions", async ({ page }) => {
+  await open(page, "/services/");
+  const offer = page.locator("#free-design");
+  await expect(offer.getByRole("heading", { level: 2 })).toHaveText("Free design in 48 hours.");
+  await expect(offer).toContainText("48 to 72 hours, depending on complexity");
+  await expect(offer.getByRole("link", { name: /Get my free design/ })).toHaveAttribute("href", "/contact/?needs=website");
+  await expect(page.locator(".pay li")).toHaveCount(3);
+  await expect(page.locator(".pay")).toContainText("40%");
+  await offer.getByRole("link", { name: "Common questions" }).press("Enter");
+  await expect(page).toHaveURL(/\/faq\/#questions$/);
+});
+
+test("the FAQ answers the 72 hours and the payment plan, by subject", async ({ page }) => {
+  await open(page, "/faq/");
+  await expect(page.locator(".qs details")).toHaveCount(11);
+  await expect(page.getByText("it can take up to 72 hours")).toBeVisible();
+  await page.getByRole("button", { name: "Price and payment" }).click();
+  await expect(page.locator(".fqGroup:visible")).toHaveCount(1);
+  // The first question of a subject is open; a click closes it and opens it again.
+  const answer = page.getByText("30% when you approve the design");
+  await expect(answer).toBeVisible();
+  await page.getByText("Is there a payment plan?").click();
+  await expect(answer).toBeHidden();
+  await page.getByText("Is there a payment plan?").click();
+  await expect(answer).toBeVisible();
+  await page.getByRole("button", { name: "Everything" }).click();
+  await expect(page.locator(".fqGroup:visible")).toHaveCount(4);
+  await expect(page.locator("footer").getByRole("link", { name: "FAQ" })).toHaveAttribute("href", "/faq/");
 });
 
 test("the blog filters by month, topic and words", async ({ page }) => {

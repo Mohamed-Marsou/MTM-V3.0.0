@@ -1,0 +1,62 @@
+// Questions and answers, on the services and FAQ pages.
+.qs {
+  border-top: 1px solid var(--line);
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 4px;
+    font: 400 23px/1.35 var(--display);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--peri);
+      outline-offset: 3px;
+    }
+
+    i {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font: 400 22px var(--font-figtree), system-ui, sans-serif;
+      transition: rotate .5s var(--ease), background-color .3s;
+    }
+  }
+
+  details[open] summary i {
+    rotate: 45deg;
+    background: var(--ember);
+    border-color: var(--ember);
+    color: var(--on-ember);
+  }
+
+  details p {
+    max-width: 60ch;
+    padding: 0 4px 26px;
+    color: var(--muted);
+    animation: fade .5s var(--ease) both;
+  }
+}
+
+@media (max-width: 600px) {
+  .qs summary {
+    gap: 14px;
+    padding: 18px 0;
+    font-size: 19px;
+  }
+}

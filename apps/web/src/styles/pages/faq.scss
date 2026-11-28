@@ -1,0 +1,211 @@
+@use "../sections/questions";
+
+.fqHero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 40px;
+
+  .intro {
+    order: -1;
+  }
+}
+
+// A question mark with the three numbers people ask about going round it.
+.fqOrbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+
+  b {
+    display: grid;
+    place-items: center;
+    width: 42%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--moon);
+    box-shadow: var(--moonshade), 0 0 70px color-mix(in srgb, var(--glowA) 35%, transparent);
+    font-size: 76px;
+    color: var(--ember);
+  }
+
+  i {
+    position: absolute;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    box-shadow: var(--cardshadow);
+    font-style: normal;
+    font-weight: 700;
+    animation: bob 6s ease-in-out infinite;
+
+    &:nth-of-type(1) {
+      left: 4%;
+      top: 18%;
+    }
+
+    &:nth-of-type(2) {
+      right: 2%;
+      top: 34%;
+      animation-delay: -2s;
+    }
+
+    &:nth-of-type(3) {
+      left: 20%;
+      bottom: 6%;
+      animation-delay: -4s;
+    }
+  }
+}
+
+.fqRing {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+
+  &.two {
+    inset: 3%;
+    border-style: dashed;
+    animation: spin 70s linear infinite;
+  }
+}
+
+.fq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.fqTopics {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  button {
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 700 15px var(--font-figtree), system-ui, sans-serif;
+    cursor: pointer;
+    transition: background-color .3s, border-color .3s, translate .4s var(--ease);
+
+    &[aria-pressed="true"] {
+      border-color: transparent;
+      background: var(--ink);
+      color: var(--bg);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .fqTopics button:hover {
+    translate: 6px 0;
+    border-color: var(--ember);
+  }
+}
+
+.fqGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.fqGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 {
+    font-size: 32px;
+  }
+
+  scroll-margin-top: 112px;
+}
+
+.fqAsk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 56px 32px;
+  text-align: center;
+}
+
+.fqWays {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .fqHero {
+    grid-template-columns: minmax(0, 1fr);
+
+    // The drawing first on phones and tablets.
+    .intro {
+      order: 0;
+    }
+  }
+
+  .fqOrbit {
+    order: -1;
+    max-width: 240px;
+
+    b {
+      font-size: 52px;
+    }
+  }
+
+  .fq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .fqTopics {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+  }
+
+  .fqGroups {
+    gap: 36px;
+  }
+
+  .fqGroup h2 {
+    font-size: 26px;
+  }
+
+  .fqAsk {
+    padding: 36px 20px;
+  }
+
+  .fqWays {
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      justify-content: center;
+    }
+  }
+}

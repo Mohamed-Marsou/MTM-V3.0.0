@@ -94,7 +94,7 @@ export function checkLaunch(env: Env, content: { samplePosts: number; unanswered
 
   if (content.samplePosts > 0) notes.push(`${content.samplePosts} blog posts are samples: they are labelled and hidden from search engines.`);
   if (content.unansweredQuestions > 0) {
-    notes.push(`${content.unansweredQuestions} questions on the services page have no answer yet, so they are not shown.`);
+    notes.push(`${content.unansweredQuestions} questions on the FAQ page have no answer yet, so they are not shown.`);
   }
   const waiting = Object.entries(CONTACT_SETTINGS)
     .filter(([, name]) => profiles.includes(name) && !value(env, name))

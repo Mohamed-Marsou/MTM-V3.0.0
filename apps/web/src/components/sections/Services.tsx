@@ -14,15 +14,18 @@ export default function Services({ services }: { services: Service[] }) {
         kicker="What I do"
         title={
           <>
-            One thread, <em>start to finish.</em>
+            Four packs, <em>start to finish.</em>
           </>
         }
+        lead="Every pack starts with a free design in 48 hours."
       />
       <div className="rows">
         {services.map((service) => (
           <Link key={service.id} className="svc reveal" href={`${pages.services.href}#${serviceAnchor(service.id)}`}>
             <h3 className="disp">{service.title}</h3>
-            <p>{service.text}</p>
+            <p>
+              <b>{service.pack}.</b> {service.text}
+            </p>
             <span className="arrow" aria-hidden="true">
               <Icon name="arrowOut" strokeWidth={1.6} />
             </span>

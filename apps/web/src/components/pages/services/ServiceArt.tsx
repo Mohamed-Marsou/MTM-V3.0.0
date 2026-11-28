@@ -6,7 +6,7 @@ const heights = [42, 64, 50, 82, 60, 94, 74];
 /** A small moving drawing for each service. */
 export default function ServiceArt({ art }: { art: Service["art"] }) {
   switch (art) {
-    case "design":
+    case "site":
       return (
         <div className="svArt svArtDesign" aria-hidden="true">
           <b className="disp">Aa</b>
@@ -23,24 +23,19 @@ export default function ServiceArt({ art }: { art: Service["art"] }) {
           </span>
         </div>
       );
-    case "code":
+    case "store":
       return (
-        <div className="svArt svArtCode" aria-hidden="true">
-          <span className="dotsx">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="ln a" />
-          <span className="ln b in" />
-          <span className="ln c in" />
-          <span className="ln d in2" />
-          <span className="ln b in" />
-          <span className="ln a" />
-          <span className="caret" />
+        <div className="svArt svArtStore" aria-hidden="true">
+          {[0, 1, 2].map((item) => (
+            <span key={item} style={{ "--i": item } as CSSProperties}>
+              <i />
+              <b />
+            </span>
+          ))}
+          <em />
         </div>
       );
-    case "dashboard":
+    case "app":
       return (
         <div className="svArt svArtDash" aria-hidden="true">
           <span className="kp">
@@ -55,36 +50,15 @@ export default function ServiceArt({ art }: { art: Service["art"] }) {
           </span>
         </div>
       );
-    case "phones":
-      return (
-        <div className="svArt svArtPhones" aria-hidden="true">
-          <span className="ph one">
-            <i />
-            <i />
-            <i />
-            <b />
-          </span>
-          <span className="ph two">
-            <i />
-            <span>
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
-            <b />
-          </span>
-        </div>
-      );
-    case "launch":
+    case "managed":
       return (
         <div className="svArt svArtLaunch" aria-hidden="true">
-          {["Search", "Phones", "Security", "Tests"].map((check, index) => (
+          {["Hosting", "Updates", "Fixes", "Report"].map((check, index) => (
             <span key={check} style={{ "--i": index } as CSSProperties}>
               {check}
             </span>
           ))}
-          <b>Ready</b>
+          <b>Live</b>
         </div>
       );
   }

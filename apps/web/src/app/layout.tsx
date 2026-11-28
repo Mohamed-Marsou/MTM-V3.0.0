@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
+import ContactTransition from "@/components/effects/ContactTransition";
 import PointerEffects from "@/components/effects/PointerEffects";
 import StartAtTop from "@/components/effects/StartAtTop";
 import Footer from "@/components/layout/Footer";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             Skip to content
           </a>
           <PointerEffects />
+          <ContactTransition />
           <StartAtTop />
           <Navbar />
           {children}

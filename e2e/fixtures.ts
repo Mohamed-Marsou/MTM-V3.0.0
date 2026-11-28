@@ -6,7 +6,9 @@ export const PAGES = [
   "/about/",
   "/work/",
   "/work/theo-hartley-bus-tours/",
+  "/work/deverda/",
   "/services/",
+  "/faq/",
   "/blog/",
   "/blog/designing-for-dark-mode/",
   "/blog/workmanship-like-a-pro/",
@@ -96,7 +98,7 @@ export async function watchInbox(page: Page, answer: Answer = { success: "true" 
 }
 
 /** WebKit reports a page data request cut off by the next page load. Nothing is wrong. */
-const cutOff = /_rsc=\S* due to access control checks\.?$/;
+const cutOff = /localhost:\d+\/\S* due to access control checks\.?$/;
 
 /** Every test fails on a script error or a console error. */
 export const test = base.extend<{ errors: string[]; fakeMail: void }>({

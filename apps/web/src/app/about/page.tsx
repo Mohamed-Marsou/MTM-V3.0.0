@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { DayDial, DayStatus } from "@/components/pages/about/MoroccoDay";
+import CraftTable from "@/components/pages/about/CraftTable";
 import Portrait from "@/components/pages/about/Portrait";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { pages, site } from "@/config/site";
-import { constellations, habit, phases, skills } from "@/content/about";
+import { habit, phases, skills } from "@/content/about";
 import { breadcrumbs, pageMetadata, profilePage } from "@/lib/seo";
 import "@/styles/pages/about.scss";
 
-const DESCRIPTION = "Meet MTM, the designer and developer behind Altio: a portrait made of skills, the four phases of working together and the tools used.";
+const DESCRIPTION = "Meet MTM, the designer and developer behind Altio: websites, stores, apps, dashboards and brands, built with whichever tools fit the project.";
 
 export const metadata = pageMetadata({ title: pages.about.label, description: DESCRIPTION, path: pages.about.href, image: "about" });
 
@@ -80,31 +81,12 @@ export default function AboutPage() {
           <div>
             <p className="kicker">The toolbox</p>
             <h2 className="disp h2" id="toolbox-title">
-              My own <em>constellations.</em>
+              Any stack. <em>One standard.</em>
             </h2>
           </div>
-          <p className="lead">The tools I reach for, grouped the way I use them.</p>
+          <p className="lead">I&apos;m not tied to one set of tools. The project chooses, from PHP to .NET, from a first logo to a running store.</p>
         </div>
-        <div className="constellations">
-          {constellations.map((group) => (
-            <article key={group.title} className="constellation reveal">
-              <div className="nightBox">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points={group.stars.map(([, x, y]) => `${x},${y}`).join(" ")} />
-                </svg>
-                <ul>
-                  {group.stars.map(([name, x, y]) => (
-                    <li key={name} className="node" style={{ left: `${x}%`, top: `${y}%` }}>
-                      <i aria-hidden="true" />
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <h3 className="disp">{group.title}</h3>
-            </article>
-          ))}
-        </div>
+        <CraftTable />
       </section>
 
       <section className="block wrap" aria-labelledby="where-title">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { contactConfig, FEED_PATH, pages, site } from "@/config/site";
 import { serviceAnchor } from "./anchors";
 
-export type SocialImage = "home" | "about" | "work" | "case-study" | "services" | "blog" | "contact" | "privacy";
+export type SocialImage = "home" | "about" | "work" | "case-study" | "services" | "faq" | "blog" | "contact" | "privacy";
 
 /** The share cards in public/og, drawn by `npm run brand`. */
 export function socialImage(name: SocialImage = "home") {

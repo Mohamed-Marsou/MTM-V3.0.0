@@ -14,12 +14,13 @@ const FILTERS = [
   { id: "all", label: "All" },
   { id: "website", label: "Websites" },
   { id: "booking", label: "Booking" },
+  { id: "shop", label: "Shops" },
   { id: "app", label: "Apps" },
 ] as const;
 
 type Filter = (typeof FILTERS)[number]["id"];
 
-const PLANET_COLOR: Record<Project["cover"], string> = { agency: "pAltio", booking: "pBus", cafe: "pCafe", habit: "pHabit" };
+const PLANET_COLOR: Record<Project["cover"], string> = { agency: "pAltio", booking: "pBus", cafe: "pCafe", habit: "pHabit", shop: "pShop" };
 
 function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -114,6 +115,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                 >
                   <span className="disc" aria-hidden="true" />
                   <span className="pName">{project.shortTitle}</span>
+                  {project.badge && <span className={`pBadge ${project.badge === "Incoming" ? "coming" : ""}`}>{project.badge}</span>}
                 </button>
               );
             })}
@@ -155,6 +157,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                   <span className="lName">
                     <span className={`mini ${PLANET_COLOR[project.cover]}`} aria-hidden="true" />
                     <b className="disp">{project.title}</b>
+                    {project.badge && <span className={`pBadge ${project.badge === "Incoming" ? "coming" : ""}`}>{project.badge}</span>}
                   </span>
                   <span>{project.ledger.what}</span>
                   <span>{project.ledger.builtWith}</span>

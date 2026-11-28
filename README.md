@@ -110,8 +110,9 @@ Your name, job title and site description are in
 | `/` | Home: every section, each leading to its page |
 | `/about/` | Who you are, what you build and how a day looks |
 | `/work/` | Projects, with filters and a list view |
-| `/work/theo-hartley-bus-tours/` | Case study |
-| `/services/` | Services, a goal picker, the four stops and questions |
+| `/work/theo-hartley-bus-tours/`, `/work/deverda/` | Case studies |
+| `/services/` | The four packs, the free design offer, the four stops and the payment plan |
+| `/faq/` | Questions and answers by subject |
 | `/blog/` | Posts by month, with topics, search and a night-sky view |
 | `/blog/<post>/` | One post |
 | `/blog/feed.xml` | RSS feed |
@@ -185,8 +186,9 @@ so touch screens never get stuck hovering.
 | `content/projects.json` | The four projects |
 | `content/case-studies.json` | Case study pages |
 | `content/posts.json` | Blog posts |
-| `content/services.json` | Services, goals, stops and questions |
-| `content/about.ts` | The About page lists |
+| `content/services.json` | The four packs, goals, the free design offer, stops and payment plan |
+| `content/faq.json` | Questions and answers |
+| `content/about.ts` | The About page's skills, phases and craft table |
 
 The shapes are defined in `packages/shared/src/content.ts` and checked on every
 build, so a mistake stops the build with the name of the field.
@@ -204,12 +206,24 @@ the sun and turn the ring, and the flat drawing stays where 3D is unavailable.
 The loading screen uses the mark alone; `NEXT_PUBLIC_SITE_LOADER=off` removes it.
 After changing the mark, update `app/icon.svg` and run `npm run brand`.
 
+### The letter animations
+
+- Sending a note: `components/sections/contact/SendScene.tsx`. Its timings are in
+  `SEND_TIMES`.
+- Going to the contact page: a plain click on any link to `/contact/` sends a
+  letter across the screen, which unzips the page
+  (`components/effects/ContactTransition.tsx`, geometry in `lib/unzip.ts`).
+  Remove `<ContactTransition />` from `app/layout.tsx` to switch it off.
+
+Both are skipped for visitors who ask their device for less motion.
+
 ### Pictures
 
 Pictures that ship are WebP, apart from the few icons that phones and browsers
-require as PNG or ICO. Add the source and licence of anything new to
-[CREDITS.md](CREDITS.md). The project previews are drawn in code until real
-screenshots replace them.
+require as PNG or ICO. Project pictures live in `apps/web/public/work/<project>`
+in several widths; `npm run images -w @mtm/web -- <folder> <project>` makes them
+from your originals (the file names are listed in the script). Add the source and licence of anything new to
+[CREDITS.md](CREDITS.md). The project covers are drawn and animated in code.
 
 ## Guides
 

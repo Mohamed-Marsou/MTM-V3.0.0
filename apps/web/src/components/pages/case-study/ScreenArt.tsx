@@ -1,6 +1,6 @@
 import type { CaseStudy } from "@mtm/shared";
 
-type Art = CaseStudy["screens"]["items"][number]["art"];
+type Art = NonNullable<CaseStudy["screens"]["items"][number]["art"]>;
 
 const many = (count: number, className: string) => Array.from({ length: count }, (_, index) => <i key={index} className={className} />);
 

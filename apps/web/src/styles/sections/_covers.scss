@@ -11,7 +11,7 @@
   position: absolute;
   transform: rotateY(calc(var(--rx, 0) * 7deg)) rotateX(calc(var(--ry, 0) * -7deg));
   transition: transform .7s var(--ease);
-  box-shadow: 0 30px 60px rgba(5, 8, 20, .35);
+  box-shadow: 0 30px 60px rgba(5, 8, 20, .2);
 }
 
 .web {
@@ -202,4 +202,339 @@
     gap: 8px;
     font-size: 10px;
   }
+}
+
+// The beauty store: bottles rise, the bag counts and the search line climbs.
+.coverShop {
+  background: radial-gradient(circle at 20% 15%, #4a3a2e, #17151a 60%);
+}
+
+.shop {
+  gap: 18px;
+  padding: 22px 24px 0;
+  background: #f6f0ea;
+  color: #201a17;
+}
+
+.shopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.shopName {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: .18em;
+}
+
+.shopBag {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #201a17;
+  border-radius: 3px 3px 7px 7px;
+
+  i {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e8a26a;
+    animation: shopCount 5s ease-in-out infinite;
+  }
+}
+
+.shopHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 22px 22px 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2a1f1b, #6b4a36);
+  color: #fbf3ec;
+}
+
+.shopWords {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: center;
+  padding-bottom: 22px;
+}
+
+.shopTitle {
+  max-width: 11ch;
+  font-size: 30px;
+}
+
+.shopAdd {
+  padding: 9px 18px;
+  background: #f2c395;
+  color: #201a17;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: shopPress 5s ease-in-out infinite;
+}
+
+.shopShelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.flask {
+  position: relative;
+  width: 38px;
+  height: 104px;
+  border-radius: 10px 10px 8px 8px;
+  background: linear-gradient(90deg, #0d0c0e, #34303a 45%, #0d0c0e);
+  box-shadow: 0 14px 22px rgba(0, 0, 0, .23);
+  animation: shopRise 5s cubic-bezier(.16, 1, .3, 1) infinite;
+
+  // The cap, and the label with its golden mark.
+  &::before {
+    content: "";
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 100%;
+    height: 14px;
+    border-radius: 3px 3px 0 0;
+    background: #17151a;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    top: 38%;
+    height: 22px;
+    border-top: 2px solid #f2c395;
+    border-bottom: 2px solid #f2c395;
+  }
+
+  &.tall {
+    height: 128px;
+    animation-delay: .18s;
+  }
+
+  &.serum {
+    width: 30px;
+    height: 72px;
+  }
+
+  & + .flask:last-child {
+    animation-delay: .36s;
+  }
+}
+
+// A row of products under the banner.
+.shopRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+  max-height: 150px;
+}
+
+.shopItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: #ece2d9;
+
+  .flask {
+    flex: none;
+    width: 22px;
+    height: 58px;
+    border-radius: 6px;
+    box-shadow: 0 8px 12px rgba(40, 24, 14, .28);
+
+    &::before {
+      height: 8px;
+    }
+
+    &::after {
+      left: 4px;
+      right: 4px;
+      height: 12px;
+    }
+
+    &.serum {
+      width: 18px;
+      height: 42px;
+    }
+  }
+
+  small {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.shopFind {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  margin-bottom: 26px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(60, 40, 24, .07);
+
+  svg {
+    width: 46%;
+    height: 36px;
+    fill: none;
+    stroke: #b86a34;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+
+  path {
+    stroke-dasharray: 1;
+    animation: shopClimb 5s ease-in-out infinite;
+  }
+}
+
+@keyframes shopRise {
+  0% {
+    translate: 0 26px;
+    opacity: 0;
+  }
+  16%,
+  88% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -6px;
+    opacity: 0;
+  }
+}
+
+@keyframes shopPress {
+  38%,
+  50% {
+    scale: 1;
+  }
+  44% {
+    scale: .9;
+  }
+}
+
+@keyframes shopCount {
+  0%,
+  42% {
+    scale: 0;
+  }
+  50% {
+    scale: 1.4;
+  }
+  58%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes shopClimb {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .shop {
+    padding: 14px 14px 0;
+  }
+
+  .shopHero {
+    padding: 14px 12px 0;
+  }
+
+  .shopTitle {
+    font-size: 21px;
+  }
+
+  .flask {
+    width: 26px;
+    height: 76px;
+
+    &.tall {
+      height: 94px;
+    }
+
+    &.serum {
+      width: 20px;
+      height: 54px;
+    }
+  }
+
+  .shopFind {
+    font-size: 11px;
+  }
+
+  .shopRow {
+    gap: 6px;
+  }
+
+  .shopItem {
+    padding: 6px 2px;
+
+    .flask {
+      width: 16px;
+      height: 38px;
+
+      &.serum {
+        width: 13px;
+        height: 28px;
+      }
+    }
+
+    small {
+      font-size: 9px;
+    }
+  }
+}
+
+// The shop needs its full height on phones and tablets, so the search line shows.
+@media (max-width: 960px) {
+  .coverShop {
+    min-height: 430px;
+  }
+}
+
+.shopFind span {
+  white-space: nowrap;
 }

@@ -117,14 +117,89 @@
   }
 }
 
+// The rim of a planet along the foot of the page. It rises a little while the
+// pointer or the keyboard is in the footer.
 .horizonWrap {
   position: absolute;
   left: 50%;
-  bottom: -895px;
+  bottom: -882px;
   width: 1900px;
   margin-left: -950px;
   height: 900px;
   pointer-events: none;
+  transition: translate .9s var(--ease);
+}
+
+@media (hover: hover) {
+  .footer:hover .horizonWrap {
+    translate: 0 -30px;
+  }
+}
+
+.footer:focus-within .horizonWrap {
+  translate: 0 -30px;
+}
+
+// A bright spot of light and a small sun travelling along the rim.
+.horizon {
+  position: relative;
+}
+
+.horizon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: 360px;
+  height: 70px;
+  margin-left: -180px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glowA) 75%, transparent), transparent);
+  animation: horizonGlint 9s ease-in-out infinite alternate;
+}
+
+.horizonSun {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 18px 6px color-mix(in srgb, var(--glowA) 80%, transparent);
+  // It turns about the planet's own centre, so it stays on the rim.
+  animation: horizonRide 9s ease-in-out infinite alternate;
+}
+
+@keyframes horizonRide {
+  from {
+    translate: -240px 14px;
+  }
+  25% {
+    translate: -120px 3.6px;
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: 120px 3.6px;
+  }
+  to {
+    translate: 240px 14px;
+  }
+}
+
+@keyframes horizonGlint {
+  from {
+    translate: -240px 14px;
+  }
+  50% {
+    translate: 0 0;
+  }
+  to {
+    translate: 240px 14px;
+  }
 }
 
 .horizon {

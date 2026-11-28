@@ -8,4 +8,5 @@ export interface ContentSource {
   posts(): Promise<unknown>;
   caseStudies(): Promise<unknown>;
   services(): Promise<unknown>;
+  faq(): Promise<unknown>;
 }

@@ -20,13 +20,14 @@ export default function SiteLoader() {
             <mask id="loaderCut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
               <circle cx={ring.x} cy={ring.y} r={ring.r} fill="#fff" />
               <circle cx={hole.x} cy={hole.y} r={hole.r} fill="#000" />
-              <circle data-part="bite" cx={sun.x} cy={sun.y} r={bite} fill="#000" />
+              {/* The head script is already moving these two when React arrives. */}
+              <circle data-part="bite" cx={sun.x} cy={sun.y} r={bite} fill="#000" suppressHydrationWarning />
             </mask>
           </defs>
           <g className="loaderRing">
             <rect width="24" height="24" fill="url(#loaderLight)" mask="url(#loaderCut)" />
           </g>
-          <circle data-part="sun" className="loaderSun" cx={sun.x} cy={sun.y} r={sun.r} />
+          <circle data-part="sun" className="loaderSun" cx={sun.x} cy={sun.y} r={sun.r} suppressHydrationWarning />
         </svg>
       </div>
     </div>

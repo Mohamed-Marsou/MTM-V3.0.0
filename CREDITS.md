@@ -4,8 +4,8 @@ Every picture, typeface and icon on the site, with its source and licence.
 
 ## Pictures
 
-There are no photographs and no third-party artwork. Every picture is original,
-drawn for this site, so it is free to use here.
+Apart from the Deverda project pictures below, there are no photographs: every
+picture is original, drawn for this site.
 
 | Files | What they are | Made with |
 | --- | --- | --- |
@@ -13,6 +13,17 @@ drawn for this site, so it is free to use here.
 | `apps/web/public/icons/*.png`, `apps/web/src/app/apple-icon.png`, `favicon.ico`, `icon.svg` | The logo as home screen and browser icons | `npm run brand` |
 | Project previews, covers, screens, moons, planets, skies | Drawn in HTML, CSS and SVG in the page itself | Source code |
 | The logo in the home page eclipse | Drawn live in the browser (WebGL) | `apps/web/src/lib/mark3d` |
+
+### Deverda project pictures
+
+| Files | What they are | Source |
+| --- | --- | --- |
+| `apps/web/public/work/deverda/*.webp` | Store screens shown on devices, the brand banner and symbol | Supplied by the site owner from the client project |
+
+The store design, wordmark and product photography belong to the Deverda brand and
+are shown as examples of work done for it. Several pictures are device mockups
+built on stock photographs: confirm the licence of each mockup before publishing,
+or replace it. Originals are converted with `npm run images -w @mtm/web`.
 
 The icons are PNG and ICO because phones and browsers require those formats.
 Every other picture is WebP.

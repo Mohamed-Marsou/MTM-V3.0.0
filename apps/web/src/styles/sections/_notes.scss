@@ -166,7 +166,7 @@
 
 [data-theme="light"] .bigMoon .shadeDisc {
   background: radial-gradient(circle at 28% 30%, #fff8f3, #ffc7a6 34%, #f2a6c8 62%, #969cff 94%);
-  box-shadow: 0 30px 90px rgba(132, 142, 255, .5);
+  box-shadow: 0 24px 70px rgba(132, 142, 255, .24);
 }
 
 @media (max-width: 960px) {
@@ -197,5 +197,30 @@
 
   [data-theme="light"] .cover1 > .txt {
     padding: 36px 22px;
+  }
+}
+
+// The moon first, then its post.
+@media (max-width: 960px) {
+  .cover1 .bigMoon {
+    order: -1;
+    display: block;
+    height: 220px;
+    min-height: 0;
+    margin-top: 24px;
+
+    .glowDisc {
+      right: calc(50% - 108px);
+      width: 216px;
+      height: 216px;
+      margin-top: -108px;
+    }
+
+    .shadeDisc {
+      right: calc(50% - 92px);
+      width: 184px;
+      height: 184px;
+      margin-top: -92px;
+    }
   }
 }

@@ -1,0 +1,91 @@
+// The cover a letter unzips on the way to the contact page.
+.unzip {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  overflow: hidden;
+  animation: unzipIn .26s ease both;
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+// No glow here: the route must not show ahead of the letter.
+.unzipHalf {
+  fill: var(--bg);
+}
+
+// The zip's teeth: short bright marks along each edge, drawn behind the letter.
+.unzipTeeth {
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--glowA) 75%, transparent));
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 7;
+  stroke-dasharray: 3 9;
+
+  &.lower {
+    stroke: var(--peri);
+    stroke-dashoffset: 6;
+  }
+}
+
+// Placed by its centre.
+.unzipLetter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  // Grows with the screen, from a phone to a wide monitor.
+  --letter: clamp(116px, 13vw, 232px);
+}
+
+.unzipBody {
+  position: absolute;
+  left: calc(var(--letter) / -2);
+  top: calc(var(--letter) * -.33);
+  width: var(--letter);
+  height: calc(var(--letter) * .66);
+  border-radius: calc(var(--letter) * .07);
+  background:
+    linear-gradient(to bottom right, transparent 49.4%, rgba(40, 30, 90, .16) 50%, transparent 51.2%) left top / 50% 62% no-repeat,
+    linear-gradient(to bottom left, transparent 49.4%, rgba(40, 30, 90, .16) 50%, transparent 51.2%) right top / 50% 62% no-repeat,
+    repeating-linear-gradient(135deg, #e5743f 0 10px, #fffdf9 10px 16px, #6a74e0 16px 26px, #fffdf9 26px 32px) bottom / 100% 9% no-repeat,
+    #fffdf9;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .26), 0 0 60px color-mix(in srgb, var(--glowA) 55%, transparent);
+  animation: unzipFlutter .6s ease-in-out infinite alternate;
+}
+
+.unzipSeal {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  display: grid;
+  place-items: center;
+  width: 28%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #121327;
+
+  .logo {
+    width: 62%;
+    height: auto;
+  }
+}
+
+@keyframes unzipIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes unzipFlutter {
+  to {
+    translate: 0 -6px;
+    rotate: -4deg;
+  }
+}

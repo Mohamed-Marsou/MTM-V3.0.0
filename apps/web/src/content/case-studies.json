@@ -78,5 +78,306 @@
       ]
     },
     "next": { "project": "halfway", "title": "Halfway, a café that runs itself" }
+  },
+  {
+    "slug": "deverda",
+    "title": {
+      "text": "Deverda, rebuilt",
+      "accent": "to be found."
+    },
+    "lead": "An argan oil beauty store, redesigned from end to end, then hosted and maintained, with a big jump in search visibility in the UAE.",
+    "tags": [
+      "E-commerce",
+      "Shopify",
+      "Redesign",
+      "SEO",
+      "Hosting"
+    ],
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Redesign, hosting and maintenance"
+      },
+      {
+        "label": "Market",
+        "value": "United Arab Emirates"
+      },
+      {
+        "label": "Platform",
+        "value": "Shopify"
+      },
+      {
+        "label": "Status",
+        "value": "Earlier client work"
+      }
+    ],
+    "coverCaption": "Illustration of the store",
+    "brief": {
+      "title": {
+        "text": "A whole store,",
+        "accent": "made new."
+      },
+      "text": "Working with the client, the entire website design was remade, and the store was then kept hosted and maintained.",
+      "checks": [
+        "Entire design remade",
+        "Hosting looked after",
+        "Ongoing maintenance",
+        "Search work for the UAE"
+      ]
+    },
+    "log": {
+      "title": {
+        "text": "What changed,",
+        "accent": "and what it did."
+      },
+      "lead": "The store as shoppers saw it, on the screens they used.",
+      "entries": [
+        {
+          "title": "A new face on every page",
+          "text": "The home, product and brand story pages were designed again, with the products given room to shine.",
+          "image": {
+            "src": "deverda/tablet-home",
+            "alt": "The new Deverda home page on a tablet, with argan products in a row",
+            "width": 960,
+            "height": 960,
+            "widths": [
+              640,
+              960
+            ]
+          }
+        },
+        {
+          "title": "Comfortable on a phone",
+          "text": "The same store, easy to browse and buy from on a small screen.",
+          "image": {
+            "src": "deverda/three-phones",
+            "alt": "Three phones showing the Deverda home page and product collection",
+            "width": 1800,
+            "height": 1344,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "title": "Found in the Emirates",
+          "text": "Search visibility in the UAE jumped. That brought more sales and carried the brand further.",
+          "image": {
+            "src": "deverda/phone-in-hand",
+            "alt": "A hand holding a phone with the Deverda store open at deverda.com",
+            "width": 1800,
+            "height": 1800,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "title": "Looked after",
+          "text": "Hosting and maintenance were handled, so the client could get on with the business.",
+          "image": {
+            "src": "deverda/laptop-cafe",
+            "alt": "Hands typing on a laptop that shows the Deverda home page in a café",
+            "width": 1800,
+            "height": 1800,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
+      ]
+    },
+    "proof": {
+      "title": {
+        "text": "What it",
+        "accent": "brought."
+      },
+      "lead": "What the work did for the business.",
+      "numbers": [],
+      "points": [
+        {
+          "title": "Search visibility",
+          "text": "A massive jump in search results in the UAE.",
+          "icon": "seo",
+          "tone": "tEmber"
+        },
+        {
+          "title": "Sales",
+          "text": "The wider reach led to a boost in sales.",
+          "icon": "booking",
+          "tone": "tMint"
+        },
+        {
+          "title": "Brand reach",
+          "text": "The name travelled further as more people found it.",
+          "icon": "website",
+          "tone": "tPeri"
+        }
+      ]
+    },
+    "screens": {
+      "title": {
+        "text": "The store,",
+        "accent": "screen by screen."
+      },
+      "caption": "Pictures of the redesigned store",
+      "items": [
+        {
+          "label": "Every screen",
+          "image": {
+            "src": "deverda/every-screen",
+            "alt": "The Deverda store on a desktop, a laptop, a tablet and a phone",
+            "width": 1800,
+            "height": 1500,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Home",
+          "image": {
+            "src": "deverda/desktop-home",
+            "alt": "The Deverda home page on a desktop screen",
+            "width": 1800,
+            "height": 1500,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "About the brand",
+          "image": {
+            "src": "deverda/laptop-about",
+            "alt": "The Deverda about page on a laptop, beside the full page",
+            "width": 1800,
+            "height": 1439,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "The argan story",
+          "image": {
+            "src": "deverda/laptop-story",
+            "alt": "The Golden Argan story page on a laptop, beside a full product page",
+            "width": 1800,
+            "height": 1320,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Product page",
+          "image": {
+            "src": "deverda/tablet-product",
+            "alt": "A Deverda product page on a tablet, beside the full page",
+            "width": 1800,
+            "height": 1200,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Phone and tablet",
+          "image": {
+            "src": "deverda/phone-and-tablet",
+            "alt": "The Deverda home page on a phone and a tablet",
+            "width": 1800,
+            "height": 1178,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "The brand",
+          "image": {
+            "src": "deverda/brand-banner",
+            "alt": "The Deverda wordmark, unearthing the secrets of beauty, beside two bottles and a serum",
+            "width": 1800,
+            "height": 1200,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "The symbol",
+          "image": {
+            "src": "deverda/brand-symbol",
+            "alt": "The Deverda symbol, a golden sprig on a dark ground",
+            "width": 1800,
+            "height": 1800,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
+      ]
+    },
+    "standing": {
+      "title": "Earlier client work.",
+      "note": "A store that was redesigned and cared for. The pictures show it as it was then.",
+      "items": [
+        {
+          "label": "Website redesigned",
+          "done": true
+        },
+        {
+          "label": "Hosting",
+          "done": true
+        },
+        {
+          "label": "Maintenance",
+          "done": true
+        },
+        {
+          "label": "Search work for the UAE",
+          "done": true
+        }
+      ]
+    },
+    "next": {
+      "project": "theo-hartley-bus-tours",
+      "title": "Theo Hartley Bus Tours"
+    }
   }
 ]

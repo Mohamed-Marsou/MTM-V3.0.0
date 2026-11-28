@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "id": "design",
+      "title": "Free design",
+      "questions": [
+        { "question": "How fast do I get my free design?", "answer": "Usually within 48 hours. Depending on how complex your project is, it can take up to 72 hours." },
+        { "question": "Do I really pay nothing for the design?", "answer": "Yes. The homepage design is free, with no payment and no obligation. You only pay when you approve it and we start building." },
+        { "question": "What do I get?", "answer": "Your homepage designed in Figma, with your text and brand colours, for computer and phone, with free changes before you approve it." }
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Price and payment",
+      "questions": [
+        { "question": "Is there a payment plan?", "answer": "Yes, in three parts: 30% when you approve the design, 30% when you see the first working version, and the remaining 40% after your site has been live for 14 days." },
+        { "question": "How much does a website cost?", "answer": "We share pricing after we understand your business. You always get a written quote before anything starts." },
+        { "question": "Is the domain included?", "answer": "Yes, a domain is included up to 25 USD." }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Time and process",
+      "questions": [
+        { "question": "How long does a website take?", "answer": "The free design takes 48 to 72 hours, depending on complexity. After you approve it, we build in one week to one month, with free changes along the way." },
+        { "question": "What do you need from me to start?", "answer": "Your goal, any text and photos you already have, and one person who can make decisions." },
+        { "question": "Can you work on a site I already have?", "answer": "Often, yes. We look at what already works first, then suggest fixing or rebuilding." }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After launch",
+      "questions": [
+        { "question": "Who owns the website?", "answer": "With Launch, Commerce and Custom, the website is yours. With the Managed pack, we run everything for you and you get access, but not the source code." },
+        { "question": "What happens after launch?", "answer": "You get 3 free changes after launch. After that we help task by task, or you can move to the Managed pack for hosting, updates and priority answers." }
+      ]
+    }
+  ]
+}

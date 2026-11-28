@@ -25,3 +25,8 @@ export function joinWords(words: string[]): string {
   if (words.length < 2) return words[0] ?? "";
   return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
 }
+
+const COUNTS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
+/** "Five" for 5; larger numbers stay as figures. */
+export const countWord = (count: number) => COUNTS[count] ?? String(count);

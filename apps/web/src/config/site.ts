@@ -55,6 +55,7 @@ export const pages = {
   work: { label: "Work", href: "/work/" },
   services: { label: "Services", href: "/services/" },
   blog: { label: "Blog", href: "/blog/" },
+  faq: { label: "FAQ", href: "/faq/" },
   contact: { label: "Contact", href: "/contact/" },
   privacy: { label: "Privacy", href: "/privacy/" },
 } as const;

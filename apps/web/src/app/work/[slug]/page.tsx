@@ -11,6 +11,7 @@ import SeatDemo from "@/components/pages/case-study/SeatDemo";
 import TheoCover from "@/components/pages/case-study/TheoCover";
 import Cover from "@/components/sections/work/covers";
 import Icon from "@/components/ui/Icon";
+import Photo from "@/components/ui/Photo";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { caseStudyHref, pages } from "@/config/site";
@@ -19,7 +20,7 @@ import { getCaseStudies, getCaseStudy, getProjects } from "@/lib/content/reposit
 import { breadcrumbs, creativeWork, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/case-study.scss";
 
-type Demo = CaseStudy["log"]["entries"][number]["demo"];
+type Demo = NonNullable<CaseStudy["log"]["entries"][number]["demo"]>;
 
 const DEMOS: Record<Demo, ComponentType> = { seats: SeatDemo, limit: LimitDemo, photo: PhotoDemo, desk: DeskDemo };
 /** Case studies with their own drawn cover; others show the project's preview. */
@@ -126,7 +127,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
         <ol className="csLogbook">
           {study.log.entries.map((entry, index) => {
-            const DemoArt = DEMOS[entry.demo];
+            const DemoArt = entry.demo ? DEMOS[entry.demo] : null;
             return (
               <li key={entry.title} className={index % 2 ? "csEntry flip reveal" : "csEntry reveal"}>
                 <div className="csEntryText">
@@ -136,7 +137,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                   <h3 className="disp">{entry.title}</h3>
                   <p>{entry.text}</p>
                 </div>
-                <DemoArt />
+                {DemoArt ? (
+                  <DemoArt />
+                ) : (
+                  entry.image && (
+                    <div className="csPicture">
+                      <Photo picture={entry.image} sizes="(max-width: 960px) 100vw, 660px" />
+                    </div>
+                  )
+                )}
               </li>
             );
           })}
@@ -184,10 +193,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
           <span className="noteTag">{study.screens.caption}</span>
         </div>
-        <ul className="csScreens" tabIndex={0} aria-label="Screens, scroll sideways">
+        <ul className={study.screens.items.some((screen) => screen.image) ? "csScreens csPhotos" : "csScreens"} tabIndex={0} aria-label="Screens, scroll sideways">
           {study.screens.items.map((screen) => (
             <li key={screen.label}>
-              <ScreenArt art={screen.art} />
+              {screen.art ? <ScreenArt art={screen.art} /> : screen.image && <Photo picture={screen.image} sizes="(max-width: 600px) 80vw, 560px" />}
               <span>{screen.label}</span>
             </li>
           ))}

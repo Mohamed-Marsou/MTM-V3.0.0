@@ -72,9 +72,9 @@ test("home buttons open pages", async ({ page }) => {
     ["See the work", /\/work\/$/],
     ["Start a conversation", /\/contact\/$/],
     ["More about me", /\/about\/$/],
-    ["Read the case study", /\/work\/theo-hartley-bus-tours\/$/],
+    ["Read the case study", /\/work\/deverda\/$/],
     ["All projects", /\/work\/$/],
-    ["Interface design", /\/services\/#service-design$/],
+    ["Business websites", /\/services\/#service-launch$/],
     ["All services", /\/services\/$/],
     ["Open the blog", /\/blog\/$/],
     ["Tell me about it", /\/contact\/$/],
@@ -99,7 +99,7 @@ test("the case study leads on to the next project", async ({ page }) => {
   await open(page, "/work/theo-hartley-bus-tours/");
   await page.getByRole("link", { name: /Next project/ }).click();
   await expect(page).toHaveURL(/\/work\/#project-halfway$/);
-  if (isCompact(page)) {
+  if (page.viewportSize()!.width <= 700) {
     await expect(page.locator("#project-halfway")).toBeInViewport();
   } else {
     await expect(page.locator(".planetCard h2")).toHaveText("Halfway");
@@ -115,7 +115,7 @@ test("chosen goals travel from services to the contact letter", async ({ page })
   await open(page, "/services/");
   await page.getByRole("button", { name: "Get found on Google" }).click();
   await page.getByRole("button", { name: "Take bookings or sell" }).click();
-  await page.getByRole("link", { name: "Send this to MTM" }).click();
+  await page.locator(".svBar").getByRole("link", { name: /Get my free design/ }).click();
   await expect(page).toHaveURL(/\/contact\/\?needs=seo,booking$/);
   const form = page.locator("form.builder");
   await expect(form.getByRole("button", { name: "SEO and speed" })).toHaveAttribute("aria-pressed", "true");

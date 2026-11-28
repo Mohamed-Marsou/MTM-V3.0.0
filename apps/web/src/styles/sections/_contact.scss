@@ -139,7 +139,7 @@
   border-radius: 10px;
   background: #fffdf9;
   color: #1b1930;
-  box-shadow: 0 40px 80px rgba(20, 16, 70, .3);
+  box-shadow: 0 40px 80px rgba(20, 16, 70, .17);
   rotate: 3deg;
   transition: rotate .7s var(--ease), translate .7s var(--ease);
 }
@@ -361,7 +361,7 @@
   height: 68px;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, #3a3566, #17162e 70%);
-  box-shadow: 0 10px 22px rgba(23, 22, 46, .35), inset 0 0 0 5px rgba(255, 255, 255, .08);
+  box-shadow: 0 10px 22px rgba(23, 22, 46, .2), inset 0 0 0 5px rgba(255, 255, 255, .08);
   opacity: 0;
   scale: 1.8;
   rotate: -40deg;
