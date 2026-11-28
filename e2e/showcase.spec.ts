@@ -126,7 +126,8 @@ test("the footer's horizon moves, and rises under the pointer", async ({ page, h
   await expect.poll(async () => Math.abs((await sun.boundingBox())!.x - first), { timeout: 6000 }).toBeGreaterThan(3);
   if (hasTouch) return;
   const rim = page.locator(".horizonWrap");
-  await page.mouse.move(2, 2);
+  // Over the navigation bar: the footer may be taller than the screen.
+  await page.locator(".pill").hover();
   await page.waitForTimeout(1000);
   const low = (await rim.boundingBox())!.y;
   await page.locator(".footBase").hover();

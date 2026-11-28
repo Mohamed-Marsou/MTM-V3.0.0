@@ -15,6 +15,11 @@
   }
 }
 
+// Open, it comes above the navigation bar, which would cover it on short screens.
+.chat.open {
+  z-index: 55;
+}
+
 // The phone menu has the whole screen.
 html.menuOpen .chat {
   display: none;

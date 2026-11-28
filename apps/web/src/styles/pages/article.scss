@@ -120,7 +120,7 @@
   .arText { gap: 52px; }
   .arMore { grid-template-columns: minmax(0, 1fr); padding-top: 64px; }
   .arMore a.next { flex-direction: row; text-align: left; }
-  .arMoon { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .arMoon { right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 37.5em) {
   .arText section > p { font-size: 1.0625rem; }

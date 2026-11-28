@@ -61,12 +61,13 @@ export function setTheme(choice: ThemeChoice, origin?: Element): void {
   const next = choice === "auto" ? deviceTheme() : choice;
   const changes = next !== readTheme();
   const root = document.documentElement;
+  // Kept at once: the change on screen may be drawn a moment later.
+  saveThemeChoice(choice);
   const apply = () => {
     if (choice === "auto") delete root.dataset.sky;
     else root.dataset.sky = choice;
     root.dataset.theme = next;
     syncBrowserColor(next);
-    saveThemeChoice(choice);
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
