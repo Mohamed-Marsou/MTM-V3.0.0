@@ -22,7 +22,7 @@ describe("pages", () => {
   });
 
   it("keeps the blog in the navigation under its own name", () => {
-    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "Services", "Blog"]);
+    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "Services", "Free design", "Blog", "FAQ"]);
     expect(pages.blog.href).toBe("/blog/");
   });
 

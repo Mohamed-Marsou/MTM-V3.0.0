@@ -102,6 +102,33 @@
   background: color-mix(in srgb, var(--ember) 16%, transparent);
 }
 
+// Six links need closer spacing on small laptops and sideways tablets.
+@media (min-width: 961px) and (max-width: 1180px) {
+  .pill {
+    gap: 8px;
+    padding-left: 18px;
+  }
+
+  .links {
+    gap: 0;
+
+    a {
+      padding: 0 9px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  }
+
+  .navEnd .navCta {
+    padding-inline: 18px;
+    white-space: nowrap;
+  }
+}
+
+.links a {
+  white-space: nowrap;
+}
+
 .navEnd {
   display: flex;
   align-items: center;

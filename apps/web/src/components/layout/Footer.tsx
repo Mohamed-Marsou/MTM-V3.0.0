@@ -23,7 +23,7 @@ export default function Footer() {
 
         <nav className="col" aria-label="Footer">
           <span>Explore</span>
-          {[...navLinks, pages.faq, pages.contact].map((link) => (
+          {[...navLinks, pages.contact].map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
