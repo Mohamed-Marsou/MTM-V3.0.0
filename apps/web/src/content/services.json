@@ -1,0 +1,98 @@
+{
+  "services": [
+    {
+      "id": "design",
+      "title": "Interface design",
+      "short": "Design",
+      "text": "Layouts, design systems and motion that explains instead of decorating.",
+      "deliverables": ["Screens for phone and desktop", "Colours, type and buttons that match", "Motion shown, not described"],
+      "goals": ["website", "mobile-app"],
+      "art": "design",
+      "onHome": true
+    },
+    {
+      "id": "front",
+      "title": "Front-end build",
+      "short": "Front end",
+      "text": "Next.js, React, TypeScript and hand-written SCSS. Responsive, accessible and quick to load.",
+      "deliverables": ["Fast pages on every screen size", "Keyboard and screen-reader friendly", "Light and dark, done properly"],
+      "goals": ["website", "seo", "booking"],
+      "art": "code",
+      "onHome": true
+    },
+    {
+      "id": "back",
+      "title": "Back end and admin",
+      "short": "Back end",
+      "text": "Express, Prisma and SQL, with dashboards that let owners run their business without touching code.",
+      "deliverables": ["An admin area for your content", "Bookings, orders and messages", "Roles, so each person sees their part"],
+      "goals": ["dashboard", "booking", "secure-app"],
+      "art": "dashboard",
+      "onHome": true
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile app design",
+      "short": "Mobile",
+      "text": "Product design for the small screen, shaped around what people do with one thumb.",
+      "deliverables": ["The main flows, screen by screen", "A prototype you can tap", "Screens ready for building"],
+      "goals": ["mobile-app"],
+      "art": "phones",
+      "onHome": false
+    },
+    {
+      "id": "launch",
+      "title": "Launch quality",
+      "short": "Launch",
+      "text": "SEO, mobile-friendly pages, security basics and automated tests before anything goes live.",
+      "deliverables": ["Sitemap and structured data", "Checked sign-in and form input", "Automated tests and a handover guide"],
+      "goals": ["website", "seo", "secure-app"],
+      "art": "launch",
+      "onHome": true
+    }
+  ],
+  "goals": [
+    { "id": "website", "label": "A new website", "phrase": "a new website", "icon": "website" },
+    { "id": "seo", "label": "Get found on Google", "phrase": "being found", "icon": "seo" },
+    { "id": "booking", "label": "Take bookings or sell", "phrase": "bookings or sales", "icon": "booking" },
+    { "id": "dashboard", "label": "Run my own content", "phrase": "a dashboard", "icon": "dashboard" },
+    { "id": "secure-app", "label": "Keep accounts safe", "phrase": "a secure web app", "icon": "secure" },
+    { "id": "mobile-app", "label": "An app in a pocket", "phrase": "a mobile app", "icon": "mobile" }
+  ],
+  "stops": [
+    {
+      "title": "Listen",
+      "text": "Your goal, your audience and what has to be true on launch day.",
+      "receive": "A one-page plan: goal, pages and timing"
+    },
+    {
+      "title": "Design",
+      "text": "Real screens early, on phone and desktop, so you react to the thing itself.",
+      "receive": "Screens you can click through"
+    },
+    {
+      "title": "Build",
+      "text": "Working versions you can open on your phone as they grow.",
+      "receive": "A private link that updates as it grows"
+    },
+    {
+      "title": "Ship",
+      "text": "Testing, launch and a clear handover, with help afterwards.",
+      "receive": "A live site and a guide to run it"
+    }
+  ],
+  "questions": [
+    {
+      "question": "What do you need from me to start?",
+      "answer": "Your goal, any text and photos you already have, and one person who can make decisions."
+    },
+    { "question": "How long does a website take?", "answer": null },
+    { "question": "What does it cost?", "answer": null },
+    { "question": "Who owns the site and the code?", "answer": null },
+    {
+      "question": "Can you work on a site I already have?",
+      "answer": "Often, yes. I look at what already works first, then suggest fixing or rebuilding."
+    },
+    { "question": "What happens after launch?", "answer": "You get a handover guide, and help when you need it." }
+  ]
+}

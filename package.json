@@ -1,0 +1,35 @@
+{
+  "name": "mtm-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Mohamed Marsou",
+  "description": "MTM portfolio: static front end now, API later.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @mtm/web",
+    "build": "npm run build -w @mtm/web",
+    "release": "npm run release -w @mtm/web",
+    "preview": "npm run preview -w @mtm/web",
+    "seo": "npm run seo -w @mtm/web",
+    "brand": "npm run brand -w @mtm/web",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.e2e.json",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run seo && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "vitest": "^5.1.2"
+  }
+}

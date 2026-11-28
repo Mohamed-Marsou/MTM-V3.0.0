@@ -1,0 +1,42 @@
+// Theme tokens. Dark is the default; light overrides it.
+:root {
+  color-scheme: dark;
+  --bg: #090a0f;
+  --surface: #11131b;
+  --surface2: #171a25;
+  --ink: #eeedf4;
+  --muted: #a7a9ba;
+  --line: rgba(238, 237, 244, .12);
+  --ember: #ff9e6b;
+  --peri: #9dacff;
+  --on-ember: #14100d;
+  --corona: .95;
+  --moon: radial-gradient(circle at 35% 30%, #1a1c28, #090a0f 62%);
+  --moonshade: inset 0 0 40px rgba(157, 172, 255, .10), 0 0 0 1px rgba(255, 200, 170, .28);
+  --glow: rgba(157, 172, 255, .11);
+  --star: .75;
+  --cardshadow: 0 30px 80px rgba(0, 0, 0, .55);
+  --glowA: #ff9e6b;
+  --glowB: #9dacff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f9f8fd;
+  --surface: #ffffff;
+  --surface2: #f2f1fc;
+  --ink: #17162e;
+  --muted: #55546f;
+  --line: rgba(52, 48, 130, .12);
+  --ember: #bd430c;
+  --peri: #454bd6;
+  --on-ember: #ffffff;
+  --corona: .6;
+  --moon: radial-gradient(circle at 34% 28%, #ffffff, #fdf2ee 48%, #e6e5ff);
+  --moonshade: inset -18px -22px 50px rgba(88, 80, 200, .12), 0 40px 80px rgba(88, 80, 200, .18);
+  --glow: rgba(255, 150, 96, .16);
+  --star: 0;
+  --cardshadow: 0 30px 70px rgba(70, 62, 170, .13), 0 4px 18px rgba(70, 62, 170, .06);
+  --glowA: #ff9660;
+  --glowB: #848eff;
+}

@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "workmanship-like-a-pro",
+    "title": "Workmanship Like a Pro: Best Practices and Tools",
+    "category": "Workflow",
+    "topic": "process",
+    "date": "2026-06-12",
+    "minutes": 6,
+    "excerpt": "The habits, checklists and small daily rituals that separate polished, professional design work from output that always feels one revision short.",
+    "sample": true
+  },
+  {
+    "slug": "why-prototyping-is-essential",
+    "title": "Why Prototyping Is Essential for Product Success",
+    "category": "Product design",
+    "topic": "process",
+    "date": "2026-05-28",
+    "minutes": 8,
+    "excerpt": "Static mockups lie. How quick, rough prototypes catch broken flows early, and how to convince stakeholders they are worth the time.",
+    "sample": true
+  },
+  {
+    "slug": "essential-tool-sets-web-designers",
+    "title": "The Essential Tool Sets Every Web Designer Should Know",
+    "category": "Tools",
+    "topic": "process",
+    "date": "2026-05-09",
+    "minutes": 5,
+    "excerpt": "From design tokens to handoff plugins, a walkthrough of the tool stack I actually use on client projects, and what I dropped along the way.",
+    "sample": true
+  },
+  {
+    "slug": "designing-for-dark-mode",
+    "title": "Designing for Dark Mode Without Losing Contrast",
+    "category": "UI design",
+    "topic": "interface",
+    "date": "2026-04-22",
+    "minutes": 7,
+    "excerpt": "Dark themes are more than inverted colors. How elevation, saturation and semantic tokens keep dark interfaces readable and calm.",
+    "sample": true,
+    "body": [
+      {
+        "type": "section",
+        "id": "invert",
+        "title": "Dark is not light turned inside out",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Invert a light theme and you get glaring white text, shadows that vanish and accent colours that buzz. A dark theme needs decisions of its own: how deep the background goes, how bright the text gets and what sits in front of what."
+          },
+          {
+            "type": "paragraph",
+            "text": "Start with the background. A very dark blue-grey is easier on the eyes than pure black and leaves room to lift surfaces above it. Then set the text a step below pure white, so headlines stay crisp without glaring."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "layers",
+        "title": "Raise surfaces with light",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "In daylight, shadows show depth. At night they disappear into the background. Show height by making each layer a little lighter than the one below, and add a hairline border where two layers sit close."
+          },
+          {
+            "type": "layers",
+            "items": [
+              { "name": "Page", "color": "#090a0f" },
+              { "name": "Card", "color": "#11131b" },
+              { "name": "Raised", "color": "#1a1d2a" },
+              { "name": "Overlay", "color": "#252a3b" }
+            ],
+            "caption": "Four steps are enough for most interfaces."
+          }
+        ]
+      },
+      { "type": "quote", "text": "If everything glows,", "accent": "nothing does." },
+      {
+        "type": "section",
+        "id": "contrast",
+        "title": "Check contrast, don't guess it",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Your eyes adapt, your screen is not your visitor's screen and \"looks fine\" is not a measurement. The web accessibility guidelines ask for at least 4.5 to 1 between body text and its background, and 3 to 1 for large text, which means 24 pixels and up, or about 19 pixels in bold."
+          },
+          {
+            "type": "contrast",
+            "sample": { "heading": "A headline at night", "body": "Body text at its normal size. Read it for a minute and see how your eyes feel." },
+            "presets": [
+              { "label": "Soft", "text": "#a7a9ba", "background": "#11131b" },
+              { "label": "Too dim", "text": "#5c5f6e", "background": "#11131b" },
+              { "label": "Glaring", "text": "#ffffff", "background": "#000000" }
+            ],
+            "caption": "Muted text and placeholder text fail most often. Check them first."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "calm",
+        "title": "Calm the colours down",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Saturated colours that look cheerful on white can vibrate on a dark background. Lighten them and take a little saturation out. The brand stays recognisable and the words beside it stay readable."
+          },
+          {
+            "type": "swatches",
+            "rows": [
+              { "label": "Loud", "colors": ["#ff5a00", "#4a2bff", "#00e08a", "#ff1f8f"] },
+              { "label": "Calm", "colors": ["#ff9e6b", "#9dacff", "#5fd6b6", "#ff8fbd"] }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tokens",
+        "title": "Name colours by their job",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a button asks for \"orange 500\", every new theme means hunting through files. If it asks for \"accent\", \"surface\" and \"text\", the whole theme changes in one place."
+          },
+          {
+            "type": "code",
+            "filename": "tokens.css",
+            "code": ":root {\n  --surface: #ffffff;\n  --text: #17162e;\n  --accent: #bd430c;\n}\n\n:root[data-theme=\"dark\"] {\n  --surface: #11131b;\n  --text: #eeedf4;\n  --accent: #ff9e6b;\n}\n\n.card {\n  background: var(--surface);\n  color: var(--text);\n}"
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "ship",
+        "title": "Before you ship",
+        "blocks": [
+          {
+            "type": "checklist",
+            "title": "Checklist before shipping a dark theme",
+            "items": [
+              "Body text passes 4.5 to 1 in both themes",
+              "Focus rings show on every surface",
+              "Logos and photos look right on dark",
+              "Cards stay separate without shadows",
+              "Checked on a real phone at low brightness"
+            ],
+            "done": "All checked. Ship it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "client-feedback-that-works",
+    "title": "Getting Client Feedback That Actually Improves the Work",
+    "category": "Clients",
+    "topic": "people",
+    "date": "2026-04-03",
+    "minutes": 6,
+    "excerpt": "Vague feedback kills projects. Framing techniques that turn \"make it pop\" into specific, actionable direction you can design against.",
+    "sample": true
+  },
+  {
+    "slug": "design-systems-for-small-teams",
+    "title": "Design Systems for Small Teams: Start Tiny, Stay Sane",
+    "category": "Design systems",
+    "topic": "interface",
+    "date": "2026-03-18",
+    "minutes": 9,
+    "excerpt": "You do not need a 40-page component library on day one. A pragmatic path to a design system that grows with your product.",
+    "sample": true
+  },
+  {
+    "slug": "typography-hierarchy-guide",
+    "title": "A Practical Guide to Typographic Hierarchy on the Web",
+    "category": "Typography",
+    "topic": "interface",
+    "date": "2026-02-27",
+    "minutes": 7,
+    "excerpt": "Size is the bluntest instrument in the box. Weight, spacing, color and rhythm do the real work of guiding a reader.",
+    "sample": true
+  },
+  {
+    "slug": "portfolio-mistakes-designers-make",
+    "title": "Five Portfolio Mistakes Designers Keep Making",
+    "category": "Career",
+    "topic": "people",
+    "date": "2026-02-10",
+    "minutes": 5,
+    "excerpt": "The same five problems show up in portfolios again and again, and every one of them is fixable in a weekend.",
+    "sample": true
+  },
+  {
+    "slug": "motion-design-microinteractions",
+    "title": "Microinteractions: Motion That Earns Its Place",
+    "category": "Motion",
+    "topic": "interface",
+    "date": "2026-01-21",
+    "minutes": 6,
+    "excerpt": "Good motion explains, confirms and delights. Bad motion decorates. A framework for deciding when animation helps.",
+    "sample": true
+  },
+  {
+    "slug": "accessible-color-palettes",
+    "title": "Building Accessible Color Palettes From Scratch",
+    "category": "Accessibility",
+    "topic": "interface",
+    "date": "2026-01-05",
+    "minutes": 8,
+    "excerpt": "Contrast ratios do not have to fight your brand. A step-by-step method for palettes that pass WCAG and still look like you.",
+    "sample": true
+  }
+]

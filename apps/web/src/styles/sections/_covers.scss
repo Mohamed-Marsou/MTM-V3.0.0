@@ -1,0 +1,205 @@
+// Drawn previews of each project, used until real screenshots exist.
+.cover {
+  position: relative;
+  min-height: 400px;
+  border-radius: 22px;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.screen {
+  position: absolute;
+  transform: rotateY(calc(var(--rx, 0) * 7deg)) rotateX(calc(var(--ry, 0) * -7deg));
+  transition: transform .7s var(--ease);
+  box-shadow: 0 30px 60px rgba(5, 8, 20, .35);
+}
+
+.web {
+  left: 8%;
+  right: 8%;
+  top: 11%;
+  bottom: -3%;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bar {
+  height: 11px;
+  border-radius: 99px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.coverAltio {
+  background: linear-gradient(150deg, #0f2d78, #1d7fd6 60%, #67d7ee);
+}
+
+.coverCafe {
+  background: #b85a36;
+}
+
+.coverBus {
+  background: #2336c9;
+}
+
+.coverHabit {
+  background: linear-gradient(160deg, #1b1f2e, #2d3350);
+}
+
+.seat {
+  aspect-ratio: 1;
+  border: 2px solid #141a3a;
+  background: #ffffff;
+  animation: seat 6s steps(1) infinite;
+}
+
+.s2 {
+  animation-delay: 1s;
+}
+
+.s3 {
+  animation-delay: 2.5s;
+}
+
+.s4 {
+  animation-delay: 4s;
+}
+
+.taken {
+  background: #2336c9;
+  animation: none;
+}
+
+.ticket {
+  border-radius: 10px;
+  background: #fffaf4;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(60, 28, 12, .12);
+  animation: bob 5s ease-in-out infinite;
+}
+
+.t2 {
+  animation-delay: -1.6s;
+}
+
+.t3 {
+  animation-delay: -3.2s;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3b415c;
+}
+
+.dots i.on {
+  background: #ff9e6b;
+  animation: dot 4s ease-in-out infinite;
+}
+
+.dots i.on:nth-child(3n) {
+  animation-delay: -1.3s;
+}
+
+.dots i.on:nth-child(4n) {
+  animation-delay: -2.6s;
+}
+
+// Text inside the drawn previews, sized to stay whole on narrow phones.
+.mockPad {
+  padding: 24px;
+}
+
+.mockSmall,
+.mockNav {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mockNav {
+  display: flex;
+  gap: 12px;
+}
+
+.mockTitle {
+  font-size: 34px;
+}
+
+.mockBoard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.habitPhone {
+  left: 50%;
+  top: 8%;
+  bottom: -8%;
+  width: min(270px, 86%);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 20px;
+  border: 8px solid #0b0d14;
+  border-radius: 38px;
+  background: #151826;
+  color: #eeedf4;
+}
+
+@media (max-width: 960px) {
+  .cover {
+    min-height: 300px;
+  }
+
+  // Taller on phones and tablets, so the whole habit screen fits.
+  .coverHabit {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mockPad {
+    padding: 14px;
+  }
+
+  .mockSmall,
+  .mockNav {
+    font-size: 11px;
+  }
+
+  .mockNav {
+    gap: 8px;
+  }
+
+  .mockExtra {
+    display: none;
+  }
+
+  .mockTitle {
+    font-size: 26px;
+  }
+
+  .mockBoard {
+    gap: 8px;
+    font-size: 10px;
+  }
+}

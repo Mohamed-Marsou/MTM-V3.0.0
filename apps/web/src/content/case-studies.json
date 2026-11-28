@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "theo-hartley-bus-tours",
+    "title": { "text": "Theo Hartley", "accent": "Bus Tours." },
+    "lead": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and a dashboard for the owner.",
+    "tags": ["Booking engine", "Dashboard", "Secure sign-in", "Express"],
+    "facts": [
+      { "label": "Role", "value": "Design, front end and back end" },
+      { "label": "Status", "value": "Template, in progress" },
+      { "label": "Brand", "value": "Fictional, made for the template" },
+      { "label": "Built with", "value": "Next.js, Express, Prisma" }
+    ],
+    "coverCaption": "Illustrations of the booking site",
+    "brief": {
+      "title": { "text": "A small tour with", "accent": "twelve seats." },
+      "text": "The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.",
+      "checks": ["Fair seat holds", "Booking limits", "Private photo originals", "One owner dashboard"]
+    },
+    "log": {
+      "title": { "text": "Four things it", "accent": "had to get right." },
+      "lead": "Each demo below works. Try them.",
+      "entries": [
+        {
+          "title": "Hold a seat, then pay",
+          "text": "A chosen seat is held for 48 hours while the bank transfer arrives. If two people reach for the last seat at the same moment, only one gets it.",
+          "demo": "seats"
+        },
+        {
+          "title": "Room for everyone",
+          "text": "Nobody can fill the bus on their own. A traveller can keep three active bookings, and after three journeys in a row booking takes a three-month break.",
+          "demo": "limit"
+        },
+        {
+          "title": "Previews out, originals in",
+          "text": "Every uploaded photo gets a watermarked preview automatically. The original stays private and travels only through a signed download link.",
+          "demo": "photo"
+        },
+        {
+          "title": "The owner's desk",
+          "text": "One dashboard for journeys, bookings and the photo shop. When a transfer arrives, the owner marks it paid and the seat is confirmed.",
+          "demo": "desk"
+        }
+      ]
+    },
+    "proof": {
+      "title": { "text": "Built to", "accent": "hold up." },
+      "lead": "The part a visitor never sees, and the part that matters when real money is involved.",
+      "numbers": [
+        { "value": "70", "text": "automated checks on the back end, including the last-seat race and the watermark rules" },
+        { "value": "241", "text": "checks in a real browser: booking flows, phones, search basics and accessibility" }
+      ],
+      "points": [
+        { "title": "Safe sign-in", "text": "Accounts, owner roles and two-step codes.", "icon": "secure", "tone": "tRose" },
+        { "title": "Works on phones", "text": "Seat picking and checkout sized for thumbs.", "icon": "mobile", "tone": "tPeri" },
+        { "title": "Search basics", "text": "Page titles, sitemap and clean structure.", "icon": "seo", "tone": "tEmber" }
+      ]
+    },
+    "screens": {
+      "title": { "text": "A look", "accent": "around." },
+      "caption": "Illustrations",
+      "items": [
+        { "label": "Home", "art": "home" },
+        { "label": "Journeys", "art": "journeys" },
+        { "label": "Seat picker", "art": "seats" },
+        { "label": "Photo shop", "art": "shop" },
+        { "label": "Owner dashboard", "art": "dashboard" }
+      ]
+    },
+    "standing": {
+      "title": "Still on the bench.",
+      "note": "As of November 2026. This page changes as the work lands.",
+      "items": [
+        { "label": "Front end finished", "done": true },
+        { "label": "Back end built and tested", "done": true },
+        { "label": "Connect the site to the new back end", "done": false },
+        { "label": "Card payments (bank transfer for now)", "done": false },
+        { "label": "Final checks on the live database and real devices", "done": false }
+      ]
+    },
+    "next": { "project": "halfway", "title": "Halfway, a café that runs itself" }
+  }
+]

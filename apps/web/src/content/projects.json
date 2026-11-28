@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "altio",
+    "title": "Altio",
+    "shortTitle": "Altio",
+    "status": "Agency website · launch preparation",
+    "summary": "The website for my agency: a content dashboard, search-ready pages and forms with WhatsApp and email fallback.",
+    "tags": ["Next.js", "SEO", "Dashboard", "Playwright"],
+    "cover": "agency",
+    "kinds": ["website"],
+    "ledger": {
+      "what": "Agency website with a content dashboard, search-ready pages and contact fallbacks.",
+      "builtWith": "Next.js · TypeScript",
+      "status": "Launch preparation"
+    }
+  },
+  {
+    "slug": "theo-hartley-bus-tours",
+    "title": "Theo Hartley Bus Tours",
+    "shortTitle": "Theo Hartley",
+    "status": "Template · fictional brand · in progress",
+    "summary": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.",
+    "tags": ["Booking engine", "Dashboard", "Secure sign-in", "Express"],
+    "cover": "booking",
+    "kinds": ["website", "booking"],
+    "ledger": {
+      "what": "Seat booking, timed holds, a photo shop and an owner dashboard.",
+      "builtWith": "Next.js · Express · Prisma",
+      "status": "Template, in progress"
+    }
+  },
+  {
+    "slug": "halfway",
+    "title": "Halfway",
+    "shortTitle": "Halfway",
+    "status": "Café template · in review",
+    "summary": "A café site that runs the café too: menu, ordering, a live order board, table bookings and QR tables.",
+    "tags": ["Live orders", "Admin", "Mobile friendly", "SEO"],
+    "cover": "cafe",
+    "kinds": ["website", "booking"],
+    "ledger": {
+      "what": "Café site with ordering, a live order board, table bookings and QR tables.",
+      "builtWith": "Next.js · Express · Prisma",
+      "status": "Template, in review"
+    }
+  },
+  {
+    "slug": "habit-tracker",
+    "title": "Habit tracker",
+    "shortTitle": "Habit tracker",
+    "status": "Mobile app · planning",
+    "summary": "Consistency over motivation. A habit app that looks at months and years, welcomes you back after a rough patch and never guilts you.",
+    "tags": ["Mobile app", "Product design", "Long-term progress"],
+    "cover": "habit",
+    "kinds": ["app"],
+    "ledger": {
+      "what": "A habit app focused on long-term consistency, with no guilt.",
+      "builtWith": "Product design",
+      "status": "Planning"
+    }
+  }
+]

@@ -1,0 +1,135 @@
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font: 700 15px var(--font-figtree), system-ui, sans-serif;
+  cursor: pointer;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform .35s var(--ease), color .35s, border-color .35s;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ember);
+  transform: translateY(102%);
+  border-radius: 50% 50% 0 0;
+  transition: transform .55s var(--ease), border-radius .55s var(--ease);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    color: var(--on-ember);
+    border-color: var(--ember);
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+@media (hover: hover) {
+  .btn.ghost:hover {
+    color: var(--on-ember);
+    border-color: var(--ember);
+  }
+}
+
+.seg {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seg button {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px var(--font-figtree), system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color .35s, color .35s, border-color .35s;
+}
+
+@media (hover: hover) {
+  .seg button:hover {
+    border-color: var(--ember);
+  }
+}
+
+.seg button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  font: 500 16px var(--font-figtree), system-ui, sans-serif;
+  outline: none;
+  transition: border-color .3s, box-shadow .4s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember) 18%, transparent);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+.field textarea.short {
+  min-height: 92px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--peri);
+  outline-offset: 3px;
+}

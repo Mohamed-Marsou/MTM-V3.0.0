@@ -1,0 +1,97 @@
+// Rules the running app needs on top of the section files.
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+input,
+textarea,
+label,
+summary {
+  touch-action: manipulation;
+}
+
+// Elements hidden by the app stay hidden, whatever their layout rules say.
+[hidden] {
+  display: none !important;
+}
+
+// Older Safari has no overflow: clip, so stop sideways scrolling this way.
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+// iPhone: keep content clear of the notch and the home bar.
+@media (max-width: 960px) {
+  .wrap {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+.footBase {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+// Touch screens have no hover, so buttons answer when pressed.
+@media (hover: none) {
+  .btn:active,
+  .round:active,
+  .need:active,
+  .cap:active,
+  .seg button:active {
+    scale: .96;
+  }
+
+  .spot {
+    display: none;
+  }
+}
+
+// Headings break into even lines, so no word is left alone.
+.h2 {
+  text-wrap: balance;
+}
+
+// The page glow follows the pointer in the viewport.
+.spot {
+  position: fixed;
+}
+
+.btn.compact {
+  min-height: 48px;
+}
+
+.btn:disabled {
+  cursor: progress;
+}
+
+// Links styled as buttons or cards keep their own colours.
+@media (hover: hover) {
+  a.badge:hover {
+    color: var(--ink);
+  }
+
+  a.channel:hover {
+    color: inherit;
+  }
+
+  a.btn:hover {
+    color: var(--on-ember);
+  }
+}
+
+.col > .skyLabel {
+  margin-top: 16px;
+}
+
+// Short link names are still easy to tap.
+.col a {
+  min-width: 44px;
+}

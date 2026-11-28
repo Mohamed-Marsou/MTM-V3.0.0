@@ -1,0 +1,84 @@
+import type { Metadata, Viewport } from "next";
+import { Figtree, Outfit } from "next/font/google";
+import type { ReactNode } from "react";
+import PointerEffects from "@/components/effects/PointerEffects";
+import StartAtTop from "@/components/effects/StartAtTop";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
+import SiteLoader from "@/components/loader/SiteLoader";
+import JsonLd from "@/components/ui/JsonLd";
+import { features, site } from "@/config/site";
+import { loaderScript } from "@/lib/loader";
+import { isIndexable, siteGraph, socialImage } from "@/lib/seo";
+import { BROWSER_COLORS, themeScript } from "@/lib/theme";
+import "@/styles/globals.scss";
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+
+const indexable = isIndexable({ VERCEL_ENV: process.env.VERCEL_ENV, NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s · ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.fullName }],
+  creator: site.fullName,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    locale: "en",
+    title: site.title,
+    description: site.description,
+    images: [socialImage()],
+  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [socialImage()] },
+  // Stops iPhone from turning numbers such as the clock into phone links.
+  formatDetection: { telephone: false },
+  // Preview builds stay out of search engines.
+  ...(indexable ? {} : { robots: { index: false, follow: false } }),
+};
+
+export const viewport: Viewport = {
+  themeColor: BROWSER_COLORS.dark,
+  colorScheme: "dark light",
+  // Lets the page reach the edges of iPhones with a notch.
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    // The head scripts change data-theme and data-loading before React starts.
+    <html
+      lang="en"
+      dir="ltr"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      className={`${outfit.variable} ${figtree.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {features.loader && <script dangerouslySetInnerHTML={{ __html: loaderScript() }} />}
+      </head>
+      {/* Browser extensions such as Grammarly add attributes to <body> before React starts. */}
+      <body suppressHydrationWarning>
+        <JsonLd data={siteGraph()} />
+        {features.loader && <SiteLoader />}
+        <div className="site" id="top">
+          <a className="skipLink" href="#main">
+            Skip to content
+          </a>
+          <PointerEffects />
+          <StartAtTop />
+          <Navbar />
+          {children}
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}

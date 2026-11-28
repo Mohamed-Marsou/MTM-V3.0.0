@@ -1,0 +1,48 @@
+# Credits
+
+Every picture, typeface and icon on the site, with its source and licence.
+
+## Pictures
+
+There are no photographs and no third-party artwork. Every picture is original,
+drawn for this site, so it is free to use here.
+
+| Files | What they are | Made with |
+| --- | --- | --- |
+| `apps/web/public/og/*.webp` | The share cards, one per page | `npm run brand` (the logo and text drawn in a browser, saved as WebP) |
+| `apps/web/public/icons/*.png`, `apps/web/src/app/apple-icon.png`, `favicon.ico`, `icon.svg` | The logo as home screen and browser icons | `npm run brand` |
+| Project previews, covers, screens, moons, planets, skies | Drawn in HTML, CSS and SVG in the page itself | Source code |
+| The logo in the home page eclipse | Drawn live in the browser (WebGL) | `apps/web/src/lib/mark3d` |
+
+The icons are PNG and ICO because phones and browsers require those formats.
+Every other picture is WebP.
+
+**If photographs are added later:** use only your own, or free-licence photos
+whose licence you have read (for example Unsplash, Pexels or Pixabay), at 2400
+pixels or more, converted to WebP in several widths, and add a row here with the
+photographer, the page address and the licence.
+
+## Typefaces
+
+| Typeface | Used for | Licence |
+| --- | --- | --- |
+| Outfit | Headlines | SIL Open Font License 1.1, from Google Fonts |
+| Figtree | Text | SIL Open Font License 1.1, from Google Fonts |
+
+Both are downloaded while the site is built and served from the site itself.
+
+## Icons
+
+The line icons in `apps/web/src/content/icons.ts` are drawn for this site as
+simple SVG paths; several follow the shapes of the Feather icon set (MIT
+licence, Cole Bemis).
+
+The marks for Instagram, LinkedIn, WhatsApp, Dribbble and Behance in the footer
+are simple drawings that point to those profiles. The names and logos are
+trademarks of their owners.
+
+## Libraries
+
+Next.js and React (MIT), zod (MIT) and Sass (MIT) run the site. Development
+tools: TypeScript (Apache-2.0), ESLint (MIT), Vitest (MIT), Playwright
+(Apache-2.0), axe-core (MPL-2.0) and sharp (Apache-2.0).

@@ -1,0 +1,52 @@
+// Page basics that the section files build on.
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Honeypot field: off screen for people, still present for bots.
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skipLink {
+  position: fixed;
+  z-index: 200;
+  left: 16px;
+  top: -80px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+.formError {
+  margin: 0;
+  color: var(--ember);
+  font-weight: 700;
+}

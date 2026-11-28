@@ -1,0 +1,326 @@
+[data-theme="light"] .hero {
+  --bg: #f3f3f0;
+  --surface: #ffffff;
+  --surface2: #fafaf8;
+  --ink: #14151c;
+  --muted: #555869;
+  --line: rgba(20, 21, 28, .12);
+  --ember: #a63f13;
+  --peri: #3646b8;
+  --on-ember: #ffffff;
+  --moon: radial-gradient(circle at 34% 28%, #ffffff, #f3f3f0 58%, #e2e2de);
+  --moonshade: inset -18px -22px 50px rgba(20, 21, 28, .08), 0 40px 80px rgba(20, 21, 28, .14);
+  color: var(--ink);
+}
+
+.hero {
+  position: relative;
+  min-height: 800px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 32px;
+  padding-top: 24px;
+  padding-bottom: 56px;
+}
+
+.title {
+  font-size: clamp(56px, 7.2vw, 104px);
+  line-height: 1;
+}
+
+.line {
+  display: block;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 .06em .16em 0;
+  margin-bottom: -.1em;
+}
+
+.mask > span {
+  display: inline-block;
+  animation: lift 1.3s var(--ease) both;
+}
+
+.d1 > span {
+  animation-delay: .15s;
+}
+
+.d2 > span {
+  animation-delay: .25s;
+}
+
+.d3 > span {
+  animation-delay: .38s;
+}
+
+.d4 > span {
+  animation-delay: .5s;
+}
+
+.d5 > span {
+  animation-delay: .62s;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.orb {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  animation: appear 1.8s var(--ease) both;
+}
+
+.layer {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.stars {
+  inset: -12%;
+  opacity: var(--star);
+  animation: twinkle 5s ease-in-out infinite alternate;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 82% 14%, #fff, transparent), radial-gradient(1.5px 1.5px at 92% 68%, #cfd6ff, transparent), radial-gradient(1px 1px at 24% 86%, #fff, transparent), radial-gradient(1px 1px at 62% 94%, #ffd9c4, transparent), radial-gradient(1px 1px at 6% 58%, #fff, transparent), radial-gradient(1.5px 1.5px at 48% 5%, #fff, transparent);
+}
+
+.corona {
+  inset: 12%;
+  opacity: var(--corona);
+  filter: blur(34px);
+  animation: spin 24s linear infinite;
+  background: conic-gradient(from 0deg, var(--ember), transparent 24%, var(--peri) 47%, transparent 66%, #ffd2b0 82%, var(--ember));
+}
+
+.ringfire {
+  inset: 17.5%;
+  filter: blur(5px);
+  opacity: var(--corona);
+  animation: spin 15s linear infinite reverse;
+  background: conic-gradient(from 90deg, #ffe3cf, var(--ember) 18%, transparent 42%, transparent 58%, var(--peri) 80%, #ffe3cf);
+}
+
+.moonIn {
+  position: absolute;
+  inset: 19%;
+  animation: eclipse 2.8s var(--ease) both;
+}
+
+.moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--moon);
+  box-shadow: var(--moonshade);
+  display: grid;
+  place-items: center;
+  transform: translate(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -16px));
+  transition: transform .85s var(--ease);
+}
+
+// The big circle is a ball rather than a flat disc: lit from the top left, falling
+// into shade, with a rim of reflected light and a shadow under it. The shine
+// shifts a little as the pointer moves.
+.hero .moon {
+  background:
+    radial-gradient(circle at calc(32% - var(--px, 0) * 7%) calc(25% - var(--py, 0) * 7%), rgba(178, 188, 245, .3), rgba(130, 140, 205, .1) 20%, transparent 44%),
+    radial-gradient(circle at 38% 33%, #2e3350 0%, #1c1f31 32%, #0d0e17 58%, #040407 76%, #0b0b13 100%);
+  box-shadow:
+    inset -30px -34px 56px rgba(0, 0, 0, .82),
+    inset 16px 20px 40px rgba(157, 172, 255, .14),
+    inset -9px -11px 18px -5px rgba(157, 172, 255, .46),
+    inset 6px 7px 13px -4px rgba(255, 200, 170, .5),
+    0 0 0 1px rgba(255, 200, 170, .2),
+    0 44px 64px -10px rgba(0, 0, 0, .8);
+}
+
+.hero .moon::before {
+  content: "";
+  position: absolute;
+  left: 13%;
+  top: 8%;
+  width: 46%;
+  height: 25%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05) 58%, transparent);
+  rotate: -34deg;
+  translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px);
+  transition: translate .85s var(--ease);
+  pointer-events: none;
+}
+
+[data-theme="light"] .hero .moon {
+  background:
+    radial-gradient(circle at calc(32% - var(--px, 0) * 7%) calc(25% - var(--py, 0) * 7%), #ffffff, rgba(255, 255, 255, .55) 20%, transparent 42%),
+    radial-gradient(circle at 38% 33%, #ffffff 0%, #f6f5fa 30%, #e3e0ee 58%, #c6c1df 80%, #d6d1ea 100%);
+  box-shadow:
+    inset -30px -34px 56px rgba(68, 58, 140, .3),
+    inset 16px 20px 40px rgba(255, 255, 255, .85),
+    inset -9px -11px 18px -5px rgba(255, 150, 96, .4),
+    inset 6px 7px 13px -4px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(70, 62, 170, .08),
+    0 46px 70px -12px rgba(68, 58, 140, .42);
+}
+
+[data-theme="light"] .hero .moon::before {
+  background: radial-gradient(closest-side, #ffffff, rgba(255, 255, 255, .5) 55%, transparent);
+}
+
+.heroLogo {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--ember) 35%, transparent));
+}
+
+// In the big eclipse the mark arrives after the moon has slid into place.
+.heroLogo .eclipseRing {
+  animation-duration: 1.6s;
+  animation-delay: 1.1s;
+}
+
+.heroLogo .eclipseSun {
+  animation-delay: 2.1s;
+}
+
+.ringText {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  animation: spin 52s linear infinite;
+}
+
+.ringText text {
+  fill: var(--muted);
+  font: 600 9.5px var(--font-figtree), system-ui, sans-serif;
+  letter-spacing: .34em;
+}
+
+.orbit {
+  border: 1px solid var(--line);
+  animation: spin linear infinite;
+}
+
+.o1 {
+  inset: 5%;
+  animation-duration: 34s;
+}
+
+.o2 {
+  inset: -4%;
+  border-style: dashed;
+  animation-duration: 78s;
+  animation-direction: reverse;
+}
+
+.sat {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 20px 4px color-mix(in srgb, var(--ember) 60%, transparent);
+}
+
+.o2 .sat {
+  background: var(--peri);
+  box-shadow: 0 0 20px 4px color-mix(in srgb, var(--peri) 60%, transparent);
+}
+
+.scrollCue {
+  position: absolute;
+  left: 40px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cueLine {
+  position: relative;
+  width: 56px;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.cueLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ember);
+  animation: cue 2.4s var(--ease) infinite;
+}
+
+.hero {
+  isolation: isolate;
+}
+
+// Phones and tablets: the eclipse comes first, then the words.
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    min-height: 0;
+    padding-top: 20px;
+    padding-bottom: 64px;
+  }
+
+  .orb {
+    order: -1;
+    max-width: 360px;
+  }
+
+  .hero .heroText {
+    gap: 24px;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .orb {
+    max-width: min(300px, 74vw);
+  }
+
+  // Sized so "the portrait." stays on one line down to 320px.
+  .title {
+    font-size: clamp(40px, 13.4vw, 66px);
+  }
+
+  .hero .kicker {
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .hero .kicker::before {
+    flex: none;
+    width: 18px;
+  }
+
+  .hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .actions .btn {
+    width: 100%;
+  }
+}

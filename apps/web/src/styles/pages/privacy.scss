@@ -1,0 +1,70 @@
+// The privacy page: a calm, readable column.
+.policy {
+  max-width: 880px;
+  padding-top: 96px;
+}
+
+.policyHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.policyDate {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.policyBody {
+  display: flex;
+  flex-direction: column;
+  margin-top: 64px;
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  p,
+  li {
+    font-size: 17px;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--ink) 60%, var(--muted));
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  a {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 960px) {
+  .policy {
+    padding-top: 40px;
+  }
+
+  .policyBody {
+    margin-top: 40px;
+  }
+}

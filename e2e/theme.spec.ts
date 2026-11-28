@@ -1,0 +1,114 @@
+import { expect, isCompact, open, openMenu, test } from "./fixtures";
+
+const html = "html";
+const saved = () => localStorage.getItem("mtm-theme");
+
+test("a first visit is dark and saves it", async ({ page }) => {
+  await open(page, "/");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(saved)).toBe("dark");
+});
+
+test("dark stays the default even when the device prefers light", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await open(page, "/about/");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+});
+
+test("switches, remembers across pages and reloads, and colours the browser bar", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#f9f8fd");
+  expect(await page.evaluate(saved)).toBe("light");
+  const background = () => page.evaluate(() => getComputedStyle(document.querySelector(".site")!).backgroundColor);
+  await expect.poll(background).toBe("rgb(249, 248, 253)");
+
+  if (isCompact(page)) {
+    await openMenu(page);
+    await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: "Blog" }).click();
+  } else {
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Blog" }).click();
+  }
+  await expect(page).toHaveURL(/\/blog\/$/);
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await open(page, "/contact/");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", "#090a0f");
+  expect(await page.evaluate(saved)).toBe("dark");
+});
+
+test("a saved light sky is applied before the page is drawn", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("mtm-theme", "light");
+    // Records the theme the moment <body> appears, before the first paint.
+    new MutationObserver((_, observer) => {
+      if (!document.body) return;
+      (window as unknown as { first: string | null }).first = document.documentElement.getAttribute("data-theme");
+      observer.disconnect();
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await open(page, "/");
+  expect(await page.evaluate(() => (window as unknown as { first: string }).first)).toBe("light");
+});
+
+test("a broken saved value falls back to dark", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("mtm-theme", "purple"));
+  await open(page, "/");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(saved)).toBe("dark");
+});
+
+test("works when the browser blocks storage", async ({ page }) => {
+  await page.addInitScript(() => {
+    const blocked = () => {
+      throw new Error("blocked");
+    };
+    Object.defineProperty(window, "localStorage", { get: blocked });
+  });
+  await open(page, "/");
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+});
+
+test("another open tab follows the change", async ({ page, context }) => {
+  await open(page, "/");
+  const other = await context.newPage();
+  await open(other, "/services/");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(other.locator(html)).toHaveAttribute("data-theme", "light");
+  await expect(other.locator("footer").getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "true");
+  await other.close();
+});
+
+test("the footer day and night buttons work", async ({ page }) => {
+  await open(page, "/services/");
+  const footer = page.locator("footer");
+  await footer.getByRole("button", { name: "Day" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "light");
+  await expect(footer.getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "true");
+  await footer.getByRole("button", { name: "Night" }).click();
+  await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
+});
+
+test("lists English, Spanish and Arabic, with only English on", async ({ page }) => {
+  await open(page, "/");
+  if (isCompact(page)) await page.getByRole("button", { name: "Open menu" }).click();
+  else await page.getByRole("button", { name: "EN, language: English" }).click();
+
+  const list = page.locator(isCompact(page) ? "#site-menu .langOptions" : "#language-list .langOptions");
+  await expect(list.getByRole("button")).toHaveCount(3);
+  await expect(list.getByRole("button", { name: "English" })).toHaveAttribute("aria-current", "true");
+  for (const name of [/Español/, /العربية/]) {
+    const option = list.getByRole("button", { name });
+    await expect(option).toHaveAttribute("aria-disabled", "true");
+    await expect(option).toContainText("Soon");
+    await option.click({ force: true });
+  }
+  await expect(page.locator(html)).toHaveAttribute("lang", "en");
+  await expect(page.locator("h1")).toContainText("The work");
+});

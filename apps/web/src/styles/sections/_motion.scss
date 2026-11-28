@@ -1,0 +1,111 @@
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: reveal .85s cubic-bezier(.65, 0, .35, 1) both;
+}
+
+@keyframes reveal { from { clip-path: circle(0px at var(--vx) var(--vy)); } to { clip-path: circle(var(--vr) at var(--vx) var(--vy)); } }
+
+@keyframes write { from { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+@keyframes pop { from { scale: 0; } 60% { scale: 1.5; } to { scale: 1; } }
+
+@keyframes lift { from { transform: translateY(112%) rotate(4deg); } to { transform: none; } }
+
+@keyframes fade { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+@keyframes drop { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+
+@keyframes appear { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+
+@keyframes eclipse { from { transform: translate(-62%, 20%) scale(.94); } to { transform: none; } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes twinkle { from { filter: brightness(.55); } to { filter: brightness(1.2); } }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@keyframes cue { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+@keyframes pulse { 50% { opacity: .35; transform: scale(.7); } }
+
+@keyframes bob { 50% { transform: translateY(-9px); } }
+
+@keyframes seat { 0% { background: #ffffff; } 50% { background: #c8f04b; } }
+
+@keyframes dot { 50% { transform: scale(.72); opacity: .65; } }
+
+@keyframes sceneIn { from { opacity: 0; translate: 40px 0; scale: .98; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+@keyframes type { 0% { max-width: 0; } 28%, 100% { max-width: 24ch; } }
+
+@keyframes climb { 0%, 34% { translate: 0 0; } 52%, 92% { translate: 0 -234px; } 100% { translate: 0 0; } }
+
+@keyframes pushDown { 0%, 34% { translate: 0 0; } 52%, 92% { translate: 0 78px; } 100% { translate: 0 0; } }
+
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@keyframes pass { 0% { left: 0%; opacity: 0; } 12%, 85% { opacity: 1; } 100% { left: 80%; opacity: 0; } }
+
+@keyframes bounce { 0% { left: 0%; opacity: 0; } 12% { opacity: 1; } 44% { left: 22%; rotate: 0deg; } 62% { left: 10%; rotate: -14deg; opacity: .8; } 80%, 100% { left: 2%; rotate: -22deg; opacity: 0; } }
+
+@keyframes hitA { 40% { scale: 1.14; fill: color-mix(in srgb, #e0484d 40%, transparent); } }
+
+@keyframes hitB { 40% { scale: 1.14; fill: color-mix(in srgb, #e0484d 40%, transparent); } }
+
+@keyframes toast { 0%, 20% { translate: 0 -80px; opacity: 0; } 28%, 70% { translate: 0 0; opacity: 1; } 80%, 100% { translate: 0 -80px; opacity: 0; } }
+
+@keyframes sway { from { rotate: -25deg; scale: .92; } to { rotate: 35deg; scale: 1.08; } }
+
+@keyframes flyAway { 25% { translate: -24px 24px; rotate: -7deg; scale: .9; opacity: 1; } 100% { translate: 70% -110%; rotate: 26deg; scale: .12; opacity: 0; } }
+
+@keyframes breathe { from { opacity: .72; } to { opacity: 1; } }
+
+@keyframes blink { 0%, 84%, 100% { opacity: .28; scale: 1; } 89% { opacity: .95; scale: 1.9; } 94% { opacity: .1; scale: .7; } }
+
+@keyframes wander { 0%, 100% { translate: 0 0; opacity: .22; } 50% { translate: 7px -10px; opacity: .55; } }
+
+@keyframes glint { 0%, 80%, 100% { opacity: 0; scale: 0; rotate: 0deg; } 89% { opacity: .85; scale: 1; rotate: 90deg; } }
+
+@keyframes shoot { 0%, 90% { opacity: 0; translate: 0 0; } 91% { opacity: .7; } 96%, 100% { opacity: 0; translate: 260px 115px; } }
+
+@keyframes dash { to { stroke-dashoffset: -40; } }
+
+@keyframes rise { from { opacity: 0; translate: 0 70px; scale: .97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  .rail i {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+  .progress {
+    animation: draw linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

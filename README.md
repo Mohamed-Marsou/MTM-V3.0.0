@@ -1,2 +1,225 @@
-# MTM-V3.0.0
-Personal portfolio v3.0.0
+# MTM portfolio · v3.0.0
+
+The portfolio of Mohamed Taoufik Marsou (MTM), designer and developer in
+Tangier, Morocco. A static Next.js site with dark and light themes, written in
+TypeScript, ready for Vercel and laid out so a back end can be added later
+without rewriting the front end.
+
+## Contents
+
+1. [Quick start](#quick-start)
+2. [Commands](#commands)
+3. [Change your details](#change-your-details)
+4. [Pages](#pages)
+5. [How the contact form behaves](#how-the-contact-form-behaves)
+6. [Project layout](#project-layout)
+7. [Editing content](#editing-content)
+8. [Guides](#guides)
+9. [If something goes wrong](#if-something-goes-wrong)
+10. [License](#license)
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) 22.6 or newer.
+
+```bash
+git clone https://github.com/Mohamed-Marsou/MTM-V3.0.0.git
+cd MTM-V3.0.0
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000.
+
+To see the site exactly as it will be served:
+
+```bash
+npm run build
+npm run preview
+```
+
+Then open http://localhost:4300. The preview sends the same security headers as
+the live host, apart from the two that only make sense over https.
+
+**On a phone:** with `npm run dev` running, open the "Network" address it prints
+(for example `http://192.168.1.9:3000`) on a phone on the same Wi-Fi. This
+computer's own addresses are allowed in `apps/web/next.config.ts`; restart the
+dev server if the address changes. If the phone cannot connect, Windows Firewall
+may be blocking Node.js.
+
+## Commands
+
+Run these from the project folder.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with live reload |
+| `npm run build` | Checks the settings, then writes the site to `apps/web/out` |
+| `npm run release` | The same, but stops if anything needed for a live site is missing |
+| `npm run preview` | Serves `apps/web/out` on port 4300 |
+| `npm run typecheck` | TypeScript, strict |
+| `npm run lint` | ESLint |
+| `npm run test` | Unit tests |
+| `npm run test:e2e` | Builds, then drives the site in real browsers |
+| `npm run seo` | Reads the built pages and checks titles, links, share cards and structured data |
+| `npm run audit:prod` | Looks for known problems in the packages the site ships with |
+| `npm run brand` | Redraws the share cards and app icons after the logo changes |
+| `npm run check` | Typecheck, lint, unit tests, build, SEO check and browser tests |
+
+Stop `npm run preview` before building again: Windows will not replace a folder
+that is being served.
+
+## Change your details
+
+Everything people can use to reach you is in one file,
+[apps/web/src/config/contact.json](apps/web/src/config/contact.json):
+
+```json
+{
+  "email": "marsoumtm@gmail.com",
+  "whatsapp": "212772692178",
+  "city": "Tangier",
+  "country": "Morocco",
+  "countryCode": "MA",
+  "instagram": "",
+  "linkedin": "",
+  "dribbble": "",
+  "behance": "",
+  "github": ""
+}
+```
+
+- `whatsapp` is the number with its country code, digits only.
+- Paste each profile as a full `https://` address. Until then its icon in the
+  footer says "soon" and links nowhere.
+- `github` is optional and shows as a contact channel when set.
+- Rebuild (or push, on Vercel) after changing the file.
+
+A setting such as `NEXT_PUBLIC_CONTACT_EMAIL` replaces the value from this file;
+see [apps/web/.env.example](apps/web/.env.example). Nothing in either place may
+be secret, because all of it is written into the public pages.
+
+Your name, job title and site description are in
+[apps/web/src/config/site.ts](apps/web/src/config/site.ts).
+
+## Pages
+
+| Address | Page |
+| --- | --- |
+| `/` | Home: every section, each leading to its page |
+| `/about/` | Who you are, what you build and how a day looks |
+| `/work/` | Projects, with filters and a list view |
+| `/work/theo-hartley-bus-tours/` | Case study |
+| `/services/` | Services, a goal picker, the four stops and questions |
+| `/blog/` | Posts by month, with topics, search and a night-sky view |
+| `/blog/<post>/` | One post |
+| `/blog/feed.xml` | RSS feed |
+| `/contact/` | The letter studio, direct channels and both local times |
+| `/privacy/` | What the site does with information |
+| any other | The 404 page |
+
+`sitemap.xml`, `robots.txt` and `manifest.webmanifest` are generated.
+
+## How the contact form behaves
+
+| What is set | What the visitor gets |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | One button that posts to `<API_URL>/contact` |
+| WhatsApp and email | "Send on WhatsApp" and "Send by email" |
+| Only one of them | One button that opens that app |
+| Nothing | A plain notice that nothing was sent |
+
+WhatsApp and email open with the letter already written; the visitor presses send
+there. The form checks every field, ignores automated sends and limits repeats.
+
+## Project layout
+
+```
+apps/web          The site (Next.js 16, React 19, TypeScript, SCSS)
+apps/api          Reserved for the back end: the contract it must meet
+packages/shared   Content shapes and contact validation, shared with the API
+e2e               Browser tests
+docs              Deployment, security and testing
+```
+
+Inside `apps/web/src`:
+
+| Folder | What lives there |
+| --- | --- |
+| `app` | Layout, one folder per page, 404, error pages, sitemap, robots, icons |
+| `components/sections` | Home page sections |
+| `components/pages` | Pieces used by one page |
+| `components/layout`, `theme`, `effects`, `ui` | Navbar, footer, social icons, themes, cursor, small pieces |
+| `config` | Contact details, name, pages, navigation, languages |
+| `content` | Projects, posts, services, case studies |
+| `lib` | Content access, contact sending, SEO, theme, 3D logo, helpers |
+| `styles` | Tokens, one SCSS file per section, one per page |
+
+Class names are global. Shared rules are loaded by `styles/globals.scss`, whose
+order matters; each page imports its own file from `styles/pages`, so visitors
+only download what a page uses. Hover styles sit inside `@media (hover: hover)`
+so touch screens never get stuck hovering.
+
+## Editing content
+
+| File | Holds |
+| --- | --- |
+| `content/projects.json` | The four projects |
+| `content/case-studies.json` | Case study pages |
+| `content/posts.json` | Blog posts |
+| `content/services.json` | Services, goals, stops and questions |
+| `content/about.ts` | The About page lists |
+
+The shapes are defined in `packages/shared/src/content.ts` and checked on every
+build, so a mistake stops the build with the name of the field.
+
+- A post with `"sample": true` is labelled as a sample and hidden from search
+  engines. Set it to `false` once the text is yours.
+- A question whose answer is `null` is not shown.
+- Every statement should only claim what you deliver.
+
+### The logo
+
+The mark is drawn in `components/ui/Logo.tsx`, with its geometry and animation in
+`lib/eclipse.ts`. The home page draws it in 3D (`lib/mark3d`): visitors can drag
+the sun and turn the ring, and the flat drawing stays where 3D is unavailable.
+The loading screen uses the mark alone; `NEXT_PUBLIC_SITE_LOADER=off` removes it.
+After changing the mark, update `app/icon.svg` and run `npm run brand`.
+
+### Pictures
+
+Pictures that ship are WebP, apart from the few icons that phones and browsers
+require as PNG or ICO. Add the source and licence of anything new to
+[CREDITS.md](CREDITS.md). The project previews are drawn in code until real
+screenshots replace them.
+
+## Guides
+
+| Guide | For |
+| --- | --- |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Putting the site on Vercel |
+| [docs/SECURITY.md](docs/SECURITY.md) | What protects the site, and what a back end must add |
+| [docs/TESTING.md](docs/TESTING.md) | What is tested, on which screens |
+| [apps/api/README.md](apps/api/README.md) | Connecting a back end |
+
+## If something goes wrong
+
+| Problem | Fix |
+| --- | --- |
+| `EBUSY` or `resource busy` while building | Stop `npm run preview`, then build again |
+| Build stops with "Wrong settings" | The message names the setting or the entry in `contact.json` |
+| Browser tests cannot start Safari | Run `npx playwright install webkit` once |
+| Browser tests cannot start Chrome | Install Google Chrome |
+| A script fails with an unknown option | Check `node --version` is 22.6 or newer |
+| The 3D logo shows flat | The browser has WebGL switched off; this is the intended fallback |
+
+## Languages
+
+English is live. Spanish and Arabic are listed in the language menu and marked
+"Soon" (`languages` in `config/site.ts`). Adding them needs translated text, a
+way to pick the language and right-to-left styles for Arabic.
+
+## License
+
+[MIT](LICENSE) © 2026 Mohamed Marsou. Typefaces and libraries keep their own
+licenses, listed in [CREDITS.md](CREDITS.md).

@@ -1,0 +1,420 @@
+// Work: a small solar system of projects, or a ledger.
+@use "../sections/covers";
+
+.workHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 48px;
+  align-items: end;
+}
+
+.workTools {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+.workArea {
+  grid-column: 1 / -1;
+  padding-top: 56px;
+}
+
+.workArea[data-view="orbit"] .ledger {
+  display: none;
+}
+
+.workArea[data-view="list"] .system {
+  display: none;
+}
+
+.system {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.solar {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.orbitLine {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+
+  &.l1 {
+    inset: 28%;
+  }
+
+  &.l2 {
+    inset: 19%;
+    border-style: dashed;
+    animation: spin 70s linear infinite;
+  }
+
+  &.l3 {
+    inset: 11%;
+  }
+
+  &.l4 {
+    inset: 3%;
+    border-style: dashed;
+    animation: spin 110s linear infinite reverse;
+  }
+}
+
+.sunCore {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--moon);
+  box-shadow: var(--moonshade), 0 0 80px color-mix(in srgb, var(--glowA) 35%, transparent);
+
+  .logo {
+    width: 46%;
+    height: auto;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.planet {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px var(--font-figtree), system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity .4s;
+
+  .disc {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    box-shadow: inset -14px -16px 26px rgba(0, 0, 0, .28), 0 16px 34px rgba(10, 8, 40, .3);
+    transition: scale .45s var(--ease), box-shadow .45s;
+    animation: bob 7s ease-in-out infinite;
+  }
+
+  &:nth-of-type(2) .disc {
+    animation-delay: -2s;
+  }
+
+  &:nth-of-type(3) .disc {
+    animation-delay: -4s;
+  }
+
+  &:nth-of-type(4) .disc {
+    animation-delay: -5.5s;
+  }
+
+  &.on .disc {
+    scale: 1.18;
+    box-shadow: inset -14px -16px 26px rgba(0, 0, 0, .28), 0 0 0 5px color-mix(in srgb, var(--ember) 55%, transparent), 0 0 44px color-mix(in srgb, var(--glowA) 60%, transparent);
+  }
+
+  .pName {
+    white-space: nowrap;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+  }
+
+  &.off {
+    opacity: .18;
+    pointer-events: none;
+  }
+}
+
+@media (hover: hover) {
+  .planet:hover .disc {
+    scale: 1.18;
+  }
+}
+
+.pAltio .disc,
+.mini.pAltio {
+  background: radial-gradient(circle at 30% 28%, #8fe3f2, #1d7fd6 52%, #0f2d78);
+}
+
+.pBus .disc,
+.mini.pBus {
+  background: radial-gradient(circle at 30% 28%, #dcf59a, #c8f04b 18%, #2336c9 56%, #141a3a);
+}
+
+.pCafe .disc,
+.mini.pCafe {
+  background: radial-gradient(circle at 30% 28%, #f7d9b9, #d07a4c 48%, #6b2f17);
+}
+
+.pHabit .disc,
+.mini.pHabit {
+  background: radial-gradient(circle at 30% 28%, #ffc3a2, #6a6f99 50%, #1b1f2e);
+}
+
+.planetCard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px;
+  overflow: hidden;
+
+  .cover {
+    min-height: 280px;
+  }
+}
+
+.planetArt {
+  animation: fade .6s var(--ease) both;
+}
+
+.planetText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 10px 12px;
+
+  h2 {
+    font-size: 40px;
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.ledger {
+  border-top: 1px solid var(--line);
+}
+
+.ledgerHead,
+.ledgerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.ledgerHead {
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ledger li {
+  scroll-margin-top: 112px;
+}
+
+.ledgerRow {
+  position: relative;
+  isolation: isolate;
+  padding: 30px 16px;
+  border-top: 1px solid var(--line);
+  transition: padding .5s var(--ease);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--glowA) 20%, transparent), color-mix(in srgb, var(--glowB) 16%, transparent));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform .55s var(--ease);
+  }
+
+  > span:nth-child(2) {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  > span:nth-child(3) {
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+@media (hover: hover) {
+  .ledgerRow:hover {
+    padding-left: 28px;
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .mini {
+      scale: 1.25;
+    }
+  }
+}
+
+.lName {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  b {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.15;
+  }
+}
+
+.mini {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: scale .5s var(--ease);
+}
+
+.lStatus {
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+// The action is read aloud everywhere and shown on phones.
+.lAction {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ledger .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 72px 0;
+
+  .disp {
+    font-size: 32px;
+  }
+}
+
+.every {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 960px) {
+  .workHero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workTools {
+    align-items: flex-start;
+  }
+
+  .viewToggle,
+  .wideOnly {
+    display: none;
+  }
+
+  .workArea {
+    padding-top: 24px;
+  }
+
+  // Phones get the list, with each planet as a disc.
+  .workArea[data-view] .system {
+    display: none;
+  }
+
+  .workArea[data-view] .ledger {
+    display: block;
+  }
+
+  .ledgerHead {
+    display: none;
+  }
+
+  .ledgerRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 28px 4px;
+  }
+
+  .mini {
+    width: 56px;
+    height: 56px;
+  }
+
+  .lName b {
+    font-size: 26px;
+  }
+
+  .lAction {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .every {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .every {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

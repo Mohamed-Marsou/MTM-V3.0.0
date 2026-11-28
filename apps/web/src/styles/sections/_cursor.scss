@@ -1,0 +1,175 @@
+// Custom cursor for mouse and pen: a small sun with a moon in orbit. The script
+// turns it on from the pointer type, so touch screens never see it.
+.cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+html[data-cursor-on] .cur {
+  opacity: 1;
+}
+
+html[data-cursor-on],
+html[data-cursor-on] * {
+  cursor: none !important;
+}
+
+html[data-cursor-on] input:not([type="checkbox"]):not([type="color"]),
+html[data-cursor-on] textarea {
+  cursor: text !important;
+}
+
+html[data-cursor-on][data-cursor="text"] .cur {
+  opacity: 0;
+}
+
+// Both circles sit centred on the pointer, so they can scale in place.
+.curRing,
+.curDot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  translate: calc(var(--x, -200px) - 50%) calc(var(--y, -200px) - 50%);
+}
+
+.curRing {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ember) 65%, transparent);
+  transition: translate .42s var(--ease), scale .5s cubic-bezier(.22, 1, .36, 1), width .45s var(--ease), height .45s var(--ease), background-color .3s, border-color .3s;
+}
+
+// A click swells the ring, then it eases back to its size.
+.cur.press .curRing {
+  scale: 1.6;
+  background-color: color-mix(in srgb, var(--ember) 10%, transparent);
+  border-color: var(--ember);
+  transition: translate .42s var(--ease), scale .2s cubic-bezier(.33, 1, .68, 1), width .45s var(--ease), height .45s var(--ease), background-color .2s, border-color .2s;
+}
+
+.curOrbit {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  animation: spin 2.8s linear infinite;
+}
+
+.curOrbit::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--peri);
+  box-shadow: 0 0 10px 2px var(--peri);
+}
+
+.curDot {
+  width: 8px;
+  height: 8px;
+  background: var(--ember);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--ember) 55%, transparent);
+  transition: width .3s, height .3s, opacity .3s;
+}
+
+.lbl {
+  display: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bg);
+}
+
+// Over links and buttons the ring opens up.
+html[data-cursor="link"] .curRing {
+  width: 64px;
+  height: 64px;
+  background: color-mix(in srgb, var(--ember) 18%, transparent);
+  border-color: var(--ember);
+}
+
+html[data-cursor="link"] .cur.press .curRing {
+  scale: 1.35;
+}
+
+html[data-cursor="link"] .curDot {
+  width: 5px;
+  height: 5px;
+}
+
+// Over projects and posts it turns into a label.
+html[data-cursor="view"] .curRing,
+html[data-cursor="read"] .curRing {
+  width: 84px;
+  height: 84px;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+html[data-cursor="view"] .cur.press .curRing,
+html[data-cursor="read"] .cur.press .curRing {
+  scale: 1.2;
+  background-color: var(--ink);
+}
+
+html[data-cursor="view"] .curDot,
+html[data-cursor="read"] .curDot,
+html[data-cursor="view"] .curOrbit,
+html[data-cursor="read"] .curOrbit {
+  opacity: 0;
+}
+
+html[data-cursor="view"] .lView,
+html[data-cursor="read"] .lRead {
+  display: block;
+}
+
+// Over the movable sun the ring says it can be dragged.
+html[data-cursor="drag"] .curRing {
+  width: 72px;
+  height: 72px;
+  border-color: var(--ember);
+}
+
+html[data-cursor="drag"] .lDrag {
+  display: block;
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--ink);
+}
+
+html[data-cursor="drag"] .curDot,
+html[data-cursor="drag"] .curOrbit {
+  opacity: 0;
+}
+
+html[data-cursor="drag"] .cur.press .curRing {
+  scale: 1.18;
+}
+
+// Over the logo and the name card the cursor steps back, so the animation shows.
+html[data-cursor="quiet"] .curRing {
+  width: 18px;
+  height: 18px;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ember) 45%, transparent);
+}
+
+html[data-cursor="quiet"] .curDot,
+html[data-cursor="quiet"] .curOrbit {
+  opacity: 0;
+}
+
+html[data-cursor="quiet"] .cur.press .curRing {
+  scale: 2;
+}

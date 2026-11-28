@@ -1,0 +1,72 @@
+# Deploying on Vercel
+
+The site is a static export. `vercel.json` already holds the install command, the
+build command, the output folder and the security headers.
+
+## First time
+
+1. Push the project to a Git repository. For a new, empty one:
+
+   ```bash
+   git init
+   git add .
+   git commit -m "MTM portfolio"
+   git branch -M main
+   git remote add origin <your repository address>
+   git push -u origin main
+   ```
+
+   A repository that already has a first commit (a README or a licence) must be
+   fetched first, so that commit is kept.
+
+2. In Vercel choose **Add New > Project** and import the repository.
+3. Keep the **root directory** as the project folder (not `apps/web`). Leave the
+   build settings alone: `vercel.json` supplies them.
+4. Set **Node.js Version** to 22.x under Settings > General.
+5. Deploy.
+
+Without Git, run `npx vercel` in the project folder, then `npx vercel --prod`.
+
+## Settings
+
+Contact details come from `apps/web/src/config/contact.json`, so a first deploy
+needs no environment variables. Add these under Settings > Environment Variables
+only when you need them, then redeploy:
+
+| Name | When |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | You use your own domain. Without it the Vercel production domain is used |
+| `NEXT_PUBLIC_REPLY_TIME` | You want "You'll hear back within ..." |
+| `NEXT_PUBLIC_SITE_LOADER` | `off` removes the loading screen |
+| `NEXT_PUBLIC_API_URL` | The back end exists |
+| `DATA_SOURCE`, `CONTENT_API_URL` | Content comes from the back end |
+
+The full list is in `apps/web/.env.example`.
+
+## What the build does
+
+1. `check-launch` reads the settings and `contact.json`. A production build stops
+   if the site has no address or no way to reach you.
+2. Next.js writes the pages to `apps/web/out`.
+3. `fix-export` corrects the page data file names on Windows builds.
+4. `secure-export` adds a script policy to every page.
+
+Preview deployments are always hidden from search engines.
+
+## Your own domain
+
+Add it under Settings > Domains, set `NEXT_PUBLIC_SITE_URL` to
+`https://your-domain` and redeploy. Share cards, the sitemap and the canonical
+addresses use that value.
+
+## After the first deploy
+
+- Open the site on your own phones and try the contact buttons.
+- Check the headers at https://securityheaders.com.
+- Submit `https://your-domain/sitemap.xml` in Google Search Console.
+- Test a share card by pasting the address into a chat.
+
+## Going back
+
+In Vercel open **Deployments**, pick an earlier one and choose
+**Promote to Production**.

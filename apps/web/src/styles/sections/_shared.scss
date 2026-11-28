@@ -1,0 +1,377 @@
+// Pieces that more than one page uses.
+
+/* ---------- Entrances ---------- */
+.fade {
+  animation: fade 1.2s var(--ease) both;
+}
+
+.f1 {
+  animation-delay: .1s;
+}
+
+.f2 {
+  animation-delay: .85s;
+}
+
+.f3 {
+  animation-delay: 1.05s;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Accent tones ---------- */
+.tEmber {
+  --tone: var(--ember);
+}
+
+.tPeri {
+  --tone: var(--peri);
+}
+
+.tMint {
+  --tone: #1f9d80;
+}
+
+.tRose {
+  --tone: #c94b83;
+}
+
+.tGold {
+  --tone: #b37a12;
+}
+
+[data-theme="dark"] .tMint {
+  --tone: #5fd6b6;
+}
+
+[data-theme="dark"] .tRose {
+  --tone: #ff8fbd;
+}
+
+[data-theme="dark"] .tGold {
+  --tone: #ffc861;
+}
+
+.capIcon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone);
+  transition: rotate .5s var(--ease);
+}
+
+/* ---------- Small labels ---------- */
+.checks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface2);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  span::before {
+    content: "✓";
+    color: var(--tone, var(--ember));
+  }
+}
+
+.status {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ember);
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  span {
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+  transition: gap .4s var(--ease), border-color .3s;
+}
+
+@media (hover: hover) {
+  .more:hover {
+    gap: 18px;
+    border-color: var(--ember);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+
+  b {
+    color: var(--ember);
+  }
+}
+
+.readOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  transition: gap .4s var(--ease);
+}
+
+/* ---------- Moon phases: the fuller the moon, the longer the read ---------- */
+.phase {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--peri), var(--ember));
+  box-shadow: 0 0 0 1px var(--line);
+
+  i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--surface2);
+    transition: translate .9s var(--ease);
+  }
+}
+
+.m5 i {
+  translate: -28% 0;
+}
+
+.m6 i {
+  translate: -42% 0;
+}
+
+.m7 i {
+  translate: -56% 0;
+}
+
+.m8 i {
+  translate: -70% 0;
+}
+
+.m9 i {
+  translate: -84% 0;
+}
+
+.lit:focus-visible .phase i {
+  translate: -106% 0;
+}
+
+@media (hover: hover) {
+  .lit:hover .phase i {
+    translate: -106% 0;
+  }
+}
+
+[data-theme="light"] .phase {
+  background: linear-gradient(135deg, #848eff, #ff9660);
+  box-shadow: 0 16px 36px rgba(132, 142, 255, .36);
+}
+
+/* ---------- Inner page building blocks ---------- */
+.pageHero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: end;
+  padding-top: 96px;
+  padding-bottom: 24px;
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+.pageTitle {
+  max-width: 13ch;
+  font-size: clamp(46px, 7vw, 104px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: var(--cardshadow);
+}
+
+/* A short, honest label: sample content, an illustration, work in planning. */
+.noteTag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: gap .4s var(--ease), color .3s;
+}
+
+@media (hover: hover) {
+  .backLink:hover {
+    gap: 16px;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 960px) {
+  .capIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .pageHero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pageHero .btn,
+  .pageHero .actions {
+    width: 100%;
+  }
+}
+
+/* ---------- A twinkling sky behind a first screen ---------- */
+.starfield {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  overflow: hidden;
+  pointer-events: none;
+  --starc: #e3e6ff;
+}
+
+[data-theme="light"] .starfield {
+  --starc: #5b61c4;
+}
+
+.st {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--starc);
+  opacity: .3;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.stA {
+  animation-name: blink;
+}
+
+.stB {
+  animation-name: wander;
+}
+
+.stC {
+  background: var(--starc);
+  border-radius: 0;
+  opacity: 0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  animation-name: glint;
+}
+
+.shoot {
+  position: absolute;
+  width: 110px;
+  height: 1px;
+  rotate: 24deg;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--starc));
+  animation: shoot 13s linear infinite;
+}
+
+.sh1 {
+  left: 9%;
+  top: 12%;
+}
+
+.sh2 {
+  left: 56%;
+  top: 7%;
+  animation-duration: 21s;
+  animation-delay: -8s;
+}

@@ -1,0 +1,72 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  transition: transform .5s var(--ease), border-color .4s;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--peri) 60%, transparent);
+  }
+}
+
+.tile > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tile p.big {
+  font-size: 34px;
+}
+
+.tile p.note {
+  color: var(--muted);
+}
+
+.tile p.clock {
+  font-size: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+ul.always {
+  display: flex;
+  flex-direction: column;
+}
+
+.always li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.always li::before {
+  content: "✓";
+  color: var(--ember);
+}
+
+[data-theme="light"] .tile {
+  box-shadow: var(--cardshadow);
+}
+
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

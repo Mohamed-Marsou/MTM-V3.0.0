@@ -1,0 +1,49 @@
+# Security
+
+## What the static site does
+
+| Protection | Where |
+| --- | --- |
+| Each page allows only its own inline scripts, by hash, and scripts from this site | `lib/csp.ts`, `scripts/secure-export.mts` |
+| No framing, no plugins, forms only to this site | `vercel.json` |
+| HTTPS only, for two years | `Strict-Transport-Security` in `vercel.json` |
+| No type guessing, short referrers, device features switched off | `vercel.json` |
+| No third-party scripts, fonts, cookies or analytics | The whole site |
+| Contact fields validated with length limits and no control characters | `packages/shared/src/contact.ts` |
+| Hidden honeypot field, a minimum writing time and a send limit | `ContactStudio.tsx`, `lib/contact/guard.ts` |
+| Visitor text is encoded before it goes into a mail or WhatsApp link | `lib/contact/transport.ts` |
+| Links that open a new tab cannot reach back to this page | `rel="noopener noreferrer"` |
+| Structured data is escaped before it is written into the page | `components/ui/JsonLd.tsx` |
+| Content from an API is checked against its shape during the build | `lib/content/repository.ts` |
+| No secrets in the repository or the shipped files | `.gitignore`, empty `.env.example` |
+
+The header policy in `vercel.json` is the wider outer limit; the policy inside each
+page is the strict one, and a browser applies both.
+
+## Limits of a static site
+
+- The checks in the browser keep honest visitors' mistakes and simple bots away.
+  They are not protection for a server. A back end must repeat them.
+- Your email address and phone number are public by design. Expect some spam. A
+  back end with its own form delivery would let you hide them.
+- Hosting records are kept by Vercel under its own policy.
+
+## What a back end must add
+
+- Validate every request again with `contactMessageSchema`.
+- Reject a filled `company` field.
+- Limit requests per address and cap the body size.
+- Allow cross-origin requests only from the live site.
+- Keep keys in environment variables and never log message text.
+- Escape visitor text in any email or dashboard that shows it.
+
+## Routine
+
+- Run `npm run audit:prod` before each release and update packages that report a
+  problem.
+- After adding any outside service (analytics, video, maps), extend the policies
+  in `vercel.json` and `lib/csp.ts`, and update the privacy page.
+
+## Reporting a problem
+
+Write to the address in `apps/web/src/config/contact.json`.

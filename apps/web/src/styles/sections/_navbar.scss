@@ -1,0 +1,363 @@
+// Floating navigation pill, language menu and the phone menu.
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: calc(88px + env(safe-area-inset-top));
+  padding-top: calc(16px + env(safe-area-inset-top));
+  // "backwards" so the finished entrance does not stay applied: in Chrome it
+  // would stop the bar's blur, and page text would show through.
+  animation: drop 1s var(--ease) backwards;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  padding: 0 10px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.brandMark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
+.brand .logo {
+  width: 36px;
+  height: 36px;
+  transition: filter .4s;
+}
+
+// The name waits hidden behind the mark and slides out to its right.
+.brandReveal {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 10px);
+  translate: 0 -50%;
+  padding: 4px 4px 4px 18px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.brandName {
+  display: block;
+  translate: -120% 0;
+  opacity: 0;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  color: var(--ink);
+  transition: translate .65s var(--ease), opacity .4s;
+}
+
+.brand.named .brandName {
+  translate: 0 0;
+  opacity: 1;
+}
+
+// While it shows, the name belongs to the logo: hovering it keeps it open.
+.brand.named .brandReveal {
+  pointer-events: auto;
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color .3s, background-color .3s;
+}
+
+.links a[aria-current="page"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ember) 16%, transparent);
+}
+
+.navEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.round {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .4s var(--ease), border-color .3s;
+}
+
+.langBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .3s;
+}
+
+.langBtn[aria-expanded="true"] {
+  border-color: var(--ember);
+}
+
+@media (hover: hover) {
+  .brand:hover .logo {
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ember) 70%, transparent));
+  }
+
+  .links a:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .round:hover {
+    transform: rotate(20deg) scale(1.06);
+    border-color: var(--ember);
+  }
+
+  .langBtn:hover {
+    border-color: var(--ember);
+  }
+}
+
+.lang {
+  position: relative;
+}
+
+.langList {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 224px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--cardshadow);
+  animation: drop .3s var(--ease) both;
+}
+
+.langOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.langOptions button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.langOptions button[aria-current="true"] {
+  background: color-mix(in srgb, var(--ember) 16%, transparent);
+}
+
+.langOptions button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.langOptions small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.menuBtn,
+.menuScrim,
+.menuPanel {
+  display: none;
+}
+
+.burger {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: top .35s var(--ease), rotate .35s var(--ease);
+}
+
+.burger i + i {
+  top: 8px;
+}
+
+.menuBtn[aria-expanded="true"] .burger i {
+  top: 5px;
+  rotate: 45deg;
+}
+
+.menuBtn[aria-expanded="true"] .burger i + i {
+  rotate: -45deg;
+}
+
+@media (max-width: 960px) {
+  .links,
+  .navCta,
+  .lang {
+    display: none;
+  }
+
+  .menuBtn {
+    display: grid;
+  }
+
+  .menuScrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--bg) 62%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: appearSoft .3s ease both;
+  }
+
+  .menuPanel {
+    position: absolute;
+    top: 100%;
+    left: max(20px, env(safe-area-inset-left));
+    right: max(20px, env(safe-area-inset-right));
+    max-height: calc(100svh - 112px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--cardshadow);
+    animation: drop .4s var(--ease) both;
+  }
+
+  .menuPanel li {
+    animation: fade .5s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  .menuPanel nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+    padding: 0 16px;
+    border-radius: 18px;
+    font-family: var(--display);
+    font-size: 27px;
+    font-weight: 300;
+    letter-spacing: -.02em;
+  }
+
+  .menuPanel nav a svg {
+    color: var(--muted);
+  }
+
+  .menuPanel nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--ember) 16%, transparent);
+  }
+
+  .menuLang {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 6px 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .menuLang > p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .menuLang .langOptions {
+    flex-direction: row;
+  }
+
+  .menuLang li {
+    flex: 1;
+    animation: none;
+  }
+
+  .menuLang .langOptions button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    min-height: 60px;
+    padding: 6px 4px;
+    border-color: var(--line);
+  }
+
+  // The page behind the open menu stays put.
+  html.menuOpen {
+    overflow: hidden;
+  }
+}

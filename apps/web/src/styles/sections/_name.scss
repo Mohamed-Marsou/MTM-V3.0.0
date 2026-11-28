@@ -1,0 +1,242 @@
+// Hover, focus or tap the mark in the eclipse to unfold the full name. The three
+// initials stack into "MTM" again. Once ready, a 3D mark floats over the flat one.
+.markArea {
+  position: relative;
+  z-index: 2;
+  width: 52%;
+}
+
+.nameReveal {
+  position: relative;
+  z-index: 1;
+  // A finger moving up and down still scrolls the page; sideways turns the ring.
+  touch-action: pan-y;
+}
+
+// Wider than the mark, so the sun has room to move.
+.markBox {
+  position: absolute;
+  left: -17.3%;
+  top: -17.3%;
+  z-index: 2;
+  width: 134.6%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.markCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .75s var(--ease), filter .6s var(--ease), scale .75s var(--ease);
+}
+
+.markArea.solid .markCanvas {
+  opacity: 1;
+}
+
+.markArea.solid .monogram .heroLogo {
+  opacity: 0;
+}
+
+.markArea.open .markCanvas {
+  opacity: 0;
+  filter: blur(10px);
+  scale: .84;
+}
+
+// The sun itself: grab it with a mouse or a finger, or move it with the keys.
+.sunHandle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  visibility: hidden;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.sunHandle.grabbing {
+  cursor: grabbing;
+}
+
+.sunHandle.playing {
+  pointer-events: none;
+}
+
+.markArea.solid .sunHandle {
+  visibility: visible;
+}
+
+.markArea.open .sunHandle {
+  visibility: hidden;
+}
+
+.monogram {
+  display: block;
+  width: 100%;
+  padding: 4%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.monogram .heroLogo {
+  width: 100%;
+  transition: opacity .6s var(--ease), filter .6s var(--ease), scale .75s var(--ease);
+}
+
+.nameReveal.open .monogram .heroLogo,
+.markArea.open .monogram .heroLogo {
+  opacity: 0;
+  filter: blur(10px);
+  scale: .84;
+}
+
+.namePop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  padding: 1.5px;
+  overflow: hidden;
+  translate: -50% -50%;
+  border-radius: 30px;
+  box-shadow: var(--cardshadow), 0 0 70px color-mix(in srgb, var(--glowA) 28%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  scale: .94 .3;
+  filter: blur(8px);
+  transition: opacity .4s ease, scale .75s var(--ease), filter .55s ease, visibility 0s .75s;
+}
+
+.nameReveal.open .namePop {
+  opacity: 1;
+  visibility: visible;
+  scale: 1 1;
+  filter: blur(0);
+  transition-delay: 0s;
+}
+
+// A slow light travels round the edge, like the corona.
+.namePopRim {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, var(--glowA), transparent 22%, var(--glowB) 48%, transparent 72%, #ffd2b0 88%, var(--glowA));
+  animation: spin 7s linear infinite;
+}
+
+.namePopBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 34px 22px 30px;
+  border-radius: 28.5px;
+  background: var(--surface);
+}
+
+.nameKicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nameKicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--ember);
+}
+
+.nameWords {
+  display: flex;
+  flex-direction: column;
+}
+
+.nameWord {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.nameWord > span {
+  display: inline-block;
+  translate: 0 115%;
+  transition: translate .9s var(--ease);
+}
+
+.nameWord b {
+  font-weight: 500;
+  color: var(--ember);
+}
+
+.nameWord:nth-child(2) b {
+  color: color-mix(in srgb, var(--ember) 50%, var(--peri));
+}
+
+.nameWord:nth-child(3) b {
+  color: var(--peri);
+}
+
+.nameReveal.open .nameWord > span {
+  translate: 0 0;
+}
+
+.nameReveal.open .nameWord:nth-child(2) > span {
+  transition-delay: .12s;
+}
+
+.nameReveal.open .nameWord:nth-child(3) > span {
+  transition-delay: .24s;
+}
+
+// The eclipse reacts while the name is open.
+.ringText {
+  transition: opacity .6s;
+}
+
+.corona {
+  transition: filter .8s;
+}
+
+.moon:has(.nameReveal.open) .ringText {
+  opacity: .28;
+}
+
+.orb:has(.nameReveal.open) .corona {
+  filter: blur(28px) brightness(1.35);
+}
+
+@media (max-width: 600px) {
+  .nameWord {
+    font-size: 30px;
+  }
+
+  .namePopBody {
+    padding: 16px 26px 18px 22px;
+  }
+}

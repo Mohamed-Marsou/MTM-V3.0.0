@@ -1,0 +1,189 @@
+.footer {
+  margin-top: 160px;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  // Unlike "hidden", this cannot be scrolled when the browser jumps to a link
+  // inside the footer, which would cut off the top of it.
+  overflow: clip;
+}
+
+.footTop {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 40px;
+  padding-top: 80px;
+  align-items: start;
+}
+
+.footTop h2 {
+  font-size: 40px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.col > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.col a,
+.col li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.col a {
+  align-self: flex-start;
+  background: linear-gradient(var(--ember), var(--ember)) 0 78% / 0 1px no-repeat;
+  transition: background-size .45s var(--ease), color .3s;
+}
+
+@media (hover: hover) {
+  .col a:hover {
+    background-size: 100% 1px;
+    color: var(--ember);
+  }
+}
+
+.lede {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.badgeBox {
+  position: relative;
+  width: 148px;
+  height: 148px;
+}
+
+.badge {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .3s;
+}
+
+@media (hover: hover) {
+  .badge:hover {
+    border-color: var(--ember);
+  }
+}
+
+.badgeBox > svg.ring {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 16s linear infinite;
+}
+
+@media (hover: hover) {
+  .badgeBox:hover > svg.ring {
+    animation-duration: 5s;
+  }
+}
+
+.badgeBox text {
+  fill: var(--muted);
+  font: 700 11px var(--font-figtree), system-ui, sans-serif;
+  letter-spacing: .24em;
+}
+
+.badge > svg.up {
+  transition: translate .45s var(--ease);
+}
+
+@media (hover: hover) {
+  .badge:hover > svg.up {
+    translate: 0 -8px;
+  }
+}
+
+.horizonWrap {
+  position: absolute;
+  left: 50%;
+  bottom: -895px;
+  width: 1900px;
+  margin-left: -950px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.horizon {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 -2px 0 0 color-mix(in srgb, var(--glowA) 85%, transparent), 0 -18px 60px -6px color-mix(in srgb, var(--glowA) 55%, transparent), 0 -50px 150px -10px color-mix(in srgb, var(--glowB) 48%, transparent);
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+
+.footBase {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 56px;
+  padding-bottom: 64px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footLink {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .footLink:hover {
+    color: var(--ember);
+  }
+}
+
+@media (max-width: 1100px) {
+  .footTop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .footer {
+    margin-top: 112px;
+  }
+
+  .footTop {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 56px;
+  }
+
+  .horizonWrap {
+    width: 900px;
+    margin-left: -450px;
+  }
+}

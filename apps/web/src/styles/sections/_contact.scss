@@ -1,0 +1,440 @@
+.cHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.talk {
+  font-size: clamp(56px, 9vw, 132px);
+}
+
+.studio {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+}
+
+.aurora {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 4%;
+  bottom: 4%;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .34;
+  background: conic-gradient(from 40deg, var(--glowA), transparent, var(--glowB), transparent, var(--glowA));
+  animation: sway 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.builder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px;
+  border-radius: 36px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  box-shadow: var(--cardshadow);
+}
+
+.builder fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.builder legend {
+  padding: 0;
+  margin-bottom: 14px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+}
+
+.needs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.need {
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  text-align: left;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  font: 700 15px var(--font-figtree), system-ui, sans-serif;
+  cursor: pointer;
+  transition: translate .45s var(--ease), border-color .35s, box-shadow .35s;
+}
+
+@media (hover: hover) {
+  .need:hover {
+    translate: 0 -5px;
+    border-color: var(--ember);
+  }
+}
+
+.need svg {
+  color: var(--muted);
+  transition: rotate .5s var(--ease), scale .5s var(--ease), color .3s;
+}
+
+.need[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--glowA) 28%, var(--surface)), color-mix(in srgb, var(--glowB) 28%, var(--surface)));
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--glowA) 26%, transparent);
+}
+
+.need[aria-pressed="true"] svg {
+  color: var(--ink);
+  rotate: -10deg;
+  scale: 1.2;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.letterCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paper {
+  flex: 1;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 44px 36px 36px;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #1b1930;
+  box-shadow: 0 40px 80px rgba(20, 16, 70, .3);
+  rotate: 3deg;
+  transition: rotate .7s var(--ease), translate .7s var(--ease);
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  border-radius: 10px 10px 0 0;
+  background: repeating-linear-gradient(135deg, #e5743f 0 14px, #fffdf9 14px 22px, #6a74e0 22px 36px, #fffdf9 36px 44px);
+}
+
+.studio:focus-within .letter {
+  rotate: 0deg;
+  translate: 0 -8px;
+}
+
+.letterHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #55546f;
+}
+
+.stampBox {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 74px;
+  border: 2px dashed #c9c5e0;
+  border-radius: 6px;
+  color: #a63f13;
+  animation: bob 5s ease-in-out infinite;
+}
+
+.letter p.body2 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 25px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.blank {
+  font-weight: 500;
+  color: #9a390f;
+  background: linear-gradient(#ffe0cf, #ffe0cf) 0 88% / 100% 34% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sign {
+  font-size: 14px;
+  font-weight: 700;
+  color: #55546f;
+}
+
+.letter.flying {
+  animation: flyAway 1.1s cubic-bezier(.55, 0, .75, .35) forwards;
+}
+
+.sentCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  animation: fade .8s var(--ease) both;
+}
+
+.sentCard svg {
+  width: 220px;
+  height: 120px;
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sentCard svg path {
+  stroke-dasharray: 1 1;
+  animation: write 1.8s var(--ease) both;
+}
+
+.sentCard h2,
+.sentCard h3 {
+  font-size: 48px;
+}
+
+.channels {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: translate .45s var(--ease), border-color .35s;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .channel:hover {
+    translate: 0 -4px;
+    border-color: var(--ember);
+  }
+}
+
+.channel small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.channel b {
+  font-size: 15px;
+}
+
+.fieldWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--ember);
+}
+
+.fieldError {
+  color: var(--ember);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.formLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+// The two ways to send, side by side while there is room.
+.sendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .btn {
+    flex: 1 1 200px;
+    justify-content: center;
+  }
+}
+
+.consent {
+  margin-top: -12px;
+  color: var(--muted);
+  font-size: 13px;
+
+  a {
+    display: inline-block;
+    padding: 12px 6px;
+    margin: -12px -2px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* The contact page adds an ink meter and a wax seal. */
+.ink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.inkBar {
+  flex: 0 0 140px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+
+  i {
+    display: block;
+    width: var(--ink-level, 34%);
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--peri), var(--ember));
+    transition: width .6s var(--ease);
+  }
+}
+
+.stampBox svg {
+  transition: rotate .5s var(--ease);
+}
+
+.seal {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #3a3566, #17162e 70%);
+  box-shadow: 0 10px 22px rgba(23, 22, 46, .35), inset 0 0 0 5px rgba(255, 255, 255, .08);
+  opacity: 0;
+  scale: 1.8;
+  rotate: -40deg;
+  transition: opacity .35s, scale .55s var(--ease), rotate .55s var(--ease);
+
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gA {
+    stop-color: #ff9e6b;
+  }
+
+  .gB {
+    stop-color: #9dacff;
+  }
+
+  .eclipseSun {
+    fill: #ff9e6b;
+  }
+}
+
+.letter.sealed .seal {
+  opacity: 1;
+  scale: 1;
+  rotate: -8deg;
+}
+
+[data-theme="light"] .channel {
+  box-shadow: var(--cardshadow);
+}
+
+@media (max-width: 960px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .builder {
+    padding: 22px;
+    border-radius: 28px;
+  }
+
+  .needs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .duo,
+  .channels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper {
+    min-height: 400px;
+  }
+
+  .letter {
+    padding: 36px 24px 28px;
+  }
+
+  .letter p.body2 {
+    font-size: 21px;
+  }
+}

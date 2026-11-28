@@ -1,0 +1,46 @@
+// Spacing around page content, and the link from a home section to its page.
+.pageBody {
+  padding-top: 72px;
+}
+
+.enter {
+  animation: fade 1s var(--ease) .35s both;
+}
+
+// Shown if a page stops working.
+.errorPage {
+  min-height: 70svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.moreRow {
+  display: flex;
+  justify-content: center;
+  padding-top: 56px;
+}
+
+@media (max-width: 960px) {
+  .pageBody {
+    padding-top: 48px;
+  }
+
+  .moreRow {
+    padding-top: 40px;
+  }
+}
+
+// Phones get full-width buttons.
+@media (max-width: 600px) {
+  .moreRow .btn,
+  .lede .btn {
+    width: 100%;
+  }
+
+  .lede {
+    align-items: stretch;
+  }
+}

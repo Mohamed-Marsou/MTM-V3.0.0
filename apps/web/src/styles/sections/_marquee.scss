@@ -1,0 +1,46 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+@media (hover: hover) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.set {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  white-space: nowrap;
+  font-size: 42px;
+}
+
+.set i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ember);
+}
+
+@media (max-width: 960px) {
+  .set {
+    font-size: 30px;
+    gap: 28px;
+    padding-right: 28px;
+  }
+}
+
+[data-theme="light"] .marquee {
+  background: linear-gradient(90deg, #ffece2, #ffffff 35%, #ffffff 65%, #e8e8ff);
+}
