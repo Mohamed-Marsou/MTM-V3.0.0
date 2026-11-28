@@ -1,4 +1,5 @@
 import NextPlanet from "@/components/pages/work/NextPlanet";
+import PostPages from "@/components/pages/work/PostPages";
 import WorkExplorer from "@/components/pages/work/WorkExplorer";
 import WorkNotes from "@/components/pages/work/WorkNotes";
 import Icon from "@/components/ui/Icon";
@@ -71,6 +72,7 @@ export default async function WorkPage() {
         </ul>
       </section>
 
+      <PostPages posts={posts.map(toCard)} />
       <WorkNotes posts={posts.map(toCard)} />
       <NextPlanet />
     </main>

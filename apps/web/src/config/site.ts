@@ -3,7 +3,6 @@
  * NEXT_PUBLIC_ setting of the same kind replaces one. All of them are written
  * into the shipped files at build time, so none may be a secret.
  */
-import { FREE_DESIGN_ANCHOR } from "../lib/anchors";
 import details from "./contact.json";
 import codes from "./verification.json";
 
@@ -86,10 +85,8 @@ export const pages = {
   accessibility: { label: "Accessibility", href: "/accessibility/" },
 } as const;
 
-/** The free design offer, on the services page. */
-const freeDesign = { label: "Free design", href: `${pages.services.href}#${FREE_DESIGN_ANCHOR}` };
-
-export const navLinks = [pages.about, pages.work, pages.services, freeDesign, pages.blog, pages.faq];
+/** The free design offer has no link of its own: it is part of the services page. */
+export const navLinks = [pages.about, pages.work, pages.services, pages.blog, pages.faq];
 
 /** Shown after a note is sent. Hidden from search engines. */
 export const THANK_YOU_PATH = "/thank-you/";

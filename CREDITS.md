@@ -46,6 +46,9 @@ Both are downloaded while the site is built and served from the site itself.
 
 ## Icons
 
+The icons of the craft table (`components/pages/about/CraftIcon.tsx`) are drawn
+for this site and show what each tool is for; they are not the tools' logos.
+
 The line icons in `apps/web/src/content/icons.ts` are drawn for this site as
 simple SVG paths; several follow the shapes of the Feather icon set (MIT
 licence, Cole Bemis).

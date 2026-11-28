@@ -1,5 +1,4 @@
 import Link from "next/link";
-import DisplaySettings from "@/components/theme/DisplaySettings";
 import JsonLd from "@/components/ui/JsonLd";
 import { contactConfig, pages, site } from "@/config/site";
 import { formatPhone, whatsappAddress } from "@/lib/contact/channels";
@@ -51,10 +50,10 @@ export default function AccessibilityPage() {
           <h2 className="disp" id="adjust">
             What you can adjust
           </h2>
-          <div className="col settings panel">
-            <DisplaySettings />
-          </div>
-          <p>These choices are remembered in your browser. The pause button is also in the navigation bar.</p>
+          <p>
+            At the foot of every page you can choose your sky (day, night or your device&apos;s setting), pause the motion and
+            switch to your own pointer. These choices are remembered in your browser.
+          </p>
           <ul>
             <li>The site follows your device&apos;s light or dark setting until you choose a sky.</li>
             <li>If your device asks for less motion, nothing moves by itself.</li>

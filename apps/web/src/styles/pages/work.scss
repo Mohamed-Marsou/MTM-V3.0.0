@@ -462,6 +462,205 @@
   }
 }
 
+/* ---------- All the posts, five a page ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  // After a page turn the new cards are dealt in, one after another.
+  .turned {
+    animation: shelfDeal .7s var(--ease) calc(var(--i) * 80ms) both;
+  }
+}
+
+.shelfCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 28px;
+  overflow: hidden;
+  transition: transform .5s var(--ease), border-color .4s;
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.22;
+    overflow-wrap: break-word;
+    transition: color .3s;
+  }
+
+  .phase {
+    width: 56px;
+    height: 56px;
+  }
+
+  .readOn {
+    margin-top: auto;
+  }
+}
+
+.wide .shelfCard {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 32px;
+  min-height: 340px;
+  padding: 40px 48px;
+
+  h3 {
+    font-size: clamp(min(2rem, 12vw), 3.6vw, 3.25rem);
+    line-height: 1.12;
+    transition: color .3s, translate .6s var(--ease);
+  }
+
+  .shelfSky .phase {
+    width: 168px;
+    height: 168px;
+  }
+}
+
+.shelfText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.shelfExcerpt {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+// A large moon in a turning glow.
+.shelfSky {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+
+  > i {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--ember), var(--peri), transparent 62%, var(--ember));
+    filter: blur(24px);
+    opacity: var(--corona);
+    animation: spin 18s linear infinite;
+  }
+
+  .phase {
+    position: relative;
+  }
+}
+
+@media (hover: hover) {
+  .shelfCard:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--ember) 60%, transparent);
+
+    h3 {
+      color: var(--ember);
+    }
+
+    .readOn {
+      gap: 18px;
+    }
+  }
+
+  .wide .shelfCard:hover h3 {
+    translate: 10px 0;
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 48px;
+
+  .seg button {
+    min-width: 44px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .seg button[aria-current="page"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .round[aria-disabled="true"] {
+    color: var(--muted);
+    opacity: .5;
+    cursor: default;
+  }
+}
+
+@keyframes shelfDeal {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+    scale: .96;
+  }
+}
+
+@media (max-width: 60em) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wide .shelfCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+    padding: 28px;
+
+    h3 {
+      translate: none;
+    }
+
+    // On phones and tablets the drawing comes before its words.
+    .shelfSky {
+      order: -1;
+      min-height: 150px;
+    }
+
+    .shelfSky .phase {
+      width: 112px;
+      height: 112px;
+    }
+  }
+
+  .shelfSky > i {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 37.5em) {
+  .shelf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- The newest posts ---------- */
 .wkNotesHead {
   display: flex;

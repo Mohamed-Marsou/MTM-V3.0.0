@@ -47,15 +47,13 @@ test("the home page shows quotes, each marked as a sample until it is real", asy
   }
 });
 
-test("the accessibility page offers the choices and a way to report", async ({ page }) => {
+test("the accessibility page offers a way to report, with the choices in its footer", async ({ page }) => {
   await open(page, "/accessibility/");
   const main = page.locator("main");
-  await expect(main.getByRole("group", { name: "Theme" })).toBeVisible();
+  await expect(main.getByRole("group")).toHaveCount(0);
   await expect(main.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:.+subject=/);
-  await main.getByRole("group", { name: "Theme" }).getByRole("button", { name: "Day" }).click();
+  await page.locator("footer").getByRole("group", { name: "Theme" }).getByRole("button", { name: "Day" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  // The footer's copy of the choice agrees.
-  await expect(page.locator("footer").getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("security.txt says where to report a weakness", async ({ request }, info) => {

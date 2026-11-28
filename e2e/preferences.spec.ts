@@ -27,11 +27,12 @@ test.describe("pause motion", () => {
   test("stops everything that moves, and is remembered", async ({ page }) => {
     await open(page, "/");
     expect(await running(page)).toBeGreaterThan(20);
-    await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Pause motion" }).click();
+    const motion = page.locator("footer").getByRole("group", { name: "Motion" });
+    await motion.getByRole("button", { name: "Paused" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
     await expect.poll(() => running(page)).toBe(0);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator("footer").getByRole("button", { name: "Paused" })).toHaveAttribute("aria-pressed", "true");
+    await expect(motion.getByRole("button", { name: "Paused" })).toHaveAttribute("aria-pressed", "true");
 
     await page.reload();
     await ready(page);
@@ -40,7 +41,7 @@ test.describe("pause motion", () => {
     // Nothing is left waiting for an entrance that will not come.
     for (const part of ["h1 .mask > span", ".hero .lead", ".hero .actions"]) await expect(page.locator(part).first()).toHaveCSS("opacity", "1");
 
-    await page.getByRole("button", { name: "Play motion" }).click();
+    await motion.getByRole("button", { name: "Playing" }).click();
     await expect(page.locator("html")).not.toHaveAttribute("data-motion", "paused");
     await expect.poll(() => running(page)).toBeGreaterThan(20);
   });
@@ -60,7 +61,7 @@ test.describe("pause motion", () => {
   test("is not offered when the device already asks for less motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "/");
-    await expect(page.locator(".motionBtn")).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Motion" })).toHaveCount(0);
     await expect(page.locator("footer")).toContainText("Off, as your device asks.");
   });
 });
@@ -254,10 +255,11 @@ test("paper gets the words without the furniture", async ({ page }, info) => {
   }
 });
 
-test("the menu button and navigation still fit with the pause button", async ({ page }) => {
+test("the navigation bar holds its controls, and the display choices stay in the footer", async ({ page }) => {
   await open(page, "/");
   const bar = (await page.locator(".pill").boundingBox())!;
-  for (const name of ["Pause motion", "Switch to light mode", isCompact(page) ? "Open menu" : "Contact me"]) {
+  await expect(page.locator(".navbar").getByRole("button", { name: /motion/i })).toHaveCount(0);
+  for (const name of ["Switch to light mode", isCompact(page) ? "Open menu" : "Contact me"]) {
     const control = page.locator(".navbar").getByRole(name === "Contact me" ? "link" : "button", { name });
     const box = (await control.boundingBox())!;
     expect(box.x, name).toBeGreaterThanOrEqual(bar.x);

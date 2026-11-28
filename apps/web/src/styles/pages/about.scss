@@ -1,4 +1,6 @@
 // About: a faceless portrait made of orbits, moon phases, a star map and a day dial.
+@use "../sections/craft-icons";
+
 .portraitHero {
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   align-items: center;
@@ -327,10 +329,14 @@
 .craftSymbol {
   margin-bottom: auto;
   padding-top: 36px;
-  font-size: clamp(min(6rem, 36vw), 11vw, 9.375rem);
-  line-height: 1;
   color: var(--tone);
-  text-shadow: 0 0 50px color-mix(in srgb, var(--tone) 60%, transparent);
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--tone) 60%, transparent));
+
+  .craftIcon {
+    width: clamp(96px, 11vw, 150px);
+    height: clamp(96px, 11vw, 150px);
+    stroke-width: 1.1;
+  }
 }
 
 .craftGrid {
@@ -378,11 +384,10 @@
     transition: height .45s var(--ease), opacity .3s;
   }
 
-  span {
+  .craftMark {
     position: relative;
-    margin-top: 6px;
-    font-size: 1.875rem;
-    line-height: 1;
+    margin-top: 8px;
+    transition: color .3s, scale .45s var(--ease);
   }
 
   small {
@@ -406,6 +411,10 @@
     small {
       color: var(--ink);
     }
+
+    .craftMark {
+      color: var(--tone);
+    }
   }
 }
 
@@ -417,7 +426,7 @@
     opacity: .25;
   }
 
-  span {
+  .craftMark {
     color: var(--muted);
   }
 }
@@ -429,6 +438,11 @@
 @media (hover: hover) {
   .craftTile:hover {
     translate: 0 -6px;
+
+    .craftMark {
+      color: var(--tone);
+      scale: 1.14;
+    }
   }
 }
 
@@ -669,8 +683,9 @@
     min-height: 80px;
     padding: 10px 8px;
 
-    span {
-      font-size: 1.5rem;
+    .craftIcon {
+      width: 26px;
+      height: 26px;
     }
 
     small {

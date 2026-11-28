@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import CraftIcon from "@/components/pages/about/CraftIcon";
 import { crafts, families, type FamilyId } from "@/content/about";
 
 /**
@@ -43,8 +44,8 @@ export default function CraftTable() {
           <span className="craftNo" aria-hidden="true">
             {String(picked + 1).padStart(2, "0")}
           </span>
-          <span className="craftSymbol disp" aria-hidden="true">
-            {craft.symbol}
+          <span className="craftSymbol" aria-hidden="true">
+            <CraftIcon name={craft.icon} />
           </span>
           <b className="disp">{craft.name}</b>
           <p>{craft.line}</p>
@@ -66,8 +67,8 @@ export default function CraftTable() {
               onFocus={() => setPicked(index)}
               onClick={() => setPicked(index)}
             >
-              <span className="disp" aria-hidden="true">
-                {item.symbol}
+              <span className="craftMark" aria-hidden="true">
+                <CraftIcon name={item.icon} />
               </span>
               <small>{item.short ?? item.name}</small>
             </button>

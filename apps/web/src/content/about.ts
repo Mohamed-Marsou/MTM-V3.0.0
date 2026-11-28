@@ -30,8 +30,31 @@ export const families = [
 
 export type FamilyId = (typeof families)[number]["id"];
 
+/** The drawing on a craft's tile, in components/pages/about/CraftIcon.tsx. */
+export type CraftIconName =
+  | "php"
+  | "laravel"
+  | "dotnet"
+  | "next"
+  | "react"
+  | "typescript"
+  | "sql"
+  | "shopify"
+  | "wordpress"
+  | "commerce"
+  | "mobile"
+  | "desktop"
+  | "dashboard"
+  | "brand"
+  | "logo"
+  | "spark"
+  | "layout"
+  | "search"
+  | "hosting"
+  | "testing";
+
 export interface Craft {
-  symbol: string;
+  icon: CraftIconName;
   name: string;
   /** A shorter name for the small tile. */
   short?: string;
@@ -40,26 +63,26 @@ export interface Craft {
 }
 
 export const crafts: Craft[] = [
-  { symbol: "Ph", name: "PHP", family: "code", line: "The workhorse behind a large part of the web." },
-  { symbol: "La", name: "Laravel", family: "code", line: "Back ends with accounts, bookings and admin areas." },
-  { symbol: "Nt", name: ".NET", family: "code", line: "Solid services and business software." },
-  { symbol: "Nx", name: "Next.js", family: "code", line: "Fast sites and web apps that search engines can read." },
-  { symbol: "Re", name: "React", family: "code", line: "Interfaces that stay quick as they grow." },
-  { symbol: "Ts", name: "TypeScript", family: "code", line: "Typed code that catches mistakes early." },
-  { symbol: "Sq", name: "SQL", family: "code", line: "Data kept tidy, safe and easy to ask." },
-  { symbol: "Sh", name: "Shopify", family: "stores", line: "Stores that are ready to sell and simple to run." },
-  { symbol: "Wp", name: "WordPress", family: "stores", line: "Sites the owner can write and update alone." },
-  { symbol: "Ec", name: "E-commerce", family: "stores", line: "Product pages, carts and checkout that feel easy." },
-  { symbol: "Mo", name: "Mobile development", short: "Mobile", family: "apps", line: "Apps designed for thumbs and small screens." },
-  { symbol: "Dk", name: "Desktop apps", short: "Desktop", family: "apps", line: "Tools that live on the computer people work at." },
-  { symbol: "Db", name: "Custom dashboards", short: "Dashboards", family: "apps", line: "One screen to run bookings, orders and content." },
-  { symbol: "Br", name: "Branding", family: "brand", line: "A voice, colours and type that belong together." },
-  { symbol: "Lo", name: "Logo creation", short: "Logos", family: "brand", line: "A mark that still reads at the smallest size." },
-  { symbol: "Bc", name: "Brand creation", short: "New brands", family: "brand", line: "From a name on paper to a brand people know." },
-  { symbol: "Ui", name: "Interface design", short: "UI design", family: "brand", line: "Screens shown early, on phone and desktop." },
-  { symbol: "Se", name: "SEO", family: "growth", line: "Pages that can be found by the people looking." },
-  { symbol: "Ho", name: "Hosting and care", short: "Hosting", family: "growth", line: "Kept online, updated and looked after." },
-  { symbol: "Qa", name: "Testing", family: "growth", line: "Automated checks on what must not break." },
+  { icon: "php", name: "PHP", family: "code", line: "The workhorse behind a large part of the web." },
+  { icon: "laravel", name: "Laravel", family: "code", line: "Back ends with accounts, bookings and admin areas." },
+  { icon: "dotnet", name: ".NET", family: "code", line: "Solid services and business software." },
+  { icon: "next", name: "Next.js", family: "code", line: "Fast sites and web apps that search engines can read." },
+  { icon: "react", name: "React", family: "code", line: "Interfaces that stay quick as they grow." },
+  { icon: "typescript", name: "TypeScript", family: "code", line: "Typed code that catches mistakes early." },
+  { icon: "sql", name: "SQL", family: "code", line: "Data kept tidy, safe and easy to ask." },
+  { icon: "shopify", name: "Shopify", family: "stores", line: "Stores that are ready to sell and simple to run." },
+  { icon: "wordpress", name: "WordPress", family: "stores", line: "Sites the owner can write and update alone." },
+  { icon: "commerce", name: "E-commerce", family: "stores", line: "Product pages, carts and checkout that feel easy." },
+  { icon: "mobile", name: "Mobile development", short: "Mobile", family: "apps", line: "Apps designed for thumbs and small screens." },
+  { icon: "desktop", name: "Desktop apps", short: "Desktop", family: "apps", line: "Tools that live on the computer people work at." },
+  { icon: "dashboard", name: "Custom dashboards", short: "Dashboards", family: "apps", line: "One screen to run bookings, orders and content." },
+  { icon: "brand", name: "Branding", family: "brand", line: "A voice, colours and type that belong together." },
+  { icon: "logo", name: "Logo creation", short: "Logos", family: "brand", line: "A mark that still reads at the smallest size." },
+  { icon: "spark", name: "Brand creation", short: "New brands", family: "brand", line: "From a name on paper to a brand people know." },
+  { icon: "layout", name: "Interface design", short: "UI design", family: "brand", line: "Screens shown early, on phone and desktop." },
+  { icon: "search", name: "SEO", family: "growth", line: "Pages that can be found by the people looking." },
+  { icon: "hosting", name: "Hosting and care", short: "Hosting", family: "growth", line: "Kept online, updated and looked after." },
+  { icon: "testing", name: "Testing", family: "growth", line: "Automated checks on what must not break." },
 ];
 
 export const habit = {

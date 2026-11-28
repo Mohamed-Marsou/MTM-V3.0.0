@@ -102,7 +102,7 @@
   background: color-mix(in srgb, var(--ember) 16%, transparent);
 }
 
-// Six links need closer spacing on small laptops and sideways tablets.
+// The links need closer spacing on small laptops and sideways tablets.
 @media (min-width: 60.0625em) and (max-width: 73.75em) {
   .pill {
     gap: 8px;
@@ -148,11 +148,6 @@
   color: var(--ink);
   cursor: pointer;
   transition: transform .4s var(--ease), border-color .3s;
-}
-
-// The pause and play marks pop in as they swap.
-.motionBtn svg {
-  animation: appear .45s var(--ease) both;
 }
 
 .langBtn {

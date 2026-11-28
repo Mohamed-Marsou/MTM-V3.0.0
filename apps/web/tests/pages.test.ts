@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { languages, navLinks, pages, site } from "@/config/site";
-import { filterPosts, gridSpans, isPublished, monthsOf, neighbours, splitTitle, toCard } from "@/lib/blog";
+import { crafts } from "@/content/about";
+import { filterPosts, gridSpans, isPublished, monthsOf, neighbours, splitTitle, toCard, pageOf } from "@/lib/blog";
 import { getPosts } from "@/lib/content/repository";
 import { escapeXml, rssFeed } from "@/lib/feed";
 import { formatDate, joinWords, moonPhase, shortDate } from "@/lib/format";
@@ -14,6 +15,28 @@ import { planetPlace } from "@/lib/work";
 
 const appDir = join(__dirname, "..", "src", "app");
 
+describe("blog pages", () => {
+  const posts = Array.from({ length: 12 }, (_, index) => index);
+
+  it("shows five posts at a time", () => {
+    expect(pageOf(posts, 1)).toEqual({ items: [0, 1, 2, 3, 4], current: 1, pages: 3 });
+    expect(pageOf(posts, 3).items).toEqual([10, 11]);
+  });
+
+  it("brings a page number back inside the range", () => {
+    expect(pageOf(posts, 0).current).toBe(1);
+    expect(pageOf(posts, 99).current).toBe(3);
+    expect(pageOf(posts, Number.NaN).current).toBe(1);
+    expect(pageOf([], 4)).toEqual({ items: [], current: 1, pages: 1 });
+  });
+});
+
+describe("the craft table", () => {
+  it("gives every craft its own drawing", () => {
+    expect(new Set(crafts.map((craft) => craft.icon)).size).toBe(crafts.length);
+  });
+});
+
 describe("pages", () => {
   it("has a page file behind every link", () => {
     for (const page of Object.values(pages)) {
@@ -22,7 +45,7 @@ describe("pages", () => {
   });
 
   it("keeps the blog in the navigation under its own name", () => {
-    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "Services", "Free design", "Blog", "FAQ"]);
+    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "Services", "Blog", "FAQ"]);
     expect(pages.blog.href).toBe("/blog/");
   });
 

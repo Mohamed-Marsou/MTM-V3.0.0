@@ -41,7 +41,7 @@ test("the phone menu opens, locks the page and closes again", async ({ page }) =
   await button.click();
   const menu = page.locator("#site-menu");
   await expect(menu).toBeVisible();
-  await expect(menu.getByRole("navigation", { name: "Menu" }).getByRole("link")).toHaveText(["About", "Work", "Services", "Free design", "Blog", "FAQ", "Contact"]);
+  await expect(menu.getByRole("navigation", { name: "Menu" }).getByRole("link")).toHaveText(["About", "Work", "Services", "Blog", "FAQ", "Contact"]);
   await expect(page.locator("html")).toHaveClass(/menuOpen/);
 
   // Everything in the menu is on screen, or reachable by scrolling inside it.

@@ -1,6 +1,6 @@
 /**
  * Whether the page should hold still: the device asks for less motion, or the
- * visitor pressed "Pause motion" (see lib/prefs.ts).
+ * visitor paused motion in the footer (see lib/prefs.ts).
  */
 export const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 

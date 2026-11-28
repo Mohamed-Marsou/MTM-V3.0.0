@@ -71,6 +71,16 @@ export function gridSpans(count: number): number[] {
   return spans;
 }
 
+/** One wide card and four under it. */
+export const POSTS_PER_PAGE = 5;
+
+/** The items on one page. A page number outside the range is brought inside it. */
+export function pageOf<T>(items: T[], page: number, size = POSTS_PER_PAGE): { items: T[]; current: number; pages: number } {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const current = Math.min(pages, Math.max(1, Math.trunc(page) || 1));
+  return { items: items.slice((current - 1) * size, current * size), current, pages };
+}
+
 /** A title with its last words set apart, to draw them in the brand gradient. */
 export function splitTitle(title: string): { start: string; end: string } {
   const words = title.split(" ");

@@ -110,7 +110,7 @@
   }
 }
 
-// "Pause motion" in the navigation bar. Every animation jumps to its end instead
+// "Paused" under Motion in the footer. Every animation jumps to its end instead
 // of running, so nothing is left hidden half way, and pressing play again does
 // not replay the entrances.
 html[data-motion="paused"] {

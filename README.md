@@ -156,8 +156,8 @@ For a new iPhone or iPad screen size add a line to `IOS_SCREENS` in
 | Choice | Where | Kept in the browser as |
 | --- | --- | --- |
 | Day, night or the device's setting | Navigation bar, footer | `mtm-sky` |
-| Pause motion | Navigation bar, footer, `/accessibility/` | `mtm-motion` |
-| The sun pointer or the device's own | Footer, `/accessibility/` | `mtm-pointer` |
+| Pause motion | Footer | `mtm-motion` |
+| The sun pointer or the device's own | Footer | `mtm-pointer` |
 
 A first visit follows the device. The device's reduced motion, high contrast and
 "more contrast" settings are honoured, text follows the browser's text size, and

@@ -137,7 +137,7 @@ test("shows its own 404 page", async ({ page, errors }) => {
   expect(response?.status()).toBe(404);
   await expect(page.locator("h1")).toContainText("part of the sky");
   await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
-  await expect(page.getByRole("navigation", { name: "Other places" }).getByRole("link")).toHaveText(["About", "Work", "Services", "Free design", "Blog", "FAQ", "Contact"]);
+  await expect(page.getByRole("navigation", { name: "Other places" }).getByRole("link")).toHaveText(["About", "Work", "Services", "Blog", "FAQ", "Contact"]);
   // The browser logs the expected 404 itself.
   errors.splice(0, errors.length, ...errors.filter((text) => !text.includes("404")));
 });

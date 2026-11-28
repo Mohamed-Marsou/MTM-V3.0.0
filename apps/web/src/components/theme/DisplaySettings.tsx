@@ -18,7 +18,7 @@ function Switch({ preference, label, on, off }: { preference: Preference; label:
   );
 }
 
-/** Sky, motion and pointer, in the footer and on the accessibility page. */
+/** Sky, motion and pointer, at the foot of every page. */
 export default function DisplaySettings() {
   const reduced = useDeviceReducedMotion();
   return (
