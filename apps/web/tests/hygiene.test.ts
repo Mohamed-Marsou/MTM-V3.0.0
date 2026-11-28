@@ -41,7 +41,11 @@ describe("the repository", () => {
   });
 
   it("ships only WebP pictures, plus the icons phones and browsers require", () => {
-    const pictures = files.filter(({ name }) => /^apps\/web\/(public|src)\//.test(name) && /\.(png|jpe?g|gif|avif|bmp|tiff?|ico)$/i.test(name));
+    // The iPhone and iPad launch pictures are checked in pwa.test.ts.
+    const launch = /^apps\/web\/public\/splash\/\d+x\d+\.png$/;
+    const pictures = files.filter(
+      ({ name }) => /^apps\/web\/(public|src)\//.test(name) && /\.(png|jpe?g|gif|avif|bmp|tiff?|ico)$/i.test(name) && !launch.test(name),
+    );
     expect(pictures.map((file) => file.name).sort()).toEqual([
       "apps/web/public/icons/icon-192.png",
       "apps/web/public/icons/icon-512.png",
@@ -54,6 +58,8 @@ describe("the repository", () => {
   it("keeps every shipped picture small", () => {
     for (const { path, name } of files.filter((file) => file.name.startsWith("apps/web/public/"))) {
       expect(statSync(path).size, name).toBeLessThan(200 * 1024);
+      // The one page among them, shown when there is no connection.
+      if (name === "apps/web/public/offline.html") continue;
       expect([".webp", ".png", ".svg", ".txt"], name).toContain(extname(path));
     }
   });

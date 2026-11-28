@@ -125,11 +125,11 @@ for (const file of ["blog/feed.xml", "manifest.webmanifest", "icon.svg", "favico
   if (!existsSync(join(out, file))) report(file, "missing");
 }
 
-// Only WebP pictures ship; the home screen icons are the exception phones require.
+// Only WebP pictures ship; home screen icons and iOS launch pictures are the exceptions phones require.
 for (const file of files) {
   const address = addressOf(file);
   if (!/\.(png|jpe?g|gif|avif|bmp|tiff?)$/i.test(address)) continue;
-  if (!/^\/(icons\/icon-[\w-]+\.png|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png)$/.test(address)) {
+  if (!/^\/(splash\/\d+x\d+\.png|icons\/icon-[\w-]+\.png|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png)$/.test(address)) {
     report(address, "picture is not WebP");
   }
 }

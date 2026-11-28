@@ -3,6 +3,7 @@ import { Figtree, Outfit } from "next/font/google";
 import type { ReactNode } from "react";
 import ContactTransition from "@/components/effects/ContactTransition";
 import PointerEffects from "@/components/effects/PointerEffects";
+import ServiceWorker from "@/components/effects/ServiceWorker";
 import StartAtTop from "@/components/effects/StartAtTop";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -10,6 +11,7 @@ import SiteLoader from "@/components/loader/SiteLoader";
 import JsonLd from "@/components/ui/JsonLd";
 import { features, site } from "@/config/site";
 import { loaderScript } from "@/lib/loader";
+import { startupImages } from "@/lib/pwa";
 import { isIndexable, siteGraph, socialImage } from "@/lib/seo";
 import { BROWSER_COLORS, themeScript } from "@/lib/theme";
 import "@/styles/globals.scss";
@@ -24,6 +26,10 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  // The name under the icon on an iPhone home screen, opened without browser bars.
+  appleWebApp: { capable: true, title: site.name, startupImage: startupImages().map(({ url, media }) => ({ url, media })) },
+  // Older iPhones and iPads read this name for the setting above.
+  other: { "apple-mobile-web-app-capable": "yes" },
   authors: [{ name: site.fullName }],
   creator: site.fullName,
   alternates: { canonical: "/" },
@@ -76,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <PointerEffects />
           <ContactTransition />
           <StartAtTop />
+          <ServiceWorker />
           <Navbar />
           {children}
           <Footer />

@@ -11,6 +11,7 @@ picture is original, drawn for this site.
 | --- | --- | --- |
 | `apps/web/public/og/*.webp` | The share cards, one per page | `npm run brand` (the logo and text drawn in a browser, saved as WebP) |
 | `apps/web/public/icons/*.png`, `apps/web/src/app/apple-icon.png`, `favicon.ico`, `icon.svg` | The logo as home screen and browser icons | `npm run brand` |
+| `apps/web/public/splash/*.png` | The logo on the dark sky, shown while the installed app opens on iPhone and iPad | `npm run splash -w @mtm/web` |
 | Project previews, covers, screens, moons, planets, skies | Drawn in HTML, CSS and SVG in the page itself | Source code |
 | The logo in the home page eclipse | Drawn live in the browser (WebGL) | `apps/web/src/lib/mark3d` |
 
@@ -25,8 +26,8 @@ are shown as examples of work done for it. Several pictures are device mockups
 built on stock photographs: confirm the licence of each mockup before publishing,
 or replace it. Originals are converted with `npm run images -w @mtm/web`.
 
-The icons are PNG and ICO because phones and browsers require those formats.
-Every other picture is WebP.
+The icons are PNG and ICO, and the launch pictures PNG, because phones and
+browsers require those formats. Every other picture is WebP.
 
 **If photographs are added later:** use only your own, or free-licence photos
 whose licence you have read (for example Unsplash, Pexels or Pixabay), at 2400
