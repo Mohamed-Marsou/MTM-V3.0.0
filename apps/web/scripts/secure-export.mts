@@ -9,8 +9,11 @@ import { inlineScripts, policy, withPolicy } from "../src/lib/csp.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 nextEnv.loadEnvConfig(root, false, { info: () => {}, error: console.error });
-const api = (process.env.NEXT_PUBLIC_API_URL ?? "").trim();
-const apiOrigin = api ? new URL(api).origin : "";
+const details = JSON.parse(await readFile(join(root, "src", "config", "contact.json"), "utf8")) as { formEndpoint: string };
+const setting = (name: string, fallback = "") => (process.env[name] ?? "").trim() || fallback;
+const originOf = (address: string) => (address && address.toLowerCase() !== "off" ? new URL(address).origin : "");
+// The only other places a page may send to.
+const origins = [originOf(setting("NEXT_PUBLIC_API_URL")), originOf(setting("NEXT_PUBLIC_FORM_ENDPOINT", details.formEndpoint))];
 
 async function htmlFiles(folder: string): Promise<string[]> {
   const found: string[] = [];
@@ -26,6 +29,6 @@ const files = await htmlFiles(join(root, "out"));
 for (const file of files) {
   const html = await readFile(file, "utf8");
   const hashes = inlineScripts(html).map((script) => createHash("sha256").update(script, "utf8").digest("base64"));
-  await writeFile(file, withPolicy(html, policy(hashes, apiOrigin)));
+  await writeFile(file, withPolicy(html, policy(hashes, ...origins)));
 }
 console.log(`Added a script policy to ${files.length} pages.`);

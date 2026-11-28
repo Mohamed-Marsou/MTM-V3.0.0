@@ -12,6 +12,9 @@ describe("contactMessageSchema", () => {
 
   it.each([
     ["a blank name", { name: "   " }],
+    ["a one letter name", { name: "S" }],
+    ["a name with no letters", { name: "1234" }],
+    ["no needs at all", { needs: [] }],
     ["a name over two lines", { name: "Sam\nBcc: everyone" }],
     ["control codes in the name", { name: "Sam\u0007" }],
     ["control codes in the note", { note: "hi\u0000there" }],
@@ -47,6 +50,14 @@ describe("checkContact", () => {
       note: "Please keep the note under 2000 characters.",
     });
     expect(result.bot).toBe(false);
+  });
+
+  it("asks for a need and a real name", () => {
+    expect(checkContact({ ...valid, needs: [], name: "7" }).errors).toEqual({
+      needs: "Pick at least one thing you need.",
+      name: "Please write your name, two letters or more.",
+    });
+    expect(checkContact({ ...valid, name: "李雷" }).data).not.toBeNull();
   });
 
   it("marks a filled honeypot as a bot, without a visible error", () => {

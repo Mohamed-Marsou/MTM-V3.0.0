@@ -32,7 +32,7 @@ test("the open phone menu passes too", async ({ page }) => {
   expect(await scan(page)).toEqual([]);
 });
 
-test("changed states pass too: filters, errors, a sent letter and the night sky", async ({ page }, info) => {
+test("changed states pass too: filters, errors and the night sky", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-chrome", "once is enough");
   await open(page, "/services/");
   await page.getByRole("button", { name: "Run my own content" }).click();

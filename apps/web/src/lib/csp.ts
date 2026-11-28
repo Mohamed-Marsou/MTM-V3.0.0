@@ -17,9 +17,9 @@ export function inlineScripts(html: string): string[] {
   return found;
 }
 
-export function policy(hashes: string[], apiOrigin = ""): string {
+export function policy(hashes: string[], ...origins: string[]): string {
   const scripts = ["'self'", ...[...new Set(hashes)].map((hash) => `'sha256-${hash}'`)].join(" ");
-  const connect = ["'self'", apiOrigin].filter(Boolean).join(" ");
+  const connect = ["'self'", ...new Set(origins.filter(Boolean))].join(" ");
   return [
     "default-src 'self'",
     `script-src ${scripts}`,

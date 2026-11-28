@@ -23,15 +23,17 @@ yet.
 
 | Field | Rules |
 | --- | --- |
-| `name` | 1 to 80 characters, one line |
+| `name` | 2 to 80 characters with at least one letter, one line |
 | `email` | A valid address, up to 160 characters |
-| `needs` | Any of `website`, `booking`, `dashboard`, `mobile-app`, `secure-app`, `seo` |
+| `needs` | At least one of `website`, `booking`, `dashboard`, `mobile-app`, `secure-app`, `seo` |
 | `timing` | `soon`, `months` or `exploring` |
 | `note` | Up to 2000 characters |
 | `company` | Honeypot: must be empty |
 
 The form waits 15 seconds, then tells the visitor it did not send and offers
-WhatsApp and email instead.
+WhatsApp and email instead. Until the API exists the same form posts to the
+form-to-email service in `contact.json`; setting `NEXT_PUBLIC_API_URL` replaces
+it with no other change.
 
 To connect it, set `NEXT_PUBLIC_API_URL` (for example `http://localhost:4000`) and
 rebuild. The build adds that origin to each page's `connect-src`. The header

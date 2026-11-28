@@ -3,9 +3,21 @@ import type { ContactMessage } from "@mtm/shared";
 import { contactConfig, site } from "@/config/site";
 import { contactChannels, formatPhone, socialLinks } from "@/lib/contact/channels";
 import { allowSend, MAX_SENDS, MIN_FILL_MS, SEND_WINDOW_MS, tooFast } from "@/lib/contact/guard";
-import { letterText, LINK_TEXT_LIMIT, mailtoLink, pickTransport, postToApi, sendMessage, whatsappLink } from "@/lib/contact/transport";
+import { parseSent, rememberSent, SENT_KEY } from "@/lib/contact/sent";
+import {
+  inboxFields,
+  letterText,
+  LINK_TEXT_LIMIT,
+  mailtoLink,
+  NotActivatedError,
+  pickTransport,
+  postToApi,
+  postToInbox,
+  sendMessage,
+  whatsappLink,
+} from "@/lib/contact/transport";
 
-const none = { apiUrl: "", email: "", whatsapp: "" };
+const none = { apiUrl: "", formEndpoint: "", email: "", whatsapp: "" };
 const message: ContactMessage = {
   name: "Sam & Co",
   email: "sam@example.com",
@@ -18,18 +30,70 @@ const message: ContactMessage = {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("pickTransport", () => {
-  it("prefers the API, then WhatsApp, then email, then preview", () => {
-    expect(pickTransport({ apiUrl: "https://api.test", email: "a@b.co", whatsapp: "1" }, "email")).toBe("api");
+  const all = { apiUrl: "https://api.test", formEndpoint: "https://forms.test/a", email: "a@b.co", whatsapp: "1" };
+
+  it("sends from the site when it can: the API, then the form service", () => {
+    expect(pickTransport(all)).toBe("api");
+    expect(pickTransport({ ...all, apiUrl: "" })).toBe("inbox");
+  });
+
+  it("falls back to WhatsApp, then email, then preview", () => {
     expect(pickTransport({ ...none, email: "a@b.co", whatsapp: "1" })).toBe("whatsapp");
     expect(pickTransport({ ...none, email: "a@b.co" })).toBe("email");
     expect(pickTransport(none)).toBe("preview");
   });
 
-  it("follows the visitor's choice when that app is set up", () => {
-    const both = { ...none, email: "a@b.co", whatsapp: "1" };
-    expect(pickTransport(both, "email")).toBe("email");
-    expect(pickTransport(both, "whatsapp")).toBe("whatsapp");
+  it("follows the visitor's choice of app when it is set up", () => {
+    expect(pickTransport(all, "email")).toBe("email");
+    expect(pickTransport(all, "whatsapp")).toBe("whatsapp");
     expect(pickTransport({ ...none, email: "a@b.co" }, "whatsapp")).toBe("email");
+  });
+});
+
+describe("the form service", () => {
+  const answer = (body: unknown, status = 200) => vi.fn(async () => new Response(JSON.stringify(body), { status }));
+
+  it("writes an email the owner can reply to, with every detail", () => {
+    const fields = inboxFields({ ...message, needs: ["website", "seo"], note: "" });
+    expect(fields).toMatchObject({
+      _subject: "New project note from Sam & Co",
+      email: "sam@example.com",
+      "What they need": "a website and SEO and speed",
+      When: "as soon as we can",
+      Note: "(no note)",
+    });
+  });
+
+  it("accepts only the service's own yes", async () => {
+    const request = answer({ success: "true" });
+    await expect(postToInbox("https://forms.test/a", message, request)).resolves.toBeUndefined();
+    expect(request).toHaveBeenCalledWith("https://forms.test/a", expect.objectContaining({ method: "POST" }));
+    await expect(postToInbox("x", message, answer({ success: "false", message: "no" }))).rejects.toThrow("200");
+    await expect(postToInbox("x", message, answer({ success: "true" }, 500))).rejects.toThrow("500");
+    await expect(postToInbox("x", message, vi.fn(async () => new Response("<html>")))).rejects.toThrow();
+  });
+
+  it("says when it still needs to be activated", async () => {
+    const request = answer({ success: "false", message: "This form needs Activation." });
+    await expect(postToInbox("x", message, request)).rejects.toBeInstanceOf(NotActivatedError);
+  });
+});
+
+describe("the note kept for the thank-you page", () => {
+  const note = { name: "Sam", email: "sam@example.com", transport: "inbox" as const, links: {} };
+
+  it("comes back as it went in", () => {
+    const values = new Map<string, string>();
+    rememberSent({ getItem: (key) => values.get(key) ?? null, setItem: (key, value) => void values.set(key, value) }, note);
+    expect(parseSent(values.get(SENT_KEY)!)).toMatchObject({ name: "Sam", transport: "inbox" });
+  });
+
+  it("ignores anything broken or tampered with", () => {
+    expect(parseSent(null)).toBeNull();
+    expect(parseSent("{oops")).toBeNull();
+    expect(parseSent(JSON.stringify({ ...note, transport: "pigeon" }))).toBeNull();
+    const bad = parseSent(JSON.stringify({ ...note, name: 5, links: { whatsapp: "javascript:alert(1)", email: "https://evil.test" } }));
+    expect(bad).toMatchObject({ name: "", links: { whatsapp: undefined, email: undefined } });
   });
 });
 
@@ -59,7 +123,7 @@ describe("sendMessage", () => {
   it("opens the email app when chosen, and offers both links", () => {
     const open = vi.fn();
     vi.stubGlobal("window", { open });
-    const sent = sendMessage({ apiUrl: "", email: "owner@example.com", whatsapp: "212600000000" }, message, "email");
+    const sent = sendMessage({ ...none, email: "owner@example.com", whatsapp: "212600000000" }, message, "email");
     expect(sent.transport).toBe("email");
     expect(open).toHaveBeenCalledWith(expect.stringMatching(/^mailto:owner@example\.com\?/), "_self");
     expect(sent.links.whatsapp).toContain("wa.me/212600000000");
@@ -68,7 +132,7 @@ describe("sendMessage", () => {
   it("opens WhatsApp in a new tab without giving it a way back", () => {
     const open = vi.fn();
     vi.stubGlobal("window", { open });
-    sendMessage({ apiUrl: "", email: "owner@example.com", whatsapp: "212600000000" }, message);
+    sendMessage({ ...none, email: "owner@example.com", whatsapp: "212600000000" }, message);
     expect(open).toHaveBeenCalledWith(expect.stringContaining("wa.me"), "_blank", "noopener,noreferrer");
   });
 
@@ -140,6 +204,7 @@ describe("channels", () => {
 
 describe("the owner's details", () => {
   it("reach the right number, inbox and town", () => {
+    expect(contactConfig.formEndpoint).toBe("https://formsubmit.co/ajax/marsoumtm@gmail.com");
     expect(contactConfig.whatsapp).toBe("212772692178");
     expect(contactConfig.email).toBe("marsoumtm@gmail.com");
     expect(site.location).toBe("Tangier, Morocco");

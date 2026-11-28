@@ -12,6 +12,7 @@ export const PAGES = [
   "/blog/workmanship-like-a-pro/",
   "/contact/",
   "/privacy/",
+  "/thank-you/",
 ];
 
 /** Below this width the navigation folds into the menu button. */
@@ -75,11 +76,37 @@ export async function watchOpens(page: Page) {
   return () => page.evaluate(() => (window as unknown as { opened: { url: string; target: string }[] }).opened);
 }
 
+type Answer = { success: string; message?: string };
+
+/** Stands in for the form-to-email service, so no test ever sends a real note. */
+async function standIn(target: Pick<Page, "route">, answer: Answer, sent: Record<string, string>[]) {
+  const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST" };
+  await target.route("https://formsubmit.co/**", async (route) => {
+    if (route.request().method() !== "POST") return route.fulfill({ status: 204, headers });
+    sent.push(route.request().postDataJSON() as Record<string, string>);
+    await route.fulfill({ status: 200, headers, contentType: "application/json", body: JSON.stringify(answer) });
+  });
+}
+
+/** The notes the page posts to the form service, answered as given. */
+export async function watchInbox(page: Page, answer: Answer = { success: "true" }) {
+  const sent: Record<string, string>[] = [];
+  await standIn(page, answer, sent);
+  return sent;
+}
+
 /** WebKit reports a page data request cut off by the next page load. Nothing is wrong. */
 const cutOff = /_rsc=\S* due to access control checks\.?$/;
 
 /** Every test fails on a script error or a console error. */
-export const test = base.extend<{ errors: string[] }>({
+export const test = base.extend<{ errors: string[]; fakeMail: void }>({
+  fakeMail: [
+    async ({ context }, use) => {
+      await standIn(context as unknown as Page, { success: "true" }, []);
+      await use();
+    },
+    { auto: true },
+  ],
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];

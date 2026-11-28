@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 const UPDATED = "2026-11-28";
 
 export default function PrivacyPage() {
-  const { apiUrl, email, whatsapp } = contactConfig;
+  const { apiUrl, formEndpoint, email, whatsapp } = contactConfig;
 
   return (
     <main id="main" className="wrap policy">
@@ -51,8 +51,9 @@ export default function PrivacyPage() {
           <ul>
             <li>Your choice of the day or night sky, so the site looks the same next time.</li>
             <li>The times you sent a message in this visit, to stop automated sending. Closing the tab removes them.</li>
+            <li>The note you just sent, so the thank-you page can greet you. Closing the tab removes it.</li>
           </ul>
-          <p>Both stay on your device. You can remove them by clearing this site&apos;s data in your browser.</p>
+          <p>All of this stays on your device. You can remove them by clearing this site&apos;s data in your browser.</p>
         </section>
 
         <section aria-labelledby="messages">
@@ -64,6 +65,23 @@ export default function PrivacyPage() {
               The contact form sends your name, email address and message to this site&apos;s server so that I can read it and
               reply. I do not use it for anything else or pass it on.
             </p>
+          ) : formEndpoint ? (
+            <>
+              <p>
+                When you press &quot;Send my note&quot;, your name, email address and message go to{" "}
+                <a href="https://formsubmit.co" rel="noopener noreferrer">
+                  FormSubmit
+                </a>
+                , a service that turns a form into an email to my inbox. It keeps a copy for about 30 days, under its own
+                privacy policy. I use your details only to reply to you.
+              </p>
+              {whatsapp && (
+                <p>
+                  If you choose WhatsApp instead, the site opens it with your message written and nothing is sent until you
+                  press send there. WhatsApp handles it under its own privacy policy.
+                </p>
+              )}
+            </>
           ) : email || whatsapp ? (
             <p>
               The contact form writes your message and opens it in{" "}

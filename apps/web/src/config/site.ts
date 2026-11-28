@@ -25,6 +25,9 @@ export const site = {
   studio: "Altio",
 };
 
+/** "off" switches a setting off even though contact.json fills it. */
+const unlessOff = (value: string) => (value.toLowerCase() === "off" ? "" : value);
+
 /** Contact channels. Empty means "not set up yet". */
 export const contactConfig = {
   email: or(process.env.NEXT_PUBLIC_CONTACT_EMAIL, details.email),
@@ -35,6 +38,8 @@ export const contactConfig = {
   behance: or(process.env.NEXT_PUBLIC_BEHANCE_URL, details.behance),
   github: or(process.env.NEXT_PUBLIC_GITHUB_URL, details.github),
   apiUrl: env(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, ""),
+  /** The form-to-email service that delivers notes while there is no API. */
+  formEndpoint: unlessOff(or(process.env.NEXT_PUBLIC_FORM_ENDPOINT, details.formEndpoint)),
   /** For example "two working days". Empty keeps the promise general. */
   replyTime: env(process.env.NEXT_PUBLIC_REPLY_TIME),
 };
@@ -55,6 +60,9 @@ export const pages = {
 } as const;
 
 export const navLinks = [pages.about, pages.work, pages.services, pages.blog];
+
+/** Shown after a note is sent. Hidden from search engines. */
+export const THANK_YOU_PATH = "/thank-you/";
 
 export const caseStudyHref = (slug: string) => `${pages.work.href}${slug}/`;
 export const postHref = (slug: string) => `${pages.blog.href}${slug}/`;

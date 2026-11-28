@@ -18,6 +18,7 @@ export const contactMessageSchema: z.ZodMiniType<ContactMessage> = z.object({
     z.trim(),
     z.minLength(1, { error: "Please add your name." }),
     z.maxLength(CONTACT_LIMITS.name, { error: "That name is too long." }),
+    z.refine((value) => value === "" || ([...value].length >= 2 && /\p{L}/u.test(value)), { error: "Please write your name, two letters or more." }),
     z.refine((value) => oneLine(value) && noControlCodes(value), { error: "Please use plain text for your name." }),
   ),
   email: z.string().check(
@@ -25,7 +26,7 @@ export const contactMessageSchema: z.ZodMiniType<ContactMessage> = z.object({
     z.maxLength(CONTACT_LIMITS.email, { error: "That email address is too long." }),
     z.email({ error: "Please check your email address." }),
   ),
-  needs: z.array(z.enum(needIds)).check(z.maxLength(needIds.length)),
+  needs: z.array(z.enum(needIds)).check(z.minLength(1, { error: "Pick at least one thing you need." }), z.maxLength(needIds.length)),
   timing: z.enum(timingIds),
   note: z.string().check(
     z.trim(),
@@ -35,7 +36,7 @@ export const contactMessageSchema: z.ZodMiniType<ContactMessage> = z.object({
   company: z.string().check(z.maxLength(0)),
 });
 
-export type ContactField = "name" | "email" | "note";
+export type ContactField = "needs" | "name" | "email" | "note";
 
 export interface ContactCheck {
   data: ContactMessage | null;
@@ -54,7 +55,7 @@ export function checkContact(input: unknown): ContactCheck {
   for (const issue of result.error.issues) {
     const field = issue.path[0];
     if (field === "company") bot = true;
-    else if (field === "name" || field === "email" || field === "note") errors[field] ??= issue.message;
+    else if (field === "needs" || field === "name" || field === "email" || field === "note") errors[field] ??= issue.message;
   }
   return { data: null, errors, bot };
 }

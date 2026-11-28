@@ -38,6 +38,7 @@ only when you need them, then redeploy:
 | `NEXT_PUBLIC_SITE_URL` | You use your own domain. Without it the Vercel production domain is used |
 | `NEXT_PUBLIC_REPLY_TIME` | You want "You'll hear back within ..." |
 | `NEXT_PUBLIC_SITE_LOADER` | `off` removes the loading screen |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Another form service address, or `off` |
 | `NEXT_PUBLIC_API_URL` | The back end exists |
 | `DATA_SOURCE`, `CONTENT_API_URL` | Content comes from the back end |
 
@@ -52,6 +53,14 @@ The full list is in `apps/web/.env.example`.
 4. `secure-export` adds a script policy to every page.
 
 Preview deployments are always hidden from search engines.
+
+## Switch on the contact form
+
+1. Open the live site's contact page and send yourself a note.
+2. Open the email from FormSubmit (check spam) and click the activation link.
+3. Send a second note and confirm it arrives.
+
+Do this again if you move the site to a new domain and the form asks for it.
 
 ## Your own domain
 

@@ -78,6 +78,7 @@ Everything people can use to reach you is in one file,
 {
   "email": "marsoumtm@gmail.com",
   "whatsapp": "212772692178",
+  "formEndpoint": "https://formsubmit.co/ajax/marsoumtm@gmail.com",
   "city": "Tangier",
   "country": "Morocco",
   "countryCode": "MA",
@@ -116,21 +117,38 @@ Your name, job title and site description are in
 | `/blog/feed.xml` | RSS feed |
 | `/contact/` | The letter studio, direct channels and both local times |
 | `/privacy/` | What the site does with information |
+| `/thank-you/` | After a note is sent (hidden from search engines) |
 | any other | The 404 page |
 
 `sitemap.xml`, `robots.txt` and `manifest.webmanifest` are generated.
 
 ## How the contact form behaves
 
-| What is set | What the visitor gets |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | One button that posts to `<API_URL>/contact` |
-| WhatsApp and email | "Send on WhatsApp" and "Send by email" |
-| Only one of them | One button that opens that app |
-| Nothing | A plain notice that nothing was sent |
+"Send my note" posts the note to [FormSubmit](https://formsubmit.co), a free
+service that emails it to the address in `formEndpoint`. The envelope is sealed
+while the service answers, flies off only once the note is accepted, and the
+visitor lands on `/thank-you/`. "Send on WhatsApp" opens WhatsApp with the note
+written; the visitor presses send there.
 
-WhatsApp and email open with the letter already written; the visitor presses send
-there. The form checks every field, ignores automated sends and limits repeats.
+**Switch it on once.** After the site is live, send one note through your own
+form. FormSubmit emails you an activation link: click it, then send again. Until
+then visitors are offered WhatsApp and email instead.
+
+**Hide your address in the endpoint (optional).** The activation email also gives
+you a random code. Replace the email address at the end of `formEndpoint` with it.
+
+| What is set | Where "Send my note" goes |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | `<API_URL>/contact` |
+| `formEndpoint` | The form service, then your inbox |
+| `formEndpoint` empty or `off` | WhatsApp or the visitor's email app |
+| Nothing at all | A plain notice that nothing was sent |
+
+Automatic WhatsApp messages are not possible from a static site: they need a
+server and a WhatsApp Business account. The back end can add that later.
+
+Every field is checked as it is left and again on sending. The form ignores
+automated sends and limits repeats.
 
 ## Project layout
 

@@ -9,6 +9,7 @@
 | HTTPS only, for two years | `Strict-Transport-Security` in `vercel.json` |
 | No type guessing, short referrers, device features switched off | `vercel.json` |
 | No third-party scripts, fonts, cookies or analytics | The whole site |
+| The page may send data only to this site and the form service | `scripts/secure-export.mts` |
 | Contact fields validated with length limits and no control characters | `packages/shared/src/contact.ts` |
 | Hidden honeypot field, a minimum writing time and a send limit | `ContactStudio.tsx`, `lib/contact/guard.ts` |
 | Visitor text is encoded before it goes into a mail or WhatsApp link | `lib/contact/transport.ts` |
@@ -22,6 +23,10 @@ page is the strict one, and a browser applies both.
 
 ## Limits of a static site
 
+- Notes pass through FormSubmit, an outside service, which keeps a copy for about
+  30 days. The privacy page says so. A back end removes this step.
+- Anyone who reads the page can post to the form service address. Use the random
+  code from its activation email so your address is not in it.
 - The checks in the browser keep honest visitors' mistakes and simple bots away.
   They are not protection for a server. A back end must repeat them.
 - Your email address and phone number are public by design. Expect some spam. A

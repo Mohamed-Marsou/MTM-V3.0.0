@@ -40,7 +40,7 @@ console or script error.
 
 Covered: every page loads, no sideways scrolling or clipped text, tap target and
 input sizes, accessibility rules in both themes, navigation, page features, the
-contact form, the theme, the loader, the cursor, the 3D mark and the security
+contact form (with the email service faked), the theme, the loader, the cursor, the 3D mark and the security
 policy.
 
 Run one screen or one file:

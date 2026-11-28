@@ -28,10 +28,15 @@ describe("going live", () => {
   });
 
   it("lets a setting replace a detail, and names the profiles still to come", () => {
-    const empty = { email: "", whatsapp: "", instagram: "", linkedin: "", dribbble: "", behance: "", github: "" };
+    const empty = { email: "", whatsapp: "", instagram: "", linkedin: "", dribbble: "", behance: "", github: "", formEndpoint: "" };
     const env = withContactDetails({ NEXT_PUBLIC_WHATSAPP: "212600000001" }, { ...empty, whatsapp: "212600000002", behance: "https://behance.net/mtm" });
     expect(env.NEXT_PUBLIC_WHATSAPP).toBe("212600000001");
     expect(checkLaunch(env, content).notes.join(" ")).toContain("Instagram, LinkedIn, Dribbble:");
+  });
+
+  it("refuses a form service that is not https, and accepts off", () => {
+    expect(checkLaunch({ ...ready, NEXT_PUBLIC_FORM_ENDPOINT: "http://forms.test/a" }, content).errors.join(" ")).toContain("https");
+    expect(checkLaunch({ ...ready, NEXT_PUBLIC_FORM_ENDPOINT: "off" }, content).errors).toEqual([]);
   });
 
   it("refuses a profile address that is not https", () => {

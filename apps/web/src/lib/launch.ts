@@ -22,6 +22,7 @@ export const CONTACT_SETTINGS = {
   dribbble: "NEXT_PUBLIC_DRIBBBLE_URL",
   behance: "NEXT_PUBLIC_BEHANCE_URL",
   github: "NEXT_PUBLIC_GITHUB_URL",
+  formEndpoint: "NEXT_PUBLIC_FORM_ENDPOINT",
 } as const;
 
 export type ContactDetails = Record<keyof typeof CONTACT_SETTINGS, string>;
@@ -70,6 +71,8 @@ export function checkLaunch(env: Env, content: { samplePosts: number; unanswered
   if (!email && !whatsapp && !api) {
     missing.push("A way to reach you: add an email or WhatsApp number to src/config/contact.json (or set NEXT_PUBLIC_API_URL).");
   }
+  const form = value(env, CONTACT_SETTINGS.formEndpoint);
+  if (form && form.toLowerCase() !== "off" && !httpsAddress(form)) errors.push(`${CONTACT_SETTINGS.formEndpoint} must be a full https address, or "off".`);
   if (email && !EMAIL.test(email)) errors.push("NEXT_PUBLIC_CONTACT_EMAIL is not an email address.");
   if (whatsapp && !/^\+?[\d\s().-]{8,20}$/.test(whatsapp)) errors.push("NEXT_PUBLIC_WHATSAPP must be a phone number with its country code.");
   if (whatsapp && /^\+?0/.test(whatsapp.replace(/[\s().-]/g, ""))) {

@@ -12,16 +12,19 @@ import {
 } from "@mtm/shared/contact-fields";
 import type { checkContact, ContactField } from "@mtm/shared/contact";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FocusEvent, type FormEvent } from "react";
+import SendScene, { SEND_TIMES, type SendStage } from "@/components/sections/contact/SendScene";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import { useEclipse } from "@/components/ui/useEclipse";
-import { contactConfig, pages } from "@/config/site";
+import { contactConfig, pages, THANK_YOU_PATH } from "@/config/site";
 import { contactChannels } from "@/lib/contact/channels";
 import { allowSend, sessionStore, tooFast } from "@/lib/contact/guard";
-import { sendMessage, type AppChoice, type LetterLinks, type Transport } from "@/lib/contact/transport";
+import { rememberSent } from "@/lib/contact/sent";
+import { NotActivatedError, sendMessage, type AppChoice, type LetterLinks } from "@/lib/contact/transport";
 import type { IconName } from "@/content/icons";
-import { prefersReducedMotion } from "@/lib/motion";
+import { pause } from "@/lib/pause";
 
 const NEED_ICONS: Record<ContactNeed, IconName> = {
   website: "website",
@@ -32,27 +35,29 @@ const NEED_ICONS: Record<ContactNeed, IconName> = {
   seo: "seo",
 };
 
-/** What really happened, for each way a note can leave. */
-const OUTCOMES: Record<Transport, string> = {
-  api: "Your note was delivered. I'll reply by email.",
-  email: "Your email app should open with the note ready. Press send there to finish.",
-  whatsapp: "WhatsApp should open with the note ready. Press send there to finish.",
-  preview: "Contact details aren't set up yet, so nothing was sent.",
-};
-
-const FLIGHT_MS = 1100;
-const FIELD_ORDER: ContactField[] = ["name", "email", "note"];
+const FIELD_ORDER: ContactField[] = ["needs", "name", "email", "note"];
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
-
-type Phase = { name: "writing" } | { name: "flying" } | { name: "sent"; transport: Transport; links: LetterLinks };
 
 const emptyFields = { name: "", email: "", note: "", company: "" };
 
 /** Only the channels that can receive a message. */
 const channels = contactChannels(contactConfig).filter((channel) => channel.id === "email" || channel.id === "whatsapp");
 
-/** Without an API, and with both apps set up, the visitor picks one. */
-const offersChoice = !contactConfig.apiUrl && Boolean(contactConfig.whatsapp) && Boolean(contactConfig.email);
+/** Whether the site can deliver a note itself, without another app. */
+const sendsItself = Boolean(contactConfig.apiUrl || contactConfig.formEndpoint);
+
+/** The send buttons. The first is the one the Enter key uses. */
+const WAYS: { value?: AppChoice; label: string; icon: IconName }[] = sendsItself
+  ? [
+      { label: "Send my note", icon: "send" },
+      ...(contactConfig.whatsapp ? [{ value: "whatsapp" as const, label: "Send on WhatsApp", icon: "chat" as const }] : []),
+    ]
+  : contactConfig.whatsapp && contactConfig.email
+    ? [
+        { value: "whatsapp", label: "Send on WhatsApp", icon: "chat" },
+        { value: "email", label: "Send by email", icon: "mail" },
+      ]
+    : [{ label: "Send my note", icon: "send" }];
 
 /** "?needs=seo,booking" arrives from the services page. */
 function needsFromAddress(search: string): ContactNeed[] | null {
@@ -69,7 +74,9 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
   const [fields, setFields] = useState(emptyFields);
   const [chosen, setChosen] = useState<ContactNeed[] | null>(null);
   const [timing, setTiming] = useState<ContactTiming>("soon");
-  const [phase, setPhase] = useState<Phase>({ name: "writing" });
+  /** The sending scene, while a note is leaving. */
+  const [scene, setScene] = useState<{ stage: SendStage; name: string } | null>(null);
+  const router = useRouter();
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [notice, setNotice] = useState<{ text: string; links?: LetterLinks } | null>(null);
   const search = useSyncExternalStore(
@@ -82,7 +89,6 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
   const openedAt = useRef(0);
   const check = useRef<typeof checkContact | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const letterRef = useRef<HTMLDivElement>(null);
   const { mark: sealMark, play: playSeal } = useEclipse();
 
   const ready = Boolean(fields.name.trim()) && looksLikeEmail(fields.email);
@@ -95,8 +101,13 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
         ? "Add your name to seal it."
         : "Add your name and email to seal it.";
 
+  const mounted = useRef(true);
   useEffect(() => {
     openedAt.current = Date.now();
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
   }, []);
 
   // The seal's mark plays its eclipse the moment the letter is ready.
@@ -112,18 +123,29 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
     return check.current;
   };
 
+  /** A field is checked as soon as it is left with something in it. */
+  const checkField = async (event: FocusEvent<HTMLFormElement>) => {
+    const { name, value } = event.target as unknown as HTMLInputElement;
+    if ((name !== "name" && name !== "email" && name !== "note") || !value.trim()) return;
+    const validate = await loadCheck();
+    const found = validate({ ...fields, [name]: value, needs, timing }).errors[name];
+    setErrors((current) => ({ ...current, [name]: found }));
+  };
+
   const update = (key: keyof typeof emptyFields) => (event: { target: { value: string } }) => {
     setFields((current) => ({ ...current, [key]: event.target.value }));
     if (key !== "company") setErrors((current) => ({ ...current, [key]: undefined }));
     setNotice(null);
   };
 
-  const toggleNeed = (id: ContactNeed) =>
+  const toggleNeed = (id: ContactNeed) => {
     setChosen(needs.includes(id) ? needs.filter((item) => item !== id) : [...needs, id]);
+    setErrors((current) => ({ ...current, needs: undefined }));
+  };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (busy.current || phase.name !== "writing") return;
+    if (busy.current) return;
     // The button that was used. Pressing Enter in a field counts as the first one.
     const choice = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") as AppChoice | null | undefined;
     busy.current = true;
@@ -136,7 +158,7 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
       if (!data) {
         setErrors(found);
         const first = FIELD_ORDER.find((field) => found[field]);
-        if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+        if (first) formRef.current?.querySelector<HTMLElement>(first === "needs" ? ".need" : `[name="${first}"]`)?.focus();
         return;
       }
       setErrors({});
@@ -150,30 +172,43 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
       }
       setNotice(null);
       const { transport, links, done } = sendMessage(contactConfig, data, choice ?? undefined);
-      const flight = prefersReducedMotion() ? 0 : FLIGHT_MS;
-      setPhase({ name: "flying" });
-      if (window.matchMedia("(max-width: 960px)").matches) letterRef.current?.scrollIntoView({ block: "center" });
-      try {
-        await Promise.all([done, new Promise((resolve) => window.setTimeout(resolve, flight))]);
-        setPhase({ name: "sent", transport, links });
-      } catch {
-        setPhase({ name: "writing" });
-        setNotice({ text: "That didn't send. Your words are still here, so please try again.", links });
+      if (transport === "preview") {
+        setNotice({ text: "Contact details aren't set up yet, so nothing was sent." });
+        return;
       }
+      router.prefetch(THANK_YOU_PATH);
+      const show = (stage: SendStage) => setScene({ stage, name: data.name });
+      show("seal");
+      try {
+        await Promise.all([done, pause(SEND_TIMES.seal)]);
+      } catch (error) {
+        setScene(null);
+        setNotice({
+          text:
+            error instanceof NotActivatedError
+              ? "Sending from this page isn't switched on yet. Your words are still here, so please use one of these."
+              : "That didn't send. Your words are still here, so please try again.",
+          links,
+        });
+        return;
+      }
+      show("fly");
+      await pause(SEND_TIMES.fly);
+      show("farewell");
+      await pause(SEND_TIMES.farewell);
+      rememberSent(sessionStore(), { name: data.name, email: data.email, transport, links });
+      if (!mounted.current) return;
+      // The goodbye stays on screen until the thank-you page is ready.
+      setFields(emptyFields);
+      setChosen(null);
+      setTiming("soon");
+      router.push(THANK_YOU_PATH);
     } finally {
       busy.current = false;
     }
   };
 
-  const writeAnother = () => {
-    setFields(emptyFields);
-    setChosen(null);
-    setPhase({ name: "writing" });
-    openedAt.current = Date.now();
-    requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[name="name"]')?.focus());
-  };
-
-  const field = (name: ContactField) => ({
+  const field = (name: "name" | "email" | "note") => ({
     name,
     value: fields[name],
     onChange: update(name),
@@ -187,14 +222,14 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
       </p>
     ) : null;
 
-  const SentHeading = variant === "page" ? "h2" : "h3";
   const firstNeed = CONTACT_NEEDS.find((need) => needs.includes(need.id));
 
   return (
     <div className={`studio ${className}`}>
+      {scene && <SendScene stage={scene.stage} name={scene.name} />}
       <div className="aurora" aria-hidden="true" />
-      <form ref={formRef} className="builder" onSubmit={submit} onFocus={loadCheck} noValidate>
-        <fieldset>
+      <form ref={formRef} className="builder" onSubmit={submit} onFocus={loadCheck} onBlur={checkField} noValidate>
+        <fieldset aria-describedby={errors.needs ? "contact-needs-error" : undefined}>
           <legend>What do you need?</legend>
           <div className="needs">
             {CONTACT_NEEDS.map((need) => (
@@ -204,6 +239,7 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
               </button>
             ))}
           </div>
+          {problem("needs")}
         </fieldset>
 
         <fieldset>
@@ -272,23 +308,14 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
           </div>
         )}
 
-        {offersChoice ? (
-          <div className="sendRow">
-            <button type="submit" className="btn" value="whatsapp" data-magnetic disabled={phase.name === "flying"}>
-              Send on WhatsApp
-              <Icon name="chat" size={18} strokeWidth={2} />
+        <div className="sendRow">
+          {WAYS.map((way, index) => (
+            <button key={way.label} type="submit" className={index ? "btn ghost" : "btn"} value={way.value} data-magnetic disabled={scene !== null}>
+              {way.label}
+              <Icon name={way.icon} size={18} strokeWidth={2} />
             </button>
-            <button type="submit" className="btn ghost" value="email" data-magnetic disabled={phase.name === "flying"}>
-              Send by email
-              <Icon name="mail" size={18} strokeWidth={2} />
-            </button>
-          </div>
-        ) : (
-          <button type="submit" className="btn" data-magnetic disabled={phase.name === "flying"}>
-            Send my note
-            <Icon name="send" size={18} strokeWidth={2} />
-          </button>
-        )}
+          ))}
+        </div>
 
         <p className="consent">
           Your details are only used to reply to you. <Link href={pages.privacy.href}>Privacy</Link>
@@ -296,55 +323,29 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
       </form>
 
       <div className="letterCol">
-        <div className="paper" ref={letterRef}>
-          {phase.name !== "sent" ? (
-            <div className={`letter${phase.name === "flying" ? " flying" : ""}${variant === "page" && ready ? " sealed" : ""}`}>
-              <div className="letterHead">
-                <span>
-                  To: MTM
-                  <br />
-                  From: {variant === "page" && fields.name.trim() ? fields.name.trim() : "your idea"}
-                </span>
-                <span className="stampBox" aria-hidden="true">
-                  <Icon name={variant === "page" && firstNeed ? NEED_ICONS[firstNeed.id] : "send"} size={28} strokeWidth={1.5} />
-                </span>
-              </div>
-              <p className="body2">
-                Hi MTM, I&apos;m <span className="blank">{fields.name.trim() || "your name"}</span>. I&apos;d like help with{" "}
-                <span className="blank">{describeNeeds(needs)}</span>. Timing: <span className="blank">{describeTiming(timing)}</span>. {fields.note}
-              </p>
-              <span className="sign">Talk soon.</span>
-              {variant === "page" && (
-                <span className="seal" aria-hidden="true">
-                  <Logo ref={sealMark} />
-                </span>
-              )}
+        <div className="paper">
+          <div className={`letter${variant === "page" && ready ? " sealed" : ""}`}>
+            <div className="letterHead">
+              <span>
+                To: MTM
+                <br />
+                From: {variant === "page" && fields.name.trim() ? fields.name.trim() : "your idea"}
+              </span>
+              <span className="stampBox" aria-hidden="true">
+                <Icon name={variant === "page" && firstNeed ? NEED_ICONS[firstNeed.id] : "send"} size={28} strokeWidth={1.5} />
+              </span>
             </div>
-          ) : (
-            <div className="sentCard" role="status">
-              <svg viewBox="0 0 220 120" aria-hidden="true">
-                <path pathLength={1} d="M8 108C60 112 96 90 100 66S74 48 82 70s58 14 94-34M206 16l-46 16 20 8 6 22z" />
-              </svg>
-              <SentHeading className="disp">
-                {phase.transport === "preview" ? "Not sent " : "Off it "}
-                <em>{phase.transport === "preview" ? "yet." : "goes."}</em>
-              </SentHeading>
-              <p className="lead">{OUTCOMES[phase.transport]}</p>
-              {phase.transport !== "api" && (phase.links.email || phase.links.whatsapp) && (
-                <p className="formLinks">
-                  {phase.links.email && <a href={phase.links.email}>{phase.transport === "email" ? "Open the email again" : "Send by email"}</a>}
-                  {phase.links.whatsapp && (
-                    <a href={phase.links.whatsapp} target="_blank" rel="noopener noreferrer">
-                      {phase.transport === "whatsapp" ? "Open WhatsApp again" : "Send on WhatsApp"}
-                    </a>
-                  )}
-                </p>
-              )}
-              <button type="button" className="btn ghost" onClick={writeAnother}>
-                Write another
-              </button>
-            </div>
-          )}
+            <p className="body2">
+              Hi MTM, I&apos;m <span className="blank">{fields.name.trim() || "your name"}</span>. I&apos;d like help with{" "}
+              <span className="blank">{describeNeeds(needs)}</span>. Timing: <span className="blank">{describeTiming(timing)}</span>. {fields.note}
+            </p>
+            <span className="sign">Talk soon.</span>
+            {variant === "page" && (
+              <span className="seal" aria-hidden="true">
+                <Logo ref={sealMark} />
+              </span>
+            )}
+          </div>
         </div>
 
         {variant === "home" && channels.length > 0 && (
