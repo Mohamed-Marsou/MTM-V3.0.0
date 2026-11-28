@@ -43,27 +43,27 @@
 
 .mask > span {
   display: inline-block;
-  animation: lift 1.3s var(--ease) both;
+  animation: lift .8s var(--ease) both;
 }
 
 .d1 > span {
-  animation-delay: .15s;
+  animation-delay: .02s;
 }
 
 .d2 > span {
-  animation-delay: .25s;
+  animation-delay: .07s;
 }
 
 .d3 > span {
-  animation-delay: .38s;
+  animation-delay: .12s;
 }
 
 .d4 > span {
-  animation-delay: .5s;
+  animation-delay: .17s;
 }
 
 .d5 > span {
-  animation-delay: .62s;
+  animation-delay: .22s;
 }
 
 .heroText {
@@ -78,7 +78,7 @@
   max-width: 500px;
   aspect-ratio: 1;
   margin: 0 auto;
-  animation: appear 1.8s var(--ease) both;
+  animation: appear 1s var(--ease) both;
 }
 
 .layer {
@@ -112,7 +112,7 @@
 .moonIn {
   position: absolute;
   inset: 19%;
-  animation: eclipse 2.8s var(--ease) both;
+  animation: eclipse 1.8s var(--ease) both;
 }
 
 .moon {

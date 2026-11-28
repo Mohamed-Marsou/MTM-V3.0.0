@@ -31,9 +31,13 @@ test("the mark alone covers the page while it loads, then leaves", async ({ page
 
 test("the page's entrance waits for the screen to leave", async ({ page }) => {
   await page.goto("/", { waitUntil: "commit" });
-  await page.waitForFunction(() => document.querySelector("h1 .mask > span") && document.documentElement.getAttribute("data-loading") === "run");
+  // Read in the same instant: the screen may leave before a second question.
+  const waiting = await page.waitForFunction(() => {
+    const title = document.querySelector("h1 .mask > span");
+    return title && document.documentElement.getAttribute("data-loading") === "run" && getComputedStyle(title).animationPlayState;
+  });
+  expect(await waiting.jsonValue()).toBe("paused");
   const playState = () => page.evaluate(() => getComputedStyle(document.querySelector("h1 .mask > span")!).animationPlayState);
-  expect(await playState()).toBe("paused");
   await ready(page);
   expect(await playState()).toBe("running");
 });

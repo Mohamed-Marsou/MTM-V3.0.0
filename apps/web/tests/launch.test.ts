@@ -4,7 +4,15 @@ import { describe, expect, it } from "vitest";
 import { ECLIPSE_MS, MARK } from "@/lib/eclipse";
 import details from "@/config/contact.json";
 import { checkLaunch, mayBuild, siteAddress, withContactDetails } from "@/lib/launch";
-import { LOADER_CYCLE_MS, LOADER_LIMIT_MS, loaderFrames } from "@/lib/loader";
+import {
+  LOADER_CYCLE_MS,
+  LOADER_FADE_MS,
+  LOADER_LIMIT_MS,
+  LOADER_MIN_MS,
+  LOADER_SKIP_AFTER_MS,
+  loaderFrames,
+  loaderScript,
+} from "@/lib/loader";
 import { isIndexable, pageMetadata, TITLE_LIMIT } from "@/lib/seo";
 import { prefsScript } from "@/lib/prefs";
 import { themeScript } from "@/lib/theme";
@@ -216,6 +224,30 @@ describe("the saved display choices", () => {
   });
 });
 
+/** Runs the loader script and lists what it sets on <html>. No storage is `null`. */
+function start(waited: number, storage: Map<string, string> | null = new Map()) {
+  const set: string[] = [];
+  const document = { documentElement: { getAttribute: () => null, setAttribute: (name: string) => set.push(name) }, readyState: "loading" };
+  const localStorage = {
+    getItem: (key: string) => {
+      if (!storage) throw new Error("blocked");
+      return storage.get(key) ?? null;
+    },
+    setItem: (key: string, value: string) => void storage?.set(key, value),
+  };
+  const nothing = () => 0;
+  runInNewContext(loaderScript(), {
+    document,
+    window: {},
+    localStorage,
+    performance: { now: () => waited },
+    requestAnimationFrame: nothing,
+    addEventListener: nothing,
+    setTimeout: nothing,
+  });
+  return set;
+}
+
 describe("the loading screen", () => {
   it("plays one whole eclipse from the resting mark and back", () => {
     const frames = loaderFrames();
@@ -225,8 +257,21 @@ describe("the loading screen", () => {
     expect(Math.max(...frames.map((frame) => frame[2]))).toBeGreaterThan(MARK.sun.r);
   });
 
-  it("always leaves after a few seconds", () => {
+  it("never holds a page back", () => {
     expect(LOADER_CYCLE_MS).toBeGreaterThanOrEqual(ECLIPSE_MS);
-    expect(LOADER_LIMIT_MS).toBeLessThanOrEqual(5000);
+    expect(LOADER_MIN_MS + LOADER_FADE_MS).toBeLessThan(1000);
+    expect(LOADER_LIMIT_MS).toBeLessThanOrEqual(2000);
+  });
+
+  it("is skipped when the visit has already been slow", () => {
+    expect(start(200)).toEqual(["data-loading"]);
+    expect(start(LOADER_SKIP_AFTER_MS + 1)).toEqual([]);
+  });
+
+  it("is shown once, and never when it cannot remember that", () => {
+    const storage = new Map<string, string>();
+    expect(start(200, storage)).toEqual(["data-loading"]);
+    expect(start(200, storage)).toEqual([]);
+    expect(start(200, null)).toEqual([]);
   });
 });
