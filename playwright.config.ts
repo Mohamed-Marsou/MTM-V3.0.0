@@ -19,7 +19,8 @@ export default defineConfig({
   expect: { timeout: 7_000 },
   reporter: [["list"]],
   outputDir: "./test-results",
-  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
+  // The offline copy is switched on only where it is tested (e2e/pwa.spec.ts).
+  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure", serviceWorkers: "block" },
   projects: [
     { name: "desktop-chrome", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } } },
     { name: "small-laptop", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1024, height: 700 } } },

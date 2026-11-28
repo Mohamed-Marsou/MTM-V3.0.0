@@ -93,6 +93,7 @@ export default function PrivacyPage() {
             <li>A note that the opening animation has played, so it does not play again.</li>
             <li>The times you sent a message in this visit, to stop automated sending. Closing the tab removes them.</li>
             <li>The note you just sent, so the thank-you page can greet you. Closing the tab removes it.</li>
+            <li>A copy of this site&apos;s pages and files, so it opens quickly and works without a connection.</li>
           </ul>
           <p>All of this stays on your device. You can remove them by clearing this site&apos;s data in your browser.</p>
         </section>

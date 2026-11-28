@@ -41,10 +41,13 @@ describe("the repository", () => {
   });
 
   it("ships only WebP pictures, plus the required icons and the share cards", () => {
-    const pictures = files.filter(({ name }) => /^apps\/web\/(public|src)\//.test(name) && /\.(png|jpe?g|gif|avif|bmp|tiff?|ico)$/i.test(name));
-    // Share cards are JPEG: some apps that preview links do not show WebP.
-    const others = pictures.filter(({ name }) => !/^apps\/web\/public\/og\/[\w-]+\.jpg$/.test(name));
-    expect(others.map((file) => file.name).sort()).toEqual([
+    // Share cards are JPEG, because some apps that preview links do not show WebP.
+    // The iPhone and iPad launch pictures are checked in pwa.test.ts.
+    const allowed = /^apps\/web\/public\/(og\/[\w-]+\.jpg|splash\/\d+x\d+\.png)$/;
+    const pictures = files.filter(
+      ({ name }) => /^apps\/web\/(public|src)\//.test(name) && /\.(png|jpe?g|gif|avif|bmp|tiff?|ico)$/i.test(name) && !allowed.test(name),
+    );
+    expect(pictures.map((file) => file.name).sort()).toEqual([
       "apps/web/public/icons/icon-192.png",
       "apps/web/public/icons/icon-512.png",
       "apps/web/public/icons/icon-maskable-512.png",
@@ -61,6 +64,8 @@ describe("the repository", () => {
         continue;
       }
       expect(statSync(path).size, name).toBeLessThan(200 * 1024);
+      // The one page among them, shown when there is no connection.
+      if (name === "apps/web/public/offline.html") continue;
       expect([".webp", ".png", ".svg", ".txt", ".jpg"], name).toContain(extname(path));
     }
   });
