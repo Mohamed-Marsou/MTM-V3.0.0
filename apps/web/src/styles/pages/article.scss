@@ -104,7 +104,7 @@
 @media (hover: hover) { .arMore a:hover { translate: 0 -6px; border-color: var(--ember); } }
 
 /* The reading moon: a shadow slides off as the page goes by. */
-.arMoon { position: fixed; z-index: 40; right: 24px; bottom: calc(92px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 10px 6px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--cardshadow); transition: opacity .4s, translate .5s var(--ease); }
+.arMoon { position: fixed; z-index: 40; right: 35px; bottom: calc(122px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 10px 6px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--cardshadow); transition: opacity .4s, translate .5s var(--ease); }
 .arMoon span { position: relative; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: linear-gradient(135deg, var(--peri), var(--ember)); }
 .arMoon i { position: absolute; inset: 0; border-radius: 50%; background: var(--surface2); translate: calc(var(--p, 0) * -104% - 4%) 0; }
 .arMoon small { font-size: .8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -120,9 +120,10 @@
   .arText { gap: 52px; }
   .arMore { grid-template-columns: minmax(0, 1fr); padding-top: 64px; }
   .arMore a.next { flex-direction: row; text-align: left; }
-  .arMoon { right: 14px; bottom: calc(92px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 37.5em) {
+  /* Centred over the chat button, which sits closer to the edge on phones. */
+  .arMoon { right: 25px; bottom: calc(116px + env(safe-area-inset-bottom)); }
   .arText section > p { font-size: 1.0625rem; }
   .arLayers { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .arLayers li, .arLayers li:nth-child(n) { flex-direction: row; justify-content: space-between; align-items: center; height: 72px; margin: -8px 0 0 0; }

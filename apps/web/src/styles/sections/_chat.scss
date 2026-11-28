@@ -2,8 +2,9 @@
 .chat {
   position: fixed;
   z-index: 48;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  // Stood a little in from the corner.
+  right: max(32px, env(safe-area-inset-right));
+  bottom: calc(32px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -30,8 +31,8 @@ html.menuOpen .chat {
   position: relative;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -56,7 +57,7 @@ html.menuOpen .chat {
 // A moon in orbit, like the pointer's.
 .chatOrbit {
   position: absolute;
-  inset: -6px;
+  inset: -7px;
   border-radius: 50%;
   pointer-events: none;
   animation: spin 5s linear infinite;
@@ -81,16 +82,16 @@ html.menuOpen .chat {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  width: 30px;
-  height: 24px;
-  border-radius: 12px 12px 12px 3px;
+  gap: 4px;
+  width: 36px;
+  height: 28px;
+  border-radius: 14px 14px 14px 3px;
   background: var(--bg);
   transition: width .45s var(--ease), height .45s var(--ease), border-radius .45s var(--ease), background-color .3s, rotate .5s var(--ease);
 
   i {
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     background: var(--ink);
     animation: chatDot 1.8s ease-in-out infinite;
@@ -107,14 +108,14 @@ html.menuOpen .chat {
 }
 
 .chat.open .chatBubble {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   rotate: 90deg;
   background: transparent;
 
   i {
     position: absolute;
-    width: 22px;
+    width: 26px;
     height: 2px;
     border-radius: 2px;
     background: var(--bg);
@@ -136,8 +137,8 @@ html.menuOpen .chat {
   display: flex;
   flex-direction: column;
   width: min(25rem, calc(100vw - 32px));
-  height: min(38rem, calc(100vh - 190px));
-  height: min(38rem, calc(100dvh - 190px));
+  height: min(38rem, calc(100vh - 216px));
+  height: min(38rem, calc(100dvh - 216px));
   min-height: 300px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -447,15 +448,36 @@ a.chatWay.whatsapp {
   }
 }
 
+// Phones: a smaller margin, so the button leaves the page room.
+@media (max-width: 37.5em) {
+  .chat {
+    right: max(22px, env(safe-area-inset-right));
+    bottom: calc(26px + env(safe-area-inset-bottom));
+  }
+}
+
 // A short screen gives the talk more of its height.
 @media (max-height: 37.5em) {
   .chatPanel {
-    height: calc(100dvh - 104px);
+    height: calc(100dvh - 130px);
     min-height: 220px;
   }
 
   .chatHead {
     padding-block: 8px;
+  }
+}
+
+// Short and wide, such as a phone held sideways: the talk opens beside the
+// button, so it can use nearly the whole height.
+@media (max-height: 37.5em) and (min-width: 37.5em) {
+  .chat {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .chatPanel {
+    height: calc(100dvh - 48px);
   }
 }
 
