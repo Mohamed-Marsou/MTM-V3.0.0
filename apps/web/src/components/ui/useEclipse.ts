@@ -9,7 +9,7 @@ import { prefersReducedMotion } from "@/lib/motion";
  * restart it; only the newest follow-up runs when it ends. With reduced motion
  * the follow-up runs straight away.
  */
-export function useEclipse(pace = 1) {
+export function useEclipse() {
   const mark = useRef<SVGSVGElement>(null);
   const stop = useRef<(() => void) | null>(null);
   const followUp = useRef<(() => void) | null>(null);
@@ -24,8 +24,8 @@ export function useEclipse(pace = 1) {
       followUp.current?.();
     };
     if (!mark.current || prefersReducedMotion()) finish();
-    else stop.current = playEclipse(mark.current, finish, pace);
-  }, [pace]);
+    else stop.current = playEclipse(mark.current, finish);
+  }, []);
 
   return { mark, play };
 }

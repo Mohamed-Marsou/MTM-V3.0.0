@@ -1,6 +1,4 @@
-import { expect, isCompact, open, test } from "./fixtures";
-
-const FULL_NAME = "Mohamed Taoufik Marsou";
+import { expect, isCompact, open, test, solidMark } from "./fixtures";
 
 test("on phones and tablets the eclipse comes first and fits the screen", async ({ page }) => {
   test.skip(!isCompact(page), "side by side on wide screens");
@@ -36,41 +34,17 @@ test("the headline keeps its two lines", async ({ page }) => {
   for (const ratio of lines) expect(ratio).toBeLessThan(1.7);
 });
 
-test("the monogram unfolds the full name", async ({ page, hasTouch }) => {
+test("hovering or tapping the circle opens nothing", async ({ page, hasTouch }) => {
   await open(page, "/");
-  // Let the eclipse and the monogram finish their entrance.
-  await page.waitForTimeout(3200);
-  const mark = page.getByRole("button", { name: "MTM, show full name" });
-  const pop = page.getByRole("tooltip");
-  await expect(pop).toBeHidden();
-
+  await solidMark(page);
+  // Let the eclipse and the logo finish their entrance.
+  await page.waitForTimeout(2600);
+  const mark = page.locator(".monogram");
   if (hasTouch) await mark.tap();
   else await mark.hover();
-  await expect(pop).toBeVisible();
-  await expect(pop).toContainText(FULL_NAME);
-
-  // The popup stays on screen.
-  await page.waitForTimeout(700);
-  const box = (await pop.boundingBox())!;
-  expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-
-  if (hasTouch) await page.locator(".hero .lead").tap();
-  else await page.mouse.move(5, 300);
-  await expect(pop).toBeHidden();
-});
-
-test("the full name also opens from the keyboard", async ({ page, hasTouch }) => {
-  test.skip(!!hasTouch, "keyboard users");
-  await open(page, "/");
-  const mark = page.getByRole("button", { name: "MTM, show full name" });
-  // Walk forward with Tab until the monogram has focus.
-  for (let step = 0; step < 20; step++) {
-    await page.keyboard.press("Tab");
-    if (await mark.evaluate((element) => element === document.activeElement)) break;
-  }
-  await expect(mark).toBeFocused();
-  await expect(page.getByRole("tooltip")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tooltip")).toBeHidden();
+  await page.waitForTimeout(900);
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  await expect(page.locator(".hero")).not.toContainText("stands for");
+  await expect(page.locator(".markCanvas")).toHaveCSS("opacity", "1");
+  await expect(page.getByRole("img", { name: "MTM logo" })).toHaveCount(1);
 });

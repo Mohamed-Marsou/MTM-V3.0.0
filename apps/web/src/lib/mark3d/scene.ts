@@ -3,19 +3,12 @@
  * turning the ring. It is loaded only after the page is ready, and the flat logo
  * stays if anything here is unavailable.
  */
-import { ECLIPSE_MS, HERO_PACE } from "../eclipse";
 import { subscribeTheme, readTheme } from "../theme";
-import { clampToReach, eclipseAt, HOME, project, rotation, shapeAt, transpose, unproject, type Frame, type Vec3 } from "./geometry";
+import { clampToReach, HOME, project, rotation, shapeAt, transpose, unproject, type Frame, type Vec3 } from "./geometry";
 import { drift, FLOAT_MS, limit, restingSun, settled, spring } from "./motion";
 import { FRAGMENT_SHADER, VERTEX_SHADER } from "./shaders";
 
 export interface Mark3D {
-  /** Plays the eclipse once, then calls `done`. Asking again keeps one run. */
-  playEclipse(done: () => void): void;
-  /** True while the sun is in the visitor's hand or floating where they left it. */
-  busy(): boolean;
-  /** True once after a gesture that turned or moved the mark, so it is not also a tap. */
-  consumeGesture(): boolean;
   destroy(): void;
 }
 
@@ -26,8 +19,6 @@ export interface Mark3DOptions {
   /** The area around the canvas where a drag turns the ring. */
   surface: HTMLElement;
   still: boolean;
-  /** A drag started or ended. */
-  onGesture(active: boolean): void;
   onLost(): void;
   onRestore(): void;
 }
@@ -90,16 +81,14 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
   const sun = restingSun();
   let radius = shapeAt(sun.position).radius;
   let bite = shapeAt(sun.position).bite;
-  let mode: "home" | "drag" | "float" | "script" = "home";
+  let mode: "home" | "drag" | "float" = "home";
   let target: Vec3 = { ...HOME };
   let floatUntil = 0;
-  let script: { start: number; from: Vec3; done: () => void } | null = null;
 
   const turn = { yaw: REST_YAW, pitch: REST_PITCH, vyaw: 0, vpitch: 0 };
   const tilt = { yaw: 0, pitch: 0 };
   let turning: { id: number; x: number; y: number; yaw: number; pitch: number; moved: boolean; last: number } | null = null;
   let grab: { id: number; dx: number; dy: number; last: number; lx: number; ly: number; vx: number; vy: number } | null = null;
-  let gestured = false;
 
   let width = 0;
   let height = 0;
@@ -144,37 +133,15 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
   };
 
   function update(now: number, dt: number) {
-    if (mode === "script" && script) {
-      const elapsed = (now - script.start) / HERO_PACE;
-      const frame = eclipseAt(elapsed);
-      // A sun that was away glides into the animation instead of jumping.
-      const blend = Math.min(1, elapsed / 200);
-      sun.position = {
-        x: script.from.x + (frame.sun.x - script.from.x) * blend,
-        y: script.from.y + (frame.sun.y - script.from.y) * blend,
-        z: script.from.z * (1 - blend),
-      };
-      radius = frame.radius;
-      bite = frame.bite;
-      if (elapsed >= ECLIPSE_MS) {
-        const { done } = script;
-        script = null;
-        mode = "home";
-        handle.classList.remove("playing");
-        sun.velocity = { x: 0, y: 0, z: 0 };
-        done();
-      }
-    } else {
-      if (mode === "drag") spring(sun, target, 520, 38, dt);
-      else if (mode === "float") {
-        drift(sun, dt);
-        if (now > floatUntil) mode = "home";
-      } else spring(sun, HOME, 60, 12.5, dt);
-      const shape = shapeAt(sun.position);
-      // Ease the size so leaving a script never snaps.
-      radius += (shape.radius - radius) * Math.min(1, dt * 12);
-      bite += (shape.bite - bite) * Math.min(1, dt * 12);
-    }
+    if (mode === "drag") spring(sun, target, 520, 38, dt);
+    else if (mode === "float") {
+      drift(sun, dt);
+      if (now > floatUntil) mode = "home";
+    } else spring(sun, HOME, 60, 12.5, dt);
+    const shape = shapeAt(sun.position);
+    // Ease the size so letting go never snaps.
+    radius += (shape.radius - radius) * Math.min(1, dt * 12);
+    bite += (shape.bite - bite) * Math.min(1, dt * 12);
 
     if (!turning?.moved) {
       const idleYaw = REST_YAW + (still ? 0 : 0.24 * Math.sin((now - started) / 3100));
@@ -254,15 +221,12 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
     event.preventDefault();
     event.stopPropagation();
     handle.setPointerCapture(event.pointerId);
-    script = null;
-    handle.classList.remove("playing");
     mode = "drag";
     const at = project(sun.position, frameAt(performance.now()));
     const point = local(event);
     grab = { id: event.pointerId, dx: at.x - point.x, dy: at.y - point.y, last: event.timeStamp, lx: sun.position.x, ly: sun.position.y, vx: 0, vy: 0 };
     aimAt(point.x + grab.dx, point.y + grab.dy);
     handle.classList.add("grabbing");
-    options.onGesture(true);
     wake();
   };
 
@@ -288,8 +252,6 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
     mode = "float";
     floatUntil = performance.now() + FLOAT_MS;
     handle.classList.remove("grabbing");
-    gestured = true;
-    options.onGesture(false);
     wake();
   };
 
@@ -300,8 +262,6 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
       const from = mode === "float" || mode === "drag" ? sun.position : { ...HOME };
       sun.position = clampToReach({ x: from.x + step[0] * STEP, y: from.y + step[1] * STEP, z: 0 });
       sun.velocity = { x: 0, y: 0, z: 0 };
-      script = null;
-      handle.classList.remove("playing");
       mode = "float";
       floatUntil = performance.now() + FLOAT_MS;
       wake();
@@ -315,7 +275,6 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
 
   const turnStart = (event: PointerEvent) => {
     if (event.button !== 0 || handle.contains(event.target as Node)) return;
-    gestured = false;
     turning = { id: event.pointerId, x: event.clientX, y: event.clientY, yaw: turn.yaw, pitch: turn.pitch, moved: false, last: event.timeStamp };
   };
 
@@ -327,7 +286,6 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
       if (Math.hypot(dx, dy) < DRAG_SLOP) return;
       turning.moved = true;
       surface.setPointerCapture(event.pointerId);
-      options.onGesture(true);
     }
     const yaw = limit(turning.yaw + dx * 0.012, 1.35);
     // A finger moving up and down scrolls the page, so touch only turns sideways.
@@ -343,11 +301,7 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
 
   const turnEnd = (event: PointerEvent) => {
     if (!turning || event.pointerId !== turning.id) return;
-    if (turning.moved) {
-      gestured = true;
-      if (event.timeStamp - turning.last > 90 || still) turn.vyaw = turn.vpitch = 0;
-      options.onGesture(false);
-    }
+    if (turning.moved && (event.timeStamp - turning.last > 90 || still)) turn.vyaw = turn.vpitch = 0;
     turning = null;
     wake();
   };
@@ -414,27 +368,6 @@ export function createMark3D(options: Mark3DOptions): Mark3D | null {
   draw(performance.now());
 
   return {
-    playEclipse(done) {
-      if (script) {
-        script.done = done;
-        return;
-      }
-      if (still || lost || mode === "drag") {
-        done();
-        return;
-      }
-      script = { start: performance.now(), from: { ...sun.position }, done };
-      mode = "script";
-      // The sun passes under a resting pointer; it must not steal the hover.
-      handle.classList.add("playing");
-      wake();
-    },
-    busy: () => mode === "drag" || mode === "float",
-    consumeGesture() {
-      const was = gestured;
-      gestured = false;
-      return was;
-    },
     destroy() {
       cancelAnimationFrame(request);
       watchSize.disconnect();

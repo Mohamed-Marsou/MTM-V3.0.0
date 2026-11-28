@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, isCompact, open, solidMark, test } from "./fixtures";
+import { expect, isCompact, open, test } from "./fixtures";
 
 const sun = (page: Page, scope: string) =>
   page.evaluate((selector) => {
@@ -119,27 +119,7 @@ test.describe("the logo", () => {
     expect(name.x).toBeGreaterThan((await page.locator(".brandMark").boundingBox())!.x + 36);
   });
 
-  test("the big mark plays first, then unfolds the name", async ({ page, hasTouch }) => {
-    await open(page, "/");
-    await solidMark(page);
-    await page.waitForTimeout(2400);
-    await page.evaluate(() => {
-      const canvas = document.querySelector<HTMLCanvasElement>(".markCanvas")!;
-      const furthest = { x: 9 };
-      (window as unknown as { furthest: typeof furthest }).furthest = furthest;
-      new MutationObserver(() => {
-        furthest.x = Math.min(furthest.x, Number(canvas.dataset.sun!.split(",")[0]));
-      }).observe(canvas, { attributes: true, attributeFilter: ["data-sun"] });
-    });
-    const mark = page.getByRole("button", { name: "MTM, show full name" });
-    if (hasTouch) await mark.tap();
-    else await mark.hover();
-    await page.waitForTimeout(400);
-    await expect(page.getByRole("tooltip")).toBeHidden();
-    await expect(page.getByRole("tooltip")).toBeVisible({ timeout: 3500 });
-    // The sun travelled into the ring before the name opened.
-    expect(await page.evaluate(() => (window as unknown as { furthest: { x: number } }).furthest.x)).toBeLessThan(0.1);
-  });
+
 });
 
 test("with reduced motion the name appears at once and nothing moves", async ({ page, hasTouch }) => {

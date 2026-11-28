@@ -5,7 +5,7 @@
  */
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4311;
+const PORT = Number(process.env.E2E_PORT ?? 4311);
 
 const chrome = { channel: "chrome" } as const;
 

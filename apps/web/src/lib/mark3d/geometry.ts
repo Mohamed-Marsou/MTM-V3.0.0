@@ -3,7 +3,7 @@
  * how a pointer finds a place on it. World units: the ring's radius is 1, the
  * centre of the 24-unit logo grid is the origin and y points up.
  */
-import { eclipseFrame, MARK, type EclipseFrame } from "../eclipse";
+import { MARK } from "../eclipse";
 
 export interface Vec3 {
   x: number;
@@ -26,15 +26,6 @@ export const REACH = 1.16;
 /** Half the height of the view, in world units, where the mark sits. */
 export const VIEW_HALF = 1.6;
 export const CAMERA_Z = 5;
-
-/** The sun and the gap it cuts, from a frame of the flat animation. */
-export function fromFrame(frame: EclipseFrame): { sun: Vec3; radius: number; bite: number } {
-  return { sun: toWorld(frame.x, frame.y), radius: size(frame.r), bite: size(frame.bite) };
-}
-
-export function eclipseAt(ms: number) {
-  return fromFrame(eclipseFrame(ms));
-}
 
 /**
  * A sun moved by hand grows as it nears the middle of the ring, and its gap

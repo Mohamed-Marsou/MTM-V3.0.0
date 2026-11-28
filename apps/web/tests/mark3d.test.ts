@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ECLIPSE_MS, MARK } from "@/lib/eclipse";
+import { MARK } from "@/lib/eclipse";
 import {
   apply,
   clampToReach,
-  eclipseAt,
   HOLE_CENTRE,
   HOLE_RADIUS,
   HOME,
@@ -19,11 +18,9 @@ import { drift, restingSun, settled, spring } from "@/lib/mark3d/motion";
 
 describe("the 3D mark", () => {
   it("matches the flat logo at rest", () => {
-    const home = eclipseAt(0);
-    expect(home.sun.x).toBeCloseTo(HOME.x);
+    const home = shapeAt(HOME);
     expect(home.radius).toBeCloseTo(size(MARK.sun.r));
     expect(home.bite).toBeCloseTo(size(MARK.bite));
-    expect(eclipseAt(ECLIPSE_MS)).toEqual(home);
   });
 
   it("grows the sun and closes the ring as it reaches the middle", () => {

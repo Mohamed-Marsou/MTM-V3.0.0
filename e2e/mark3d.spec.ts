@@ -68,8 +68,6 @@ test("the sun can be dragged with a mouse, floats there, then goes home", async 
   await page.mouse.move(5, 300);
   await page.waitForTimeout(1500);
   expect(distance(await read(page, "sun"), HOME)).toBeGreaterThan(0.6);
-  // Moving it never opens the name card.
-  await expect(page.getByRole("tooltip")).toBeHidden();
   // Where there is no graphics card to draw with, the glide home takes longer.
   await expect.poll(async () => distance(await read(page, "sun"), HOME), { timeout: 20_000 }).toBeLessThan(0.03);
 });
@@ -124,8 +122,6 @@ test("dragging the ring turns it in 3D", async ({ page, hasTouch }) => {
   const dragged = (await read(page, "turn")).x;
   expect(dragged - before).toBeGreaterThan(0.6);
   await page.mouse.up();
-  // The release is not a click on the name.
-  await expect(page.getByRole("tooltip")).toBeHidden();
   // It swings back to its resting angle.
   await page.mouse.move(mark.x, mark.y - mark.width * 2);
   await expect.poll(async () => (await read(page, "turn")).x, { timeout: 6000 }).toBeLessThan(dragged - 0.5);
@@ -156,7 +152,7 @@ test("with reduced motion it rests still but can be moved", async ({ page, hasTo
   await expect.poll(async () => (await read(page, "sun")).y).toBeLessThan(HOME.y);
 });
 
-test("without 3D support the flat logo stays and still opens the name", async ({ page, hasTouch }) => {
+test("without 3D support the flat logo stays", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
@@ -168,10 +164,6 @@ test("without 3D support the flat logo stays and still opens the name", async ({
   await expect(page.locator(".markArea")).not.toHaveClass(/solid/);
   await expect(page.locator(".monogram .heroLogo")).toHaveCSS("opacity", "1");
   await expect(page.locator(".sunHandle")).toBeHidden();
-  const mark = page.getByRole("button", { name: "MTM, show full name" });
-  if (hasTouch) await mark.tap();
-  else await mark.hover();
-  await expect(page.getByRole("tooltip")).toBeVisible({ timeout: 3500 });
 });
 
 test("comes back after the graphics card resets", async ({ page }, info) => {

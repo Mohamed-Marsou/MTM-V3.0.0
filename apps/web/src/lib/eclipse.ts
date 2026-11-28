@@ -17,8 +17,6 @@ const GROW = 300;
 const REST = 180;
 const GO_HOME = 460;
 export const ECLIPSE_MS = MOVE_IN + GROW + REST + GO_HOME;
-/** The big mark on the home page moves at a calmer pace than the small ones. */
-export const HERO_PACE = 1.35;
 
 /** The sun at its biggest. The hole is wider, so a thin dark halo stays. */
 const BIG = 5.3;
@@ -76,15 +74,15 @@ function draw(svg: SVGSVGElement, frame: EclipseFrame) {
 }
 
 /**
- * Runs the animation once on a mark; a pace above 1 is slower. Returns a function
- * that stops it and resets the mark.
+ * Runs the animation once on a mark. Returns a function that stops it and resets
+ * the mark.
  */
-export function playEclipse(svg: SVGSVGElement, onDone: () => void, pace = 1): () => void {
+export function playEclipse(svg: SVGSVGElement, onDone: () => void): () => void {
   let request = 0;
   let start: number | null = null;
   const step = (now: number) => {
     start ??= now;
-    const elapsed = (now - start) / pace;
+    const elapsed = now - start;
     draw(svg, eclipseFrame(elapsed));
     if (elapsed < ECLIPSE_MS) request = requestAnimationFrame(step);
     else onDone();

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, isCompact, open, PAGES, solidMark, test } from "./fixtures";
+import { expect, isCompact, open, PAGES, test } from "./fixtures";
 
 const scan = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
@@ -25,13 +25,9 @@ for (const theme of ["dark", "light"] as const) {
   }
 }
 
-test("the open phone menu and name popup pass too", async ({ page }) => {
+test("the open phone menu passes too", async ({ page }) => {
   test.skip(!isCompact(page), "phones and tablets");
   await open(page, "/");
-  await solidMark(page);
-  await page.getByRole("button", { name: "MTM, show full name" }).tap();
-  await expect(page.getByRole("tooltip")).toBeVisible();
-  expect(await scan(page)).toEqual([]);
   await page.getByRole("button", { name: "Open menu" }).click();
   expect(await scan(page)).toEqual([]);
 });

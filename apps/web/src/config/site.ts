@@ -10,7 +10,7 @@ const or = (value: string | undefined, fallback: string) => env(value) || fallba
 
 export const site = {
   name: "MTM",
-  /** Shown when the monogram in the home page eclipse is hovered or tapped. */
+  /** Used on the privacy page and in the data search engines read. */
   fullName: "Mohamed Taoufik Marsou",
   jobTitle: "Designer and developer",
   title: "MTM · Designer and developer",

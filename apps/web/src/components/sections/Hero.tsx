@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import Stars from "@/components/ui/Stars";
 import { pages } from "@/config/site";
-import NameReveal from "./NameReveal";
+import HeroMark from "./HeroMark";
 
 function Word({ delay, accent, children }: { delay: number; accent?: boolean; children: string }) {
   return (
@@ -70,7 +70,7 @@ export default function Hero() {
                 </textPath>
               </text>
             </svg>
-            <NameReveal />
+            <HeroMark />
           </div>
         </div>
       </div>
