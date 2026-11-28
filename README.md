@@ -291,6 +291,7 @@ from your originals (the file names are listed in the script). Add the source an
 | Problem | Fix |
 | --- | --- |
 | `EBUSY` or `resource busy` while building | Stop `npm run preview`, then build again |
+| Vercel pages lack the security headers | In the project settings leave **Root Directory** empty, not `apps/web`, so `vercel.json` is read |
 | Build stops with "Wrong settings" | The message names the setting or the entry in `contact.json` |
 | Browser tests cannot start Safari | Run `npx playwright install webkit` once |
 | Browser tests cannot start Chrome | Install Google Chrome |

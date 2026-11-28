@@ -75,6 +75,13 @@ describe("the repository", () => {
     for (const item of ["Outfit", "Figtree", "public/og", "public/icons", "Open Font License"]) expect(credits).toContain(item);
   });
 
+  it("builds without the test packages, which a host may not install", () => {
+    // The build type-checks tsconfig.json; tests and tools have their own file.
+    const config = (file: string) => JSON.parse(readFileSync(join(root, "apps", "web", file), "utf8")) as { include: string[]; exclude: string[] };
+    expect(config("tsconfig.json").exclude).toEqual(expect.arrayContaining(["tests", "scripts"]));
+    expect(config("tsconfig.tools.json").include).toEqual(expect.arrayContaining(["tests/**/*.ts", "scripts/**/*.mts"]));
+  });
+
   it("keeps secrets out of the example settings", () => {
     const example = readFileSync(join(root, "apps", "web", ".env.example"), "utf8");
     for (const line of example.split(/\r?\n/)) if (/^[A-Z_]+=/.test(line)) expect(line, "example values stay empty").toMatch(/=$/);
