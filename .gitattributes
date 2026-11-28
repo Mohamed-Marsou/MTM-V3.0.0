@@ -1,0 +1,9 @@
+# One line ending everywhere, so a Windows checkout builds and tests like Linux.
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.woff2 binary

@@ -20,7 +20,8 @@ export default defineConfig({
   reporter: [["list"]],
   outputDir: "./test-results",
   // The offline copy is switched on only where it is tested (e2e/pwa.spec.ts).
-  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure", serviceWorkers: "block" },
+  // The test devices ask for a dark screen; theme.spec.ts covers following either.
+  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure", serviceWorkers: "block", colorScheme: "dark" },
   projects: [
     { name: "desktop-chrome", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } } },
     { name: "small-laptop", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1024, height: 700 } } },

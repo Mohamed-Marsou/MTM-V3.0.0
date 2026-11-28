@@ -1,26 +1,55 @@
+# Local tool settings
 .cla*/
+
+# Packages and build output
 node_modules/
 .next/
 out/
 build/
 coverage/
+.turbo/
+.cache/
 *.tsbuildinfo
 next-env.d.ts
+.eslintcache
 
+# Test and measurement results
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+speed*.json
+
+# Settings and keys, which never belong in the repository
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
+# Hosting
+.vercel
+
+# Editors and the system
+.vscode/
+.idea/
+*.swp
 .DS_Store
 Thumbs.db
+Desktop.ini
+~$*
+
+# Logs, temporary files and archives
 *.log
+npm-debug.log*
+*.tmp
+*.bak
+*.orig
+*.rej
+*.zip
 
-*.pem
-
-test-results/
-playwright-report/
-
-# Vercel and local tool settings
-.vercel
-.eslintcache
-.turbo
+# Private notes that stay on this computer
+docs/OPEN-QUESTIONS.md
+docs/SPEED-REPORT.md
+docs/TESTS-TO-RERUN.md
+*-REPORT.md

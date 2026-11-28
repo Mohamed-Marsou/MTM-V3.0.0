@@ -11,6 +11,7 @@
     "preview": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/serve-out.mts",
     "seo": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-seo.mts",
     "brand": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/make-brand-images.mts && npm run splash",
+    "speed": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/measure-speed.mts",
     "splash": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/make-splash-images.mts",
     "images": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/make-project-images.mts",
     "typecheck": "next typegen && tsc --noEmit",

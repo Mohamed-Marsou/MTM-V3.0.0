@@ -167,8 +167,13 @@ test.describe("the browser's text size", () => {
       await doubled(page);
       await page.reload();
       await ready(page);
-      const after = new Map((await textSizes(page)).map((item) => [item.what, item.size]));
-      const stuck = before.filter((item) => after.has(item.what) && after.get(item.what)! <= item.size).map((item) => item.what);
+      // Matched in page order: two elements may hold the same words.
+      const after = await textSizes(page);
+      expect(after.length, path).toBeGreaterThan(0);
+      // Display headings already sized to the screen (48px and up) may stay.
+      const stuck = before
+        .filter((item, index) => item.size < 48 && after[index]?.what === item.what && after[index].size <= item.size)
+        .map((item) => `${item.size} ${item.what}`);
       expect(stuck, path).toEqual([]);
       const session = await page.context().newCDPSession(page);
       await session.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });

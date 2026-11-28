@@ -18,6 +18,7 @@
     "release": "npm run release -w @mtm/web",
     "preview": "npm run preview -w @mtm/web",
     "seo": "npm run seo -w @mtm/web",
+    "speed": "npm run speed -w @mtm/web",
     "brand": "npm run brand -w @mtm/web",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.e2e.json",
     "lint": "npm run lint --workspaces --if-present",

@@ -77,6 +77,6 @@ describe("the repository", () => {
 
   it("keeps secrets out of the example settings", () => {
     const example = readFileSync(join(root, "apps", "web", ".env.example"), "utf8");
-    for (const line of example.split("\n")) if (/^[A-Z_]+=/.test(line)) expect(line, "example values stay empty").toMatch(/=$/);
+    for (const line of example.split(/\r?\n/)) if (/^[A-Z_]+=/.test(line)) expect(line, "example values stay empty").toMatch(/=$/);
   });
 });
