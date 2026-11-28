@@ -65,6 +65,28 @@ test("the phone menu opens, locks the page and closes again", async ({ page }) =
   await expect(menu).toBeHidden();
 });
 
+test("the phone menu fills the screen and shows the five profiles", async ({ page }) => {
+  test.skip(!isCompact(page), "the menu is for phones and tablets");
+  await open(page, "/");
+  await openMenu(page);
+  const view = page.viewportSize()!;
+  const menu = page.locator("#site-menu");
+  const box = (await menu.boundingBox())!;
+  // It reaches the foot of the screen, leaving a small gap to tap outside.
+  expect(view.height - (box.y + box.height)).toBeGreaterThanOrEqual(4);
+  expect(view.height - (box.y + box.height)).toBeLessThan(60);
+  const icons = menu.locator(".socialItem");
+  await expect(icons).toHaveCount(5);
+  await expect(menu.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/212772692178");
+  for (const icon of await icons.all()) {
+    await icon.scrollIntoViewIfNeeded();
+    const size = (await icon.boundingBox())!;
+    expect(Math.min(size.width, size.height)).toBeGreaterThanOrEqual(44);
+    expect(size.x).toBeGreaterThanOrEqual(box.x);
+    expect(size.x + size.width).toBeLessThanOrEqual(box.x + box.width);
+  }
+});
+
 test("home buttons open pages", async ({ page }) => {
   // Nine full page loads, each with its loading screen.
   test.slow();

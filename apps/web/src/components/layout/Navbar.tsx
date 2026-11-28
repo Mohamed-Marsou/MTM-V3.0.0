@@ -9,6 +9,7 @@ import { navLinks, pages } from "@/config/site";
 import { samePath } from "@/lib/paths";
 import Brand from "./Brand";
 import LanguageSwitch, { LanguageOptions } from "./LanguageSwitch";
+import SocialDock from "./SocialDock";
 
 const DESKTOP = "(min-width: 961px)";
 
@@ -92,6 +93,11 @@ export default function Navbar() {
                 ))}
               </ul>
             </nav>
+            {/* The footer's profiles, with the same animations. */}
+            <div className="menuSocial">
+              <p>Find me</p>
+              <SocialDock />
+            </div>
             <div className="menuLang">
               <p>Language</p>
               <LanguageOptions />

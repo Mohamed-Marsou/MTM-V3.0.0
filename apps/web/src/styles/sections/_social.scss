@@ -262,15 +262,6 @@
     height: 5px;
     border-radius: 50%;
     background: #1faf54;
-    animation: typingDot 1s ease-in-out infinite;
-  }
-
-  i:nth-child(2) {
-    animation-delay: .15s;
-  }
-
-  i:nth-child(3) {
-    animation-delay: .3s;
   }
 }
 
@@ -290,6 +281,19 @@
   .typing {
     opacity: 1;
     scale: 1;
+  }
+
+  // The dots only move while the mark is awake, so nothing loops out of sight.
+  .typing i {
+    animation: typingDot 1s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: .15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: .3s;
+    }
   }
 }
 

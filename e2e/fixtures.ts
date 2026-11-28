@@ -46,7 +46,9 @@ export async function solidMark(page: Page) {
 export async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.locator("#site-menu").evaluate(async (menu) => {
-    await Promise.all(menu.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    // Entrances only: a looping effect, such as a hovered mark, never finishes.
+    const entrances = menu.getAnimations({ subtree: true }).filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity);
+    await Promise.all(entrances.map((animation) => animation.finished));
   });
 }
 
