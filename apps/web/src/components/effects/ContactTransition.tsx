@@ -7,13 +7,15 @@ import Logo from "@/components/ui/Logo";
 import { pages } from "@/config/site";
 import { animate } from "@/lib/flight";
 import { motionOff } from "@/lib/motion";
-import { contactTarget, crossingPath, UNZIP_MS, zipFrame, type Point } from "@/lib/unzip";
+import { approachFrame, ARRIVE_MS, contactTarget, crossingPath, UNZIP_MS, waitingSpot, zipFrame, type Point, type ZipFrame } from "@/lib/unzip";
 import "@/styles/sections/_unzip.scss";
 
 /** The cover has faded in fully after this long. */
 const COVER_MS = 280;
 /** The letter sets off anyway if the page has not arrived by now. */
 const PATIENCE_MS = 4000;
+/** The most one frame can move the flight on, while the new page is being built. */
+const LONGEST_STEP = 150;
 const SAMPLES = 90;
 
 function Unzip({ arrived, onCovered, onDone }: { arrived: boolean; onCovered(): void; onDone(): void }) {
@@ -26,11 +28,12 @@ function Unzip({ arrived, onCovered, onDone }: { arrived: boolean; onCovered(): 
   const letter = useRef<HTMLDivElement>(null);
   const points = useRef<Point[]>([]);
   const size = useRef({ width: 0, height: 0 });
-  const go = arrived || !patient;
+  const [landed, setLanded] = useState(false);
+  const approach = useRef(() => {});
+  // Off it goes once it is in view and the page is there.
+  const go = (arrived && landed) || !patient;
 
-  const draw = useCallback((t: number) => {
-    const { width, height } = size.current;
-    const frame = zipFrame(points.current, width, height, t);
+  const draw = useCallback((frame: ZipFrame) => {
     top.current?.setAttribute("d", frame.top);
     bottom.current?.setAttribute("d", frame.bottom);
     topTeeth.current?.setAttribute("d", frame.topTeeth);
@@ -52,10 +55,14 @@ function Unzip({ arrived, onCovered, onDone }: { arrived: boolean; onCovered(): 
       const point = path.getPointAtLength((length * index) / SAMPLES);
       return { x: point.x, y: point.y };
     });
-    draw(0);
+    // Into view at once: the cover is never empty while the page loads.
+    const flyIn = (t: number) => draw(approachFrame(points.current, size.current.width, size.current.height, t));
+    flyIn(0);
+    approach.current = animate(ARRIVE_MS, flyIn, () => setLanded(true), LONGEST_STEP);
     const cover = window.setTimeout(() => covered.current(), COVER_MS);
     const limit = window.setTimeout(() => setPatient(false), PATIENCE_MS);
     return () => {
+      approach.current();
       window.clearTimeout(cover);
       window.clearTimeout(limit);
     };
@@ -69,9 +76,14 @@ function Unzip({ arrived, onCovered, onDone }: { arrived: boolean; onCovered(): 
   useEffect(() => {
     if (!go) return;
     let stop = () => {};
+    approach.current();
+    const cross = (t: number) => {
+      const { width, height } = size.current;
+      draw(zipFrame(points.current, width, height, t, waitingSpot(width)));
+    };
     // One frame for the new page to be drawn underneath.
     const wait = window.setTimeout(() => {
-      stop = animate(UNZIP_MS, draw, () => done.current());
+      stop = animate(UNZIP_MS, cross, () => done.current(), LONGEST_STEP);
     }, 60);
     // The cover never stays, even if the browser stops drawing frames.
     const never = window.setTimeout(() => done.current(), UNZIP_MS + PATIENCE_MS);

@@ -4,13 +4,19 @@ export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t +
 /** Starts gently and leaves fast, like something thrown. */
 export const takeOff = (t: number) => t * t * (2 - t * 0.7) * (1 / 1.3);
 
-/** Calls `frame` with 0 to 1 over `duration` milliseconds. Returns a stop. */
-export function animate(duration: number, frame: (t: number) => void, done?: () => void): () => void {
+/**
+ * Calls `frame` with 0 to 1 over `duration` milliseconds. Returns a stop.
+ * No frame counts for more than `longestStep`, so a busy moment holds the
+ * flight back instead of skipping over it.
+ */
+export function animate(duration: number, frame: (t: number) => void, done?: () => void, longestStep = Infinity): () => void {
   let request = 0;
-  let start: number | null = null;
+  let last: number | null = null;
+  let spent = 0;
   const step = (now: number) => {
-    start ??= now;
-    const t = Math.min(1, Math.max(0, (now - start) / duration));
+    if (last !== null) spent += Math.min(longestStep, Math.max(0, now - last));
+    last = now;
+    const t = Math.min(1, spent / duration);
     frame(t);
     if (t < 1) request = requestAnimationFrame(step);
     else done?.();

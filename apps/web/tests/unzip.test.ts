@@ -1,6 +1,6 @@
 /** The geometry and the link rules of the way to the contact page. */
 import { describe, expect, it } from "vitest";
-import { contactTarget, crossingPath, heightAt, zipFrame, type Point } from "@/lib/unzip";
+import { approachFrame, contactTarget, crossingPath, heightAt, waitingSpot, zipFrame, type Point } from "@/lib/unzip";
 
 const WIDTH = 400;
 const HEIGHT = 800;
@@ -40,6 +40,19 @@ describe("the zip", () => {
     // Skip the two corner points that close each shape far outside.
     expect(Math.max(...heights(frame.top).slice(2))).toBeLessThan(0);
     expect(Math.min(...heights(frame.bottom).slice(2))).toBeGreaterThan(HEIGHT);
+  });
+
+  it("flies into view with the cover still closed", () => {
+    expect(approachFrame(route, WIDTH, HEIGHT, 0).letter.x).toBeLessThan(0);
+    const landed = approachFrame(route, WIDTH, HEIGHT, 1);
+    expect(landed.letter.x).toBeCloseTo(waitingSpot(WIDTH));
+    for (const point of route) expect(landed.top).toContain(`${point.x.toFixed(1)} ${(point.y + 0.7).toFixed(1)}`);
+  });
+
+  it("sets off from the waiting spot without a jump", () => {
+    const landed = approachFrame(route, WIDTH, HEIGHT, 1);
+    expect(zipFrame(route, WIDTH, HEIGHT, 0, waitingSpot(WIDTH))).toEqual(landed);
+    expect(zipFrame(route, WIDTH, HEIGHT, 1, waitingSpot(WIDTH)).letter.x).toBeGreaterThan(WIDTH);
   });
 
   it("reads the height between two samples", () => {

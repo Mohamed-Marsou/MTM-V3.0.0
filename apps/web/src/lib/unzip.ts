@@ -1,7 +1,8 @@
 /**
- * The way to the contact page: a letter crosses the screen on a winding route
- * and the cover opens behind it like a zip. This file is the geometry, kept apart
- * from the screen so it can be tested.
+ * The way to the contact page: a letter flies into view, waits there until the
+ * page is ready, then crosses the screen on a winding route while the cover opens
+ * behind it like a zip. This file is the geometry, kept apart from the screen so
+ * it can be tested.
  */
 /** Smooth from start to finish, with no sudden rush in the middle. */
 const glide = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
@@ -11,8 +12,14 @@ export interface Point {
   y: number;
 }
 
-/** How long the letter takes to cross and open the cover, in milliseconds. */
+/** How long the letter takes to fly into view, in milliseconds. */
+export const ARRIVE_MS = 620;
+/** How long it takes to cross and open the cover, in milliseconds. */
 export const UNZIP_MS = 2400;
+/** Where it waits for the page, as a share of the width. */
+const WAIT_AT = 0.3;
+/** Setting off from there, the cover reaches its full shape by this share. */
+const OPENED = 0.18;
 /** The letter is gone at this share of the time. */
 const CROSSED = 0.72;
 /** The two halves start to leave at this share of the time. */
@@ -49,18 +56,10 @@ export interface ZipFrame {
   letter: Point & { angle: number };
 }
 
-/** What the screen shows `t` of the way through, from 0 to 1. */
-export function zipFrame(route: Point[], width: number, height: number, t: number): ZipFrame {
+/** The screen with the letter at `x`, each half drawn back by `opening`. */
+function frameAt(route: Point[], width: number, height: number, x: number, opening: (at: number) => number): ZipFrame {
   const from = route[0].x;
   const to = route[route.length - 1].x;
-  const x = from + (to - from) * glide(clamp(t / CROSSED));
-  // After the letter, both halves slide right out of sight.
-  const parting = clamp((t - PARTING) / (1 - PARTING)) ** 2 * height * 1.15;
-
-  const opening = (at: number) => {
-    const behind = x - at;
-    return parting + (behind > 0 ? height * 0.17 * (1 - Math.exp(-behind / (width * 0.28))) : 0);
-  };
   // Closed halves overlap by a hair, so no line shows between them.
   const upper = route.map((point) => ({ x: point.x, y: point.y - opening(point.x) + (opening(point.x) ? 0 : 0.7) }));
   const lower = route.map((point) => ({ x: point.x, y: point.y + opening(point.x) - (opening(point.x) ? 0 : 0.7) }));
@@ -81,6 +80,34 @@ export function zipFrame(route: Point[], width: number, height: number, t: numbe
     bottomTeeth: teeth(lower),
     letter: { x, y, angle },
   };
+}
+
+/** Where the letter waits for the page. */
+export const waitingSpot = (width: number) => width * WAIT_AT;
+
+/** The letter flying into view, `t` from 0 to 1, with the cover still closed. */
+export function approachFrame(route: Point[], width: number, height: number, t: number): ZipFrame {
+  const start = route[0].x;
+  const x = start + (waitingSpot(width) - start) * Math.sin((clamp(t) * Math.PI) / 2);
+  return frameAt(route, width, height, x, () => 0);
+}
+
+/**
+ * The crossing, `t` of the way through, from 0 to 1. It sets off from `from`:
+ * the start of the route, or the spot where the letter has been waiting.
+ */
+export function zipFrame(route: Point[], width: number, height: number, t: number, from = route[0].x): ZipFrame {
+  const to = route[route.length - 1].x;
+  const x = from + (to - from) * glide(clamp(t / CROSSED));
+  // After the letter, both halves slide right out of sight.
+  const parting = clamp((t - PARTING) / (1 - PARTING)) ** 2 * height * 1.15;
+  // Already part of the way across: open gradually, so nothing jumps.
+  const swell = from === route[0].x ? 1 : glide(clamp(t / OPENED));
+
+  return frameAt(route, width, height, x, (at) => {
+    const behind = x - at;
+    return parting + (behind > 0 ? swell * height * 0.17 * (1 - Math.exp(-behind / (width * 0.28))) : 0);
+  });
 }
 
 interface Click {

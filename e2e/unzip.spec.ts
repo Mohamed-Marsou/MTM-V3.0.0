@@ -50,6 +50,30 @@ test("the letter crosses from left to right and opens the page behind it", async
   expect(seen).toEqual([...seen].sort((a, b) => a - b));
 });
 
+test("while the page loads, the letter waits in view", async ({ page }) => {
+  // The contact page is held back until the letter has been seen. Set before the
+  // visit, so the page cannot be fetched ahead of the click.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route((url) => url.pathname.startsWith("/contact/"), async (route) => {
+    await held;
+    await route.continue();
+  });
+  await open(page, "/about/");
+  await contactMe(page);
+  const letter = page.locator(".unzipBody");
+  const width = page.viewportSize()!.width;
+  await expect
+    .poll(async () => {
+      const box = await letter.boundingBox();
+      return !!box && box.x >= 0 && box.x + box.width <= width;
+    })
+    .toBe(true);
+  await expect(page).toHaveURL(/\/about\/$/);
+  release();
+  await travelled(page);
+});
+
 test("other links to the contact page travel the same way", async ({ page }) => {
   await open(page, "/");
   await page.locator(".hero").getByRole("link", { name: "Start a conversation" }).click();
