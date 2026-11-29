@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { contactConfig, cvFile } from "@/config/site";
+import { contactConfig, cvRequest } from "@/config/site";
 import { socialLinks, type SocialId } from "@/lib/contact/channels";
 
 /**
@@ -66,36 +66,26 @@ const EXTRAS: Partial<Record<SocialId, ReactNode>> = {
   ),
 };
 
-/** A sheet whose arrow drops into the tray. */
+/** A sheet with an arrow on its way out. */
 const CV_MARK = (
   <svg viewBox="0 0 24 24">
     <path className="sheet" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" />
-    <path className="drop" d="M12 10.5v5.5M9.5 13.8l2.5 2.5 2.5-2.5" />
-    <path className="tray" d="M9 18.6h6" />
+    <path className="ask" d="M9.5 16.5l5-5M10.5 11.5h4v4" />
   </svg>
 );
 
-/** The last mark in the row downloads the CV. */
-function CvDownload() {
-  const content = (
-    <>
+/** The last mark in the row asks for the CV on WhatsApp. */
+function CvRequest() {
+  return (
+    <a className="socialItem cv" href={cvRequest.href} target="_blank" rel="noopener noreferrer" aria-label="Ask for my CV on WhatsApp" data-magnetic>
       <span className="socialFace" aria-hidden="true">
         <span className="socialFill" />
         {CV_MARK}
       </span>
       <span className="socialName" aria-hidden="true">
-        {cvFile.href ? "Download CV" : "CV · soon"}
+        My CV
       </span>
-    </>
-  );
-  return cvFile.href ? (
-    <a className="socialItem cv" href={cvFile.href} download={cvFile.downloadName} aria-label="Download CV (PDF)" data-magnetic>
-      {content}
     </a>
-  ) : (
-    <button type="button" className="socialItem cv" aria-disabled="true" aria-label="CV download coming soon" data-magnetic>
-      {content}
-    </button>
   );
 }
 
@@ -131,7 +121,7 @@ export default function SocialDock() {
         );
       })}
       <li>
-        <CvDownload />
+        <CvRequest />
       </li>
     </ul>
   );

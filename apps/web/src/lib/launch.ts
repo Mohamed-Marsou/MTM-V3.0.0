@@ -59,7 +59,7 @@ export function siteAddress(env: Env): string {
 
 export function checkLaunch(
   env: Env,
-  content: { samplePosts: number; unansweredQuestions: number; sampleQuotes?: number; hasCv?: boolean },
+  content: { samplePosts: number; unansweredQuestions: number; sampleQuotes?: number },
 ): LaunchReport {
   const errors: string[] = [];
   const missing: string[] = [];
@@ -102,7 +102,6 @@ export function checkLaunch(
   if (content.sampleQuotes) {
     notes.push(`${content.sampleQuotes} quotes on the home page are placeholders: replace them in src/content/quotes.json.`);
   }
-  if (content.hasCv === false) notes.push("No CV file yet: add public/cv/cv.pdf so the download works.");
   const waiting = Object.entries(CONTACT_SETTINGS)
     .filter(([, name]) => profiles.includes(name) && !value(env, name))
     .map(([key]) => (key === "linkedin" ? "LinkedIn" : key[0].toUpperCase() + key.slice(1)));

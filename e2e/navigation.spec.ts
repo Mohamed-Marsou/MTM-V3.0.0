@@ -77,7 +77,7 @@ test("the phone menu fills the screen and shows the five profiles and the CV", a
   expect(view.height - (box.y + box.height)).toBeLessThan(60);
   const icons = menu.locator(".socialItem");
   await expect(icons).toHaveCount(6);
-  await expect(menu.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/212772692178");
+  await expect(menu.getByRole("link", { name: "WhatsApp", exact: true })).toHaveAttribute("href", "https://wa.me/212772692178");
   for (const icon of await icons.all()) {
     await icon.scrollIntoViewIfNeeded();
     const size = (await icon.boundingBox())!;

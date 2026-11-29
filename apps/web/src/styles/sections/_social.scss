@@ -421,7 +421,7 @@
   }
 }
 
-/* ---------- CV: the sky fills the sheet and the arrow drops into the tray ---------- */
+/* ---------- CV: the sky fills the sheet and the arrow sets off ---------- */
 .cv .socialFill {
   background: linear-gradient(160deg, #e5743f, #6a74e0);
   translate: 0 -100%;
@@ -436,18 +436,14 @@
     box-shadow: 0 14px 36px rgba(106, 116, 224, .5);
   }
 
-  .drop {
-    animation: cvDrop 1s var(--ease) infinite;
-  }
-
-  .tray {
-    animation: cvCatch 1s var(--ease) infinite;
+  .ask {
+    animation: cvAsk 1s var(--ease) infinite;
   }
 }
 
-@keyframes cvDrop {
+@keyframes cvAsk {
   0% {
-    translate: 0 -5px;
+    translate: -3px 3px;
     opacity: 0;
   }
 
@@ -456,22 +452,12 @@
   }
 
   70% {
-    translate: 0 1px;
+    translate: .5px -.5px;
   }
 
   100% {
-    translate: 0 1px;
+    translate: .5px -.5px;
     opacity: 0;
-  }
-}
-
-@keyframes cvCatch {
-  60% {
-    translate: 0 0;
-  }
-
-  74% {
-    translate: 0 1.5px;
   }
 }
 

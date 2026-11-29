@@ -63,13 +63,13 @@ export const verification = {
   bing: or(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION, codes.bing),
 };
 
-/**
- * The downloadable CV. Put the file at public/cv/cv.pdf and build again:
- * next.config.ts notices it. Until then the download says it is coming.
- */
-export const cvFile = {
-  href: env(process.env.NEXT_PUBLIC_CV_FILE),
-  downloadName: "Mohamed-Taoufik-Marsou-CV.pdf",
+/** The CV is sent by hand: every CV button opens WhatsApp with this note written. */
+const CV_NOTE = "Bonjour, j'ai visité votre site web et j'aimerais consulter votre CV. Pourriez-vous me le partager, s'il vous plaît ? Merci !";
+
+export const cvRequest = {
+  note: CV_NOTE,
+  // Without a number, the contact page takes the request instead.
+  href: contactConfig.whatsapp ? `https://wa.me/${contactConfig.whatsapp}?text=${encodeURIComponent(CV_NOTE)}` : "/contact/",
 };
 
 /** One page per topic. */

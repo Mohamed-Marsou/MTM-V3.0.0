@@ -1,6 +1,6 @@
 // Runs before every build. Says what is missing before the site is ready for
 // visitors; a Vercel production build (or `npm run release`) stops on a gap.
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import nextEnv from "@next/env";
@@ -22,7 +22,6 @@ const report = checkLaunch(withContactDetails(process.env, details), {
   samplePosts: fromFiles ? posts.filter((post) => post.sample).length : 0,
   unansweredQuestions: fromFiles ? faq.groups.flatMap((group) => group.questions).filter((item) => !item.answer).length : 0,
   sampleQuotes: fromFiles ? quotes.filter((quote) => quote.sample).length : 0,
-  hasCv: existsSync(join(root, "public", "cv", "cv.pdf")),
 });
 
 const list = (title: string, items: string[]) => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ContactMessage } from "@mtm/shared";
-import { contactConfig, site } from "@/config/site";
+import { contactConfig, cvRequest, site } from "@/config/site";
 import { contactChannels, formatPhone, socialLinks } from "@/lib/contact/channels";
 import { allowSend, MAX_SENDS, MIN_FILL_MS, SEND_WINDOW_MS, tooFast } from "@/lib/contact/guard";
 import { parseSent, rememberSent, SENT_KEY } from "@/lib/contact/sent";
@@ -210,6 +210,13 @@ describe("the owner's details", () => {
     expect(site.location).toBe("Tangier, Morocco");
     expect(formatPhone(contactConfig.whatsapp)).toBe("+212 772 692 178");
     expect(formatPhone("34600111222")).toBe("+34600111222");
+  });
+
+  it("ask for the CV on WhatsApp, in French", () => {
+    const address = new URL(cvRequest.href);
+    expect(address.origin + address.pathname).toBe("https://wa.me/212772692178");
+    expect(address.searchParams.get("text")).toBe(cvRequest.note);
+    expect(cvRequest.note).toMatch(/^Bonjour.*votre CV/);
   });
 
   it("list five profiles, linking only the ones that are set", () => {

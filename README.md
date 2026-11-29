@@ -119,7 +119,7 @@ Your name, job title and site description are in
 | `/blog/<post>/` | One post |
 | `/blog/feed.xml` | RSS feed |
 | `/contact/` | The letter studio, direct channels and both local times |
-| `/cv/` | The CV, to read, print or download |
+| `/cv/` | A short CV to read, with a button that asks for the full one |
 | `/privacy/` | What the site does with information |
 | `/accessibility/` | What visitors can adjust, the known limits and how to report a problem |
 | `/thank-you/` | After a note is sent (hidden from search engines) |
@@ -130,9 +130,9 @@ Your name, job title and site description are in
 
 ## Your CV
 
-Save your CV as `apps/web/public/cv/cv.pdf` (under 2 MB) and build again, or push.
-The footer's CV icon and the button on `/cv/` start downloading it; until then
-both say it is coming. The words on the page come from
+The site offers no CV file. Every CV button (the footer's link and icon, and the
+button on `/cv/`) opens WhatsApp with a request written in French, set in
+`apps/web/src/config/site.ts` (`cvRequest`). The words on `/cv/` come from
 `apps/web/src/content/cv.json` (profile, experience, education, languages; an
 empty list is not shown), the projects and the About page's craft table.
 

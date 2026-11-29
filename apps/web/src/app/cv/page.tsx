@@ -1,9 +1,8 @@
 import Link from "next/link";
-import PrintButton from "@/components/pages/cv/PrintButton";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
-import { contactConfig, cvFile, pages, site } from "@/config/site";
+import { contactConfig, cvRequest, pages, site } from "@/config/site";
 import { crafts, families } from "@/content/about";
 import { contactChannels } from "@/lib/contact/channels";
 import { getCv, getProjects } from "@/lib/content/repository";
@@ -12,7 +11,7 @@ import "@/styles/pages/cv.scss";
 
 export const metadata = pageMetadata({
   title: pages.cv.label,
-  description: `The CV of ${site.fullName}, designer and developer in ${site.location}: profile, selected work and skills, to read, print or download.`,
+  description: `The CV of ${site.fullName}, designer and developer in ${site.location}: profile, selected work and skills, with the full CV on WhatsApp.`,
   path: pages.cv.href,
   image: "cv",
 });
@@ -32,17 +31,12 @@ export default async function CvPage() {
           <h1 className="disp pageTitle fade">
             The short <em>version.</em>
           </h1>
-          <p className="lead fade f2">Who I am, what I&apos;ve built and the tools I use, on one page you can keep.</p>
+          <p className="lead fade f2">Who I am, what I&apos;ve built and the tools I use. Ask me for the full CV.</p>
           <div className="actions fade f3">
-            {cvFile.href ? (
-              <a className="btn" href={cvFile.href} download={cvFile.downloadName} data-magnetic>
-                <Icon name="download" />
-                Download the PDF
-              </a>
-            ) : (
-              <p className="noteTag">The PDF is coming soon</p>
-            )}
-            <PrintButton />
+            <a className="btn" href={cvRequest.href} target="_blank" rel="noopener noreferrer" data-magnetic>
+              <Icon name="chat" />
+              Ask for my CV on WhatsApp
+            </a>
           </div>
         </div>
         {/* A sheet of paper, floating like the letter on the contact page. */}

@@ -1,39 +1,35 @@
-/** The CV page, its download, the home page quotes and the accessibility page. */
+/** The CV page, asking for the CV, the home page quotes and the accessibility page. */
 import { expect, open, test } from "./fixtures";
 
-test("the footer leads to the CV and to the accessibility page", async ({ page }) => {
+test("the footer leads to the accessibility page", async ({ page }) => {
   await open(page, "/blog/");
-  await page.locator("footer").getByRole("link", { name: "CV", exact: true }).click();
-  await expect(page).toHaveURL(/\/cv\/$/);
-  await expect(page.locator("h1")).toContainText("The short");
-  await expect(page.getByRole("heading", { name: "Mohamed Taoufik Marsou" })).toBeVisible();
   await page.locator("footer").getByRole("link", { name: "Accessibility" }).click();
   await expect(page).toHaveURL(/\/accessibility\/$/);
   await expect(page.locator("h1")).toContainText("Made for");
 });
 
-test("the CV downloads once there is a file, and says so until then", async ({ page }) => {
+test("every CV button opens WhatsApp with the request written in French", async ({ page, context }) => {
+  // The chat itself is another company's page, so the test answers in its place.
+  await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>chat</title>" }));
   await open(page, "/cv/");
-  const mark = page.locator("footer .socialItem.cv");
-  if ((await mark.getAttribute("href")) === null) {
-    await expect(mark).toHaveAttribute("aria-disabled", "true");
-    await expect(page.getByText("The PDF is coming soon")).toBeVisible();
-    return;
+  await expect(page.getByRole("heading", { name: "Mohamed Taoufik Marsou" })).toBeVisible();
+  const buttons = [
+    page.locator("main").getByRole("link", { name: "Ask for my CV on WhatsApp" }),
+    page.locator("footer nav").getByRole("link", { name: /^CV/ }),
+    page.locator("footer .socialItem.cv"),
+  ];
+  for (const button of buttons) {
+    await expect(button).not.toHaveAttribute("download", /.*/);
+    const popup = page.waitForEvent("popup");
+    await button.click();
+    const chat = await popup;
+    await chat.waitForURL(/wa\.me/);
+    const address = new URL(chat.url());
+    expect(address.pathname).toBe("/212772692178");
+    expect(address.searchParams.get("text")).toContain("j'aimerais consulter votre CV");
+    await chat.close();
   }
-  await expect(mark).toHaveAttribute("download", /\.pdf$/);
-  const download = page.waitForEvent("download");
-  await mark.click();
-  expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
-  await expect(page.getByRole("link", { name: "Download the PDF" })).toHaveAttribute("download", /\.pdf$/);
-});
-
-test("the CV can be printed from its page", async ({ page }) => {
-  await page.addInitScript(() => {
-    window.print = () => document.documentElement.setAttribute("data-printed", "yes");
-  });
-  await open(page, "/cv/");
-  await page.getByRole("button", { name: "Print this CV" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-printed", "yes");
+  await expect(page).toHaveURL(/\/cv\/$/);
 });
 
 test("the home page shows quotes, each marked as a sample until it is real", async ({ page }) => {

@@ -22,7 +22,7 @@ test("WhatsApp opens a chat with the number in a new tab", async ({ page, contex
   // The chat itself is another company's page, so the test answers in its place.
   await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>chat</title>" }));
   await open(page, "/about/");
-  const link = page.locator("footer .social").getByRole("link", { name: "WhatsApp" });
+  const link = page.locator("footer .social").getByRole("link", { name: "WhatsApp", exact: true });
   await expect(link).toHaveAttribute("rel", /noopener/);
   const popup = page.waitForEvent("popup");
   if (hasTouch) await link.tap();
@@ -39,7 +39,7 @@ test("a profile without an address says it is coming and goes nowhere", async ({
     const button = row.getByRole("button", { name: `${name}, link coming soon` });
     // A profile that has been given an address is a link instead.
     if ((await button.count()) === 0) {
-      await expect(row.getByRole("link", { name })).toHaveAttribute("href", /^https:/);
+      await expect(row.getByRole("link", { name, exact: true })).toHaveAttribute("href", /^https:/);
       continue;
     }
     await expect(button).toHaveAttribute("aria-disabled", "true");

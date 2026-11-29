@@ -3,7 +3,7 @@ import SocialDock from "@/components/layout/SocialDock";
 import DisplaySettings from "@/components/theme/DisplaySettings";
 import Clock from "@/components/ui/Clock";
 import Icon from "@/components/ui/Icon";
-import { contactConfig, navLinks, pages, site } from "@/config/site";
+import { contactConfig, cvRequest, navLinks, pages, site } from "@/config/site";
 import { contactChannels } from "@/lib/contact/channels";
 
 export default function Footer() {
@@ -23,11 +23,14 @@ export default function Footer() {
 
         <nav className="col" aria-label="Footer">
           <span>Explore</span>
-          {[...navLinks, pages.contact, pages.cv].map((link) => (
+          {[...navLinks, pages.contact].map((link) => (
             <Link key={link.href} href={link.href}>
               {link.label}
             </Link>
           ))}
+          <a href={cvRequest.href} target="_blank" rel="noopener noreferrer" aria-label="CV, ask for it on WhatsApp">
+            {pages.cv.label}
+          </a>
         </nav>
 
         <div className="col">

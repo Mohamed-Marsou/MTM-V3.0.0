@@ -84,10 +84,9 @@ describe("going live", () => {
 });
 
 describe("what waits for the owner", () => {
-  it("names placeholder quotes and a missing CV without stopping the build", () => {
-    const report = checkLaunch(ready, { ...content, sampleQuotes: 3, hasCv: false });
+  it("names placeholder quotes without stopping the build", () => {
+    const report = checkLaunch(ready, { ...content, sampleQuotes: 3 });
     expect(report.notes.join(" ")).toContain("3 quotes on the home page are placeholders");
-    expect(report.notes.join(" ")).toContain("cv.pdf");
     expect(mayBuild(ready, report, true)).toBe(true);
   });
 });
