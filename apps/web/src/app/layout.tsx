@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Outfit } from "next/font/google";
+import { Figtree, Outfit, Rubik_Glitch } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
@@ -24,6 +24,7 @@ import { BROWSER_COLORS, themeScript } from "@/lib/theme";
 import "@/styles/globals.scss";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
+const glitch = Rubik_Glitch({ subsets: ["latin"], weight: "400", variable: "--font-glitch", display: "swap" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 
 const indexable = isIndexable({ VERCEL_ENV: process.env.VERCEL_ENV, NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL });
@@ -78,7 +79,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       dir="ltr"
       data-theme="dark"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${figtree.variable}`}
+      className={`${outfit.variable} ${figtree.variable} ${glitch.variable}`}
       suppressHydrationWarning
     >
       <head>

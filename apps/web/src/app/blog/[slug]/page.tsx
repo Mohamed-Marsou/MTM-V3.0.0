@@ -1,3 +1,4 @@
+import Mtm from "@/components/ui/Mtm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -86,7 +87,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <div className="arAuthor panel">
                 <EclipseMark className="arMark" />
                 <div>
-                  <b className="disp">Written by MTM</b>
+                  <b className="disp">Written by <Mtm /></b>
                   <span>Design and code, from Morocco.</span>
                 </div>
                 <div className="arAuthorBtns">

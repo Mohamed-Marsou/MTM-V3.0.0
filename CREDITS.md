@@ -46,6 +46,8 @@ Instrument Sans and DM Mono (all SIL Open Font License), served by the site itse
 
 ## Typefaces
 
+The letters MTM are set in Rubik Glitch (SIL Open Font License), served by the site itself.
+
 | Typeface | Used for | Licence |
 | --- | --- | --- |
 | Outfit | Headlines | SIL Open Font License 1.1, from Google Fonts |

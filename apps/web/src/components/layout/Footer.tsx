@@ -1,3 +1,4 @@
+import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import SocialDock from "@/components/layout/SocialDock";
 import DisplaySettings from "@/components/theme/DisplaySettings";
@@ -74,7 +75,7 @@ export default function Footer() {
 
       <div className="footBase wrap">
         <span>
-          © {new Date().getFullYear()} {site.name}. The work is the portrait.
+          © {new Date().getFullYear()} <Mtm />. The work is the portrait.
         </span>
         <span>
           <Clock /> in {site.location}

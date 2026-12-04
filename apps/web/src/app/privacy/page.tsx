@@ -1,3 +1,4 @@
+import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import JsonLd from "@/components/ui/JsonLd";
 import { contactConfig, features, pages, site } from "@/config/site";
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
           Your words stay <em>yours.</em>
         </h1>
         <p className="lead fade f2">
-          This is the personal site of {site.fullName} ({site.name}), based in {site.location}. Here is everything it does with
+          This is the personal site of {site.fullName} (<Mtm />), based in {site.location}. Here is everything it does with
           your information.
         </p>
         <p className="policyDate">

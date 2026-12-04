@@ -1,3 +1,4 @@
+import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import { DayDial, DayStatus } from "@/components/pages/about/MoroccoDay";
 import CraftTable from "@/components/pages/about/CraftTable";
@@ -30,7 +31,7 @@ export default function AboutPage() {
             Pretty is the start. <em>I&nbsp;build what&apos;s underneath.</em>
           </h1>
           <p className="lead fade f2">
-            I&apos;m MTM, the person behind Altio. I design your screens, then make sure people can find them, use them on any phone,
+            I&apos;m <Mtm />, the person behind Altio. I design your screens, then make sure people can find them, use them on any phone,
             manage them and trust them.
           </p>
           <div className="actions fade f3">

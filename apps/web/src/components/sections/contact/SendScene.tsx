@@ -1,5 +1,6 @@
 "use client";
 
+import Mtm from "@/components/ui/Mtm";
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import Logo from "@/components/ui/Logo";
@@ -78,7 +79,7 @@ export default function SendScene({ stage, name }: { stage: SendStage; name: str
         <div className="envIn">
           <span className="envBack" />
           <span className="envPaper">
-            <b>To: MTM</b>
+            <b>To: <Mtm /></b>
             <i />
             <i />
             <i />

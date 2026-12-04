@@ -84,7 +84,7 @@ export default function Brand({ onClick }: { onClick: () => void }) {
         <Logo ref={mark} />
       </span>
       <span className="brandReveal" aria-hidden="true">
-        <span className="brandName">{site.name}</span>
+        <span className="brandName mtm">{site.name}</span>
       </span>
     </Link>
   );

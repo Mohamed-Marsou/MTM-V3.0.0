@@ -1,5 +1,6 @@
 "use client";
 
+import Mtm from "@/components/ui/Mtm";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
@@ -152,7 +153,7 @@ export default function ChatHelper({ greeting, intro, person, answers }: ChatHel
             </span>
             <div>
               <p className="disp" id="chat-title">
-                {site.name} helper
+                <Mtm /> helper
               </p>
               <small>Automatic replies</small>
             </div>

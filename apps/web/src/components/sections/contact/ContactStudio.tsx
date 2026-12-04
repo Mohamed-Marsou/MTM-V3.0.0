@@ -1,5 +1,6 @@
 "use client";
 
+import Mtm from "@/components/ui/Mtm";
 import {
   CONTACT_LIMITS,
   CONTACT_NEEDS,
@@ -337,7 +338,7 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
           <div className={`letter${variant === "page" && ready ? " sealed" : ""}`}>
             <div className="letterHead">
               <span>
-                To: MTM
+                To: <Mtm />
                 <br />
                 From: {variant === "page" && fields.name.trim() ? fields.name.trim() : "your idea"}
               </span>
@@ -346,7 +347,7 @@ export default function ContactStudio({ className, variant = "home" }: { classNa
               </span>
             </div>
             <p className="body2">
-              Hi MTM, I&apos;m <span className="blank">{fields.name.trim() || "your name"}</span>. I&apos;d like help with{" "}
+              Hi <Mtm />, I&apos;m <span className="blank">{fields.name.trim() || "your name"}</span>. I&apos;d like help with{" "}
               <span className="blank">{describeNeeds(needs)}</span>. Timing: <span className="blank">{describeTiming(timing)}</span>. {fields.note}
             </p>
             <span className="sign">Talk soon.</span>

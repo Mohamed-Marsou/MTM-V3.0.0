@@ -1,3 +1,4 @@
+import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import Stars from "@/components/ui/Stars";
@@ -18,7 +19,11 @@ export default function Hero() {
       <Stars count={70} />
 
       <div className="heroText">
-        <p className="kicker fade f1">MTM · Designer and developer · Behind Altio</p>
+        <p className="kicker fade f1">
+          <span>
+            <Mtm /> · Designer and developer · Behind Altio
+          </span>
+        </p>
         <h1 className="disp title">
           <span className="line">
             <Word delay={1}>The</Word> <Word delay={2}>work</Word>{" "}

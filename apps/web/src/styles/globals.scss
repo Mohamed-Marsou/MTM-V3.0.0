@@ -19,3 +19,6 @@
 // Last, so they win: high contrast, more contrast and paper.
 @use "sections/contrast";
 @use "sections/print";
+
+// The wordmark: the letters MTM, and only they, are set in the glitch face.
+.mtm { font-family: var(--font-glitch), var(--display), sans-serif; font-weight: 400; font-style: normal; font-synthesis: none; }
