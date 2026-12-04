@@ -1,0 +1,1427 @@
+Altio
+Altio
+Altio
+
+Website · live
+Site web · en ligne
+موقع · منشور
+
+A website created by me, with a content dashboard, search-ready pages and forms with WhatsApp and email fallback.
+Un site créé par moi, avec un tableau de contenu, des pages prêtes pour la recherche et des formulaires avec WhatsApp et e-mail en secours.
+موقع من إنشائي، بلوحة لإدارة المحتوى وصفحات جاهزة للبحث ونماذج مع WhatsApp والبريد كبديل.
+
+A website with a content dashboard, search-ready pages and contact fallbacks.
+Un site avec tableau de contenu, pages prêtes pour la recherche et contacts de secours.
+موقع بلوحة محتوى وصفحات جاهزة للبحث وطرق تواصل بديلة.
+
+Latest
+Récent
+الأحدث
+
+Client project · beauty e-commerce
+Projet client · beauté en ligne
+مشروع لعميل · متجر تجميل
+
+An argan beauty store, redesigned from the ground up, then hosted and maintained, with a big jump in search visibility in the UAE.
+Une boutique de beauté à l’argan, repensée de fond en comble puis hébergée et maintenue, avec un bond de visibilité aux Émirats.
+متجر تجميل بالأركان أُعيد تصميمه من الأساس ثم استُضيف وصِين، مع قفزة كبيرة في ظهوره في البحث بالإمارات.
+
+Client work
+Projet client
+عمل لعميل
+
+Beauty store redesign, hosting, maintenance and SEO for the UAE.
+Refonte d’une boutique beauté, hébergement, maintenance et référencement aux Émirats.
+إعادة تصميم متجر تجميل واستضافته وصيانته وتحسين ظهوره في الإمارات.
+
+Online store
+Boutique en ligne
+متجر إلكتروني
+
+Template · fictional brand · live demo
+Modèle · marque fictive · démo en ligne
+قالب · علامة خيالية · عرض حي
+
+Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.
+Réservation de places dans un bus scolaire aménagé au Maroc, avec options temporaires, boutique photo à aperçus filigranés et tableau de bord.
+حجز مقاعد في حافلة مدرسية معدّلة بالمغرب، مع حجز مؤقت ومتجر صور بمعاينات موسومة ولوحة تحكم للمالك.
+
+Booking
+Réservation
+الحجز
+
+Seat booking, timed holds, a photo shop and an owner dashboard.
+Réservation de places, options temporaires, boutique photo et tableau de bord.
+حجز مقاعد وحجز مؤقت ومتجر صور ولوحة تحكم.
+
+Booking website
+Site de réservation
+موقع حجز
+
+Café template · live demo
+Modèle de café · démo en ligne
+قالب مقهى · عرض حي
+
+A café site that runs the café too: menu, ordering, a live order board, table bookings and QR tables.
+Un site de café qui fait aussi tourner le café : carte, commande, tableau en direct, réservation de table et QR en salle.
+موقع مقهى يدير المقهى أيضًا: قائمة وطلب ولوحة طلبات مباشرة وحجز طاولات ورموز QR.
+
+Live orders
+Commandes en direct
+طلبات مباشرة
+
+Admin
+Administration
+الإدارة
+
+Café site with ordering, a live order board, table bookings and QR tables.
+Site de café avec commande, tableau en direct, réservation et QR en salle.
+موقع مقهى بالطلب ولوحة مباشرة وحجز الطاولات ورموز QR.
+
+Ordering website
+Site de commande
+موقع طلبات
+
+Ibn Battouta School
+École Ibn Battouta
+مدرسة ابن بطوطة
+
+Ibn Battouta
+Ibn Battouta
+ابن بطوطة
+
+Template · fictional school · live demo
+Modèle · école fictive · démo en ligne
+قالب · مدرسة خيالية · عرض حي
+
+A website for a private school in Tangier, in French first, made to turn a parent's visit into an enquiry.
+Le site d’une école privée à Tanger, en français d’abord, pensé pour transformer la visite d’un parent en demande d’information.
+موقع لمدرسة خاصة بطنجة، بالفرنسية أولًا، غايته أن تتحول زيارة ولي الأمر إلى طلب استفسار.
+
+School
+École
+مدرسة
+
+Admissions
+Inscriptions
+التسجيل
+
+A school website with programmes, admissions and contact.
+Un site d’école avec programmes, inscriptions et contact.
+موقع مدرسة بالبرامج والتسجيل والتواصل.
+
+Habit tracker
+Suivi d’habitudes
+متتبع العادات
+
+Mobile app · planning
+Application mobile · en préparation
+تطبيق هاتف · قيد التخطيط
+
+Consistency over motivation. A habit app that looks at months and years, welcomes you back after a rough patch and never guilts you.
+La régularité avant la motivation. Une application qui regarde les mois et les années, vous accueille après un passage difficile et ne culpabilise jamais.
+الاستمرار قبل الحماس. تطبيق ينظر إلى الأشهر والسنوات، ويرحب بعودتك بعد فترة صعبة، ولا يُشعرك بالذنب أبدًا.
+
+A habit app focused on long-term consistency, with no guilt.
+Une application axée sur la régularité durable, sans culpabilité.
+تطبيق عادات يركز على الاستمرار الطويل دون تأنيب.
+
+Incoming
+Bientôt
+قادم
+
+Shops
+Boutiques
+المتاجر
+
+Apps
+Applications
+التطبيقات
+
+Project file
+Dossier du projet
+ملف المشروع
+
+The ask
+La demande
+المطلوب
+
+How it works
+Fonctionnement
+كيف يعمل
+
+Under the surface
+Sous la surface
+ما تحت السطح
+
+The pages
+Les pages
+الصفحات
+
+Today
+Aujourd’hui
+اليوم
+
+Keep going
+Continuer
+تابع
+
+The Altio home page: A website that works as hard as you do
+La page d’accueil d’Altio
+الصفحة الرئيسية لموقع Altio
+
+Altio,
+Altio,
+Altio،
+
+a website I created.
+un site que j’ai créé.
+موقع أنشأته.
+
+A website I designed and built: custom pages, project showcases and a content dashboard, in three languages.
+Un site que j’ai conçu et développé : pages sur mesure, vitrines de projets et tableau de contenu, en trois langues.
+موقع صممته وبنيته: صفحات مخصصة وعرض للمشاريع ولوحة محتوى، بثلاث لغات.
+
+Website
+Site web
+موقع
+
+Three languages
+Trois langues
+ثلاث لغات
+
+Dashboard
+Tableau de bord
+لوحة تحكم
+
+Role
+Rôle
+الدور
+
+Design and development
+Design et développement
+التصميم والتطوير
+
+Status
+Statut
+الحالة
+
+Live
+En ligne
+منشور
+
+Languages
+Langues
+اللغات
+
+English, French, Arabic
+Anglais, français, arabe
+الإنجليزية والفرنسية والعربية
+
+The live home page
+La page d’accueil en ligne
+الصفحة الرئيسية المنشورة
+
+Clear on every
+Clair sur tous
+واضح على كل
+
+screen.
+les écrans.
+شاشة.
+
+The goal was a site that says plainly what it offers, shows real projects and makes getting in touch easy.
+Le but : un site qui dit clairement ce qu’il propose, montre de vrais projets et rend le contact facile.
+الهدف موقع يقول بوضوح ما يقدمه، ويعرض مشاريع حقيقية، ويسهّل التواصل.
+
+Clear pages
+Pages claires
+صفحات واضحة
+
+Contact one tap away
+Contact en un geste
+التواصل بلمسة
+
+Real projects to open
+De vrais projets à ouvrir
+مشاريع حقيقية
+
+Content you can edit
+Contenu modifiable
+محتوى قابل للتعديل
+
+Three things it
+Trois choses
+ثلاثة أمور
+
+gets right.
+bien faites.
+يتقنها.
+
+What a visitor meets, in order.
+Ce que le visiteur découvre, dans l’ordre.
+ما يصادفه الزائر بالترتيب.
+
+Easy to read
+Facile à lire
+سهل القراءة
+
+Each page has one job, with short words and a clear next step.
+Chaque page a un seul rôle, des mots courts et une étape suivante claire.
+لكل صفحة مهمة واحدة، بكلمات قصيرة وخطوة تالية واضحة.
+
+Projects that open
+Des projets qui s’ouvrent
+مشاريع تُفتح
+
+Each project has its own page, from the problem found to what changed, with a link to the live site.
+Chaque projet a sa page, du problème constaté aux changements, avec un lien vers le site.
+لكل مشروع صفحته، من المشكلة إلى ما تغيّر، مع رابط للموقع.
+
+The Altio case study page for halfway coffee
+La page d’étude de cas halfway sur Altio
+صفحة دراسة حالة halfway على Altio
+
+At home on a phone
+À l’aise sur téléphone
+مريح على الهاتف
+
+The offer, the services and the work read comfortably on a small screen.
+L’offre, les services et les projets se lisent confortablement sur petit écran.
+العرض والخدمات والأعمال تُقرأ براحة على شاشة صغيرة.
+
+Three phones showing the Altio home, services and work pages
+Trois téléphones montrant l’accueil, les services et les projets d’Altio
+ثلاثة هواتف تعرض صفحات Altio الرئيسية والخدمات والأعمال
+
+Made to be
+Fait pour être
+صُنع ليُعثر
+
+found and used.
+trouvé et utilisé.
+عليه ويُستعمل.
+
+The parts that keep it working.
+Ce qui le fait tourner.
+الأجزاء التي تبقيه يعمل.
+
+Search basics
+Bases du référencement
+أساسيات البحث
+
+Page titles, sitemap and structured pages.
+Titres, plan du site et pages structurées.
+عناوين الصفحات وخريطة الموقع وصفحات منظمة.
+
+English, French and a right-to-left Arabic.
+Anglais, français et un arabe de droite à gauche.
+الإنجليزية والفرنسية وعربية من اليمين إلى اليسار.
+
+Tested
+Testé
+مُختبَر
+
+Unit and browser tests on what must not break.
+Des tests automatiques sur ce qui ne doit pas casser.
+اختبارات آلية لما يجب ألا يتعطل.
+
+Around
+Autour
+جولة في
+
+the site.
+du site.
+الموقع.
+
+Screenshots of the live site
+Captures du site en ligne
+لقطات من الموقع المنشور
+
+The Altio home page
+L’accueil d’Altio
+الصفحة الرئيسية لـ Altio
+
+Services
+Services
+الخدمات
+
+The Altio services page
+La page services d’Altio
+صفحة خدمات Altio
+
+The Altio work page: Real projects, built to be used
+La page projets d’Altio
+صفحة أعمال Altio
+
+A project
+Un projet
+مشروع
+
+The halfway case study on Altio
+L’étude de cas halfway sur Altio
+دراسة حالة halfway على Altio
+
+On phones
+Sur téléphones
+على الهواتف
+
+Altio on three phones
+Altio sur trois téléphones
+Altio على ثلاثة هواتف
+
+Open for business.
+En activité.
+يستقبل العمل.
+
+As of December 2026.
+À la date de décembre 2026.
+حتى دجنبر 2026.
+
+Public site live
+Site public en ligne
+الموقع العام منشور
+
+Project pages with live links
+Pages projets avec liens
+صفحات المشاريع بروابط مباشرة
+
+Halfway, order ahead
+Halfway, commander à l’avance
+Halfway، اطلب مسبقًا
+
+Client journal
+Journal client
+دفتر العميل
+
+The commission
+La commande
+التكليف
+
+What changed
+Ce qui a changé
+ما الذي تغير
+
+The result
+Le résultat
+النتيجة
+
+The collection
+La collection
+المجموعة
+
+Then and now
+Avant et maintenant
+بين الأمس واليوم
+
+Next story
+Récit suivant
+القصة التالية
+
+Deverda, rebuilt
+Deverda, reconstruite
+Deverda، بُنيت من جديد
+
+to be found.
+pour être trouvée.
+ليُعثر عليها.
+
+An argan oil beauty store, redesigned from end to end, then hosted and maintained, with a big jump in search visibility in the UAE.
+Une boutique de beauté à l’huile d’argan, refaite de bout en bout, puis hébergée et maintenue, avec un bond de visibilité aux Émirats.
+متجر تجميل بزيت الأركان أُعيد تصميمه بالكامل ثم استُضيف وصِين، مع قفزة كبيرة في ظهوره في البحث بالإمارات.
+
+E-commerce
+Commerce en ligne
+تجارة إلكترونية
+
+Redesign
+Refonte
+إعادة تصميم
+
+Hosting
+Hébergement
+استضافة
+
+Redesign, hosting and maintenance
+Refonte, hébergement et maintenance
+إعادة التصميم والاستضافة والصيانة
+
+Market
+Marché
+السوق
+
+United Arab Emirates
+Émirats arabes unis
+الإمارات العربية المتحدة
+
+Earlier client work
+Ancien projet client
+عمل سابق لعميل
+
+Illustration of the store
+Illustration de la boutique
+رسم للمتجر
+
+A whole store,
+Toute une boutique,
+متجر كامل
+
+made new.
+remise à neuf.
+بحلّة جديدة.
+
+Working with the client, the entire website design was remade, and the store was then kept hosted and maintained.
+Avec le client, tout le design du site a été refait, puis la boutique a été hébergée et maintenue.
+بالعمل مع العميل أُعيد تصميم الموقع بالكامل، ثم تولّيت استضافة المتجر وصيانته.
+
+Entire design remade
+Design entièrement refait
+تصميم جديد بالكامل
+
+Hosting looked after
+Hébergement pris en charge
+الاستضافة مُتكفَّل بها
+
+Ongoing maintenance
+Maintenance continue
+صيانة مستمرة
+
+Search work for the UAE
+Référencement pour les Émirats
+تحسين الظهور في الإمارات
+
+What changed,
+Ce qui a changé,
+ما تغيّر،
+
+and what it did.
+et ses effets.
+وما أثمره.
+
+The store as shoppers saw it, on the screens they used.
+La boutique telle que les clients la voyaient, sur leurs écrans.
+المتجر كما رآه المتسوقون على شاشاتهم.
+
+A new face on every page
+Un nouveau visage sur chaque page
+وجه جديد لكل صفحة
+
+The home, product and brand story pages were designed again, with the products given room to shine.
+L’accueil, les produits et l’histoire de la marque ont été redessinés, en laissant les produits briller.
+أُعيد تصميم الرئيسية وصفحات المنتجات وقصة العلامة، مع منح المنتجات مساحة لتتألق.
+
+The new Deverda home page on a tablet, with argan products in a row
+Le nouvel accueil Deverda sur tablette, avec des produits à l’argan alignés
+الصفحة الرئيسية الجديدة لـ Deverda على لوحي مع منتجات الأركان مصطفة
+
+Comfortable on a phone
+Confortable sur téléphone
+مريح على الهاتف
+
+The same store, easy to browse and buy from on a small screen.
+La même boutique, facile à parcourir et à utiliser sur petit écran.
+المتجر نفسه، سهل التصفح والشراء على شاشة صغيرة.
+
+Three phones showing the Deverda home page and product collection
+Trois téléphones montrant l’accueil et la collection Deverda
+ثلاثة هواتف تعرض رئيسية Deverda ومجموعة المنتجات
+
+Found in the Emirates
+Trouvée aux Émirats
+حاضر في الإمارات
+
+Search visibility in the UAE jumped. That brought more sales and carried the brand further.
+La visibilité aux Émirats a bondi, apportant plus de ventes et portant la marque plus loin.
+قفز ظهور المتجر في البحث بالإمارات، فزادت المبيعات واتسع انتشار العلامة.
+
+A hand holding a phone with the Deverda store open at deverda.com
+Une main tenant un téléphone ouvert sur deverda.com
+يد تمسك هاتفًا مفتوحًا على متجر deverda.com
+
+Looked after
+Entretenue
+تحت الرعاية
+
+Hosting and maintenance were handled, so the client could get on with the business.
+Hébergement et maintenance assurés, pour que le client se consacre à son activité.
+تولّيت الاستضافة والصيانة ليتفرغ العميل لنشاطه.
+
+Hands typing on a laptop that shows the Deverda home page in a café
+Des mains sur un ordinateur affichant l’accueil Deverda dans un café
+يدان تكتبان على حاسوب يعرض رئيسية Deverda في مقهى
+
+What it
+Ce que cela a
+ما الذي
+
+brought.
+apporté.
+جلبه.
+
+What the work did for the business.
+Ce que le travail a apporté à l’activité.
+ما قدمه العمل للنشاط.
+
+Search visibility
+Visibilité
+الظهور في البحث
+
+A massive jump in search results in the UAE.
+Un bond massif dans les résultats de recherche aux Émirats.
+قفزة هائلة في نتائج البحث بالإمارات.
+
+Sales
+Ventes
+المبيعات
+
+The wider reach led to a boost in sales.
+Cette portée élargie a fait progresser les ventes.
+أدى الانتشار الأوسع إلى زيادة المبيعات.
+
+Brand reach
+Portée de la marque
+انتشار العلامة
+
+The name travelled further as more people found it.
+Le nom a voyagé plus loin à mesure que plus de gens le découvraient.
+وصل الاسم أبعد مع تزايد من يكتشفونه.
+
+The store,
+La boutique,
+المتجر
+
+screen by screen.
+écran par écran.
+شاشة بشاشة.
+
+Pictures of the redesigned store
+Images de la boutique refaite
+صور المتجر بعد إعادة تصميمه
+
+Every screen
+Tous les écrans
+كل الشاشات
+
+The Deverda store on a desktop, a laptop, a tablet and a phone
+La boutique Deverda sur ordinateur, portable, tablette et téléphone
+متجر Deverda على حاسوب مكتبي ومحمول ولوحي وهاتف
+
+The Deverda home page on a desktop screen
+L’accueil Deverda sur grand écran
+رئيسية Deverda على شاشة حاسوب
+
+About the brand
+La marque
+عن العلامة
+
+The Deverda about page on a laptop, beside the full page
+La page « à propos » de Deverda sur portable, à côté de la page entière
+صفحة التعريف على حاسوب محمول بجانب الصفحة كاملة
+
+The argan story
+L’histoire de l’argan
+قصة الأركان
+
+The Golden Argan story page on a laptop, beside a full product page
+La page Golden Argan sur portable, à côté d’une page produit
+صفحة قصة Golden Argan على حاسوب بجانب صفحة منتج
+
+Product page
+Page produit
+صفحة المنتج
+
+A Deverda product page on a tablet, beside the full page
+Une page produit sur tablette, à côté de la page entière
+صفحة منتج على لوحي بجانب الصفحة كاملة
+
+Phone and tablet
+Téléphone et tablette
+الهاتف واللوحي
+
+The Deverda home page on a phone and a tablet
+L’accueil Deverda sur téléphone et tablette
+رئيسية Deverda على هاتف ولوحي
+
+The brand
+La marque
+العلامة
+
+The Deverda wordmark, unearthing the secrets of beauty, beside two bottles and a serum
+Le logotype Deverda à côté de deux flacons et d’un sérum
+شعار Deverda النصي بجانب قارورتين وسيروم
+
+The symbol
+Le symbole
+الرمز
+
+The Deverda symbol, a golden sprig on a dark ground
+Le symbole Deverda, un brin doré sur fond sombre
+رمز Deverda: غصن ذهبي على خلفية داكنة
+
+Earlier client work.
+Ancien projet client.
+عمل سابق لعميل.
+
+A store that was redesigned and cared for. The pictures show it as it was then.
+Une boutique refaite et entretenue. Les images la montrent telle qu’elle était alors.
+متجر أُعيد تصميمه ورعايته. الصور تعرضه كما كان حينها.
+
+Website redesigned
+Site refait
+أُعيد تصميم الموقع
+
+Maintenance
+Maintenance
+الصيانة
+
+Theo Hartley Bus Tours
+Theo Hartley Bus Tours
+Theo Hartley Bus Tours
+
+Field atlas
+Atlas de terrain
+أطلس ميداني
+
+The route
+L’itinéraire
+المسار
+
+Logbook
+Carnet de bord
+سجل الرحلة
+
+Under the bonnet
+Sous le capot
+تحت الغطاء
+
+Plates
+Planches
+اللوحات
+
+Where the bus is
+Où en est le bus
+أين وصلت الحافلة
+
+Next journey
+Voyage suivant
+الرحلة التالية
+
+Theo Hartley
+Theo Hartley
+Theo Hartley
+
+Bus Tours.
+Bus Tours.
+Bus Tours.
+
+Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and a dashboard for the owner.
+Réservation de places dans un bus scolaire aménagé au Maroc, avec options temporaires, boutique photo filigranée et tableau de bord.
+حجز مقاعد في حافلة مدرسية معدّلة بالمغرب، مع حجز مؤقت ومتجر صور بعلامة مائية ولوحة تحكم للمالك.
+
+Booking engine
+Moteur de réservation
+نظام حجز
+
+Secure sign-in
+Connexion sûre
+دخول آمن
+
+Design, front end and back end
+Design, interface et serveur
+التصميم والواجهة والخادم
+
+Template, live demo
+Modèle, démo en ligne
+قالب، عرض حي
+
+Fictional, made for the template
+Fictive, créée pour le modèle
+خيالية، أُنشئت للقالب
+
+Illustrations of the booking site
+Illustrations du site de réservation
+رسوم لموقع الحجز
+
+A small tour with
+Un petit circuit de
+رحلة صغيرة
+
+twelve seats.
+douze places.
+باثني عشر مقعدًا.
+
+The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.
+Le modèle suit un hôte fictif qui parcourt chaque mois le Maroc dans un bus scolaire américain aménagé. Les voyageurs réservent l’une des douze places ou suivent avec leur véhicule, puis paient par virement.
+يتتبع القالب مضيفًا خياليًا ينظم رحلات شهرية عبر المغرب بحافلة مدرسية أمريكية معدّلة. يحجز المسافرون أحد اثني عشر مقعدًا أو ينضمون بسياراتهم، ثم يدفعون بتحويل بنكي.
+
+Fair seat holds
+Options équitables
+حجز مؤقت عادل
+
+Booking limits
+Limites de réservation
+حدود الحجز
+
+Private photo originals
+Originaux privés
+الصور الأصلية خاصة
+
+One owner dashboard
+Un tableau de bord unique
+لوحة تحكم واحدة للمالك
+
+Four things it
+Quatre points à
+أربعة أمور
+
+had to get right.
+réussir absolument.
+كان يجب إتقانها.
+
+Each demo below works. Try them.
+Chaque démo ci-dessous fonctionne. Essayez-les.
+كل تجربة أدناه تعمل. جرّبها.
+
+Hold a seat, then pay
+Réserver, puis payer
+احجز المقعد ثم ادفع
+
+A chosen seat is held for 48 hours while the bank transfer arrives. If two people reach for the last seat at the same moment, only one gets it.
+La place choisie est gardée 48 heures, le temps du virement. Si deux personnes visent la dernière au même instant, une seule l’obtient.
+يُحفظ المقعد المختار 48 ساعة ريثما يصل التحويل. وإذا طلب شخصان المقعد الأخير في اللحظة نفسها، حصل عليه واحد فقط.
+
+Room for everyone
+De la place pour tous
+مكان للجميع
+
+Nobody can fill the bus on their own. A traveller can keep three active bookings, and after three journeys in a row booking takes a three-month break.
+Personne ne peut remplir le bus à lui seul. Un voyageur garde trois réservations actives au plus, et après trois voyages de suite, une pause de trois mois s’applique.
+لا يمكن لأحد أن يملأ الحافلة وحده. للمسافر ثلاثة حجوزات نشطة على الأكثر، وبعد ثلاث رحلات متتالية يتوقف الحجز ثلاثة أشهر.
+
+Previews out, originals in
+Aperçus visibles, originaux protégés
+المعاينة للعموم والأصل محفوظ
+
+Every uploaded photo gets a watermarked preview automatically. The original stays private and travels only through a signed download link.
+Chaque photo reçoit automatiquement un aperçu filigrané. L’original reste privé et ne passe que par un lien de téléchargement signé.
+تحصل كل صورة تلقائيًا على معاينة بعلامة مائية، ويبقى الأصل خاصًا ولا يُرسل إلا عبر رابط تحميل موقّع.
+
+The owner's desk
+Le bureau du propriétaire
+مكتب المالك
+
+One dashboard for journeys, bookings and the photo shop. When a transfer arrives, the owner marks it paid and the seat is confirmed.
+Un seul tableau pour les voyages, les réservations et la boutique photo. À l’arrivée du virement, le propriétaire valide et la place est confirmée.
+لوحة واحدة للرحلات والحجوزات ومتجر الصور. عند وصول التحويل يؤشر المالك على الدفع فيتأكد المقعد.
+
+Built to
+Conçu pour
+مبني
+
+hold up.
+tenir bon.
+ليصمد.
+
+The part a visitor never sees, and the part that matters when real money is involved.
+La partie invisible, celle qui compte quand de l’argent est en jeu.
+الجزء الذي لا يراه الزائر، وهو المهم حين يتعلق الأمر بمال حقيقي.
+
+automated checks on the back end, including the last-seat race and the watermark rules
+vérifications automatiques côté serveur, dont la course à la dernière place et les règles de filigrane
+فحصًا آليًا في الخادم، منها التنافس على المقعد الأخير وقواعد العلامة المائية
+
+checks in a real browser: booking flows, phones, search basics and accessibility
+vérifications dans un vrai navigateur : réservation, mobiles, référencement et accessibilité
+فحصًا في متصفح حقيقي: مسارات الحجز والهواتف وأساسيات البحث وإمكانية الوصول
+
+Accounts, owner roles and two-step codes.
+Comptes, rôles et codes à deux étapes.
+حسابات وأدوار ورموز تحقق بخطوتين.
+
+Works on phones
+Fonctionne sur mobile
+يعمل على الهواتف
+
+Seat picking and checkout sized for thumbs.
+Choix de place et paiement à la taille du pouce.
+اختيار المقعد والدفع بحجم يناسب الإبهام.
+
+Page titles, sitemap and clean structure.
+Titres, plan du site et structure propre.
+عناوين الصفحات وخريطة الموقع وبنية نظيفة.
+
+Plates from
+Planches de
+لوحات من
+
+the road.
+la route.
+الطريق.
+
+Screenshots of the live demo
+Captures de la démo
+لقطات من العرض الحي
+
+The Theo Hartley home page: The long way round Morocco
+La page d’accueil de Theo Hartley
+الصفحة الرئيسية لـ Theo Hartley
+
+Journeys
+Voyages
+الرحلات
+
+The list of open journeys
+La liste des voyages ouverts
+قائمة الرحلات المتاحة
+
+A journey
+Un voyage
+رحلة
+
+The Tangier to Merzouga journey with seat booking
+Le voyage Tanger–Merzouga avec réservation
+رحلة طنجة إلى مرزوكة مع حجز المقاعد
+
+The bus
+Le bus
+الحافلة
+
+The page about the rebuilt school bus
+La page du bus scolaire reconstruit
+صفحة الحافلة المدرسية المعاد بناؤها
+
+Prints
+Tirages
+المطبوعات
+
+The photo shop selling prints and files
+La boutique de tirages et de fichiers
+متجر بيع المطبوعات والملفات
+
+Gallery
+Galerie
+المعرض
+
+The gallery of photographs from the road
+La galerie de photos de la route
+معرض صور الطريق
+
+Theo Hartley on three phones
+Theo Hartley sur trois téléphones
+Theo Hartley على ثلاثة هواتف
+
+Still on the bench.
+Encore sur l’établi.
+ما زال قيد العمل.
+
+As of December 2026. The brand is fictional and the page changes as the work lands.
+En décembre 2026. La marque est fictive et la page évolue avec le travail.
+حتى دجنبر 2026. العلامة خيالية، والصفحة تتغير مع تقدم العمل.
+
+Public demo live
+Démo publique en ligne
+العرض العام منشور
+
+Front end finished
+Interface terminée
+الواجهة مكتملة
+
+Back end built and tested
+Serveur construit et testé
+الخادم مبني ومختبَر
+
+Connect the site to the new back end
+Relier le site au nouveau serveur
+ربط الموقع بالخادم الجديد
+
+Card payments (bank transfer for now)
+Paiement par carte (virement pour l’instant)
+الدفع بالبطاقة (التحويل البنكي حاليًا)
+
+Final checks on the live database and real devices
+Derniers contrôles sur la base réelle et de vrais appareils
+الفحوص النهائية على قاعدة البيانات وأجهزة حقيقية
+
+Halfway, a café that runs itself
+Halfway, un café qui tourne tout seul
+Halfway، مقهى يدير نفسه
+
+From the counter
+Depuis le comptoir
+من خلف المنضدة
+
+The rush
+Le coup de feu
+وقت الذروة
+
+What's on
+Au programme
+ما يُقدَّم
+
+Behind the bar
+Derrière le bar
+خلف البار
+
+The menu of screens
+La carte des écrans
+قائمة الشاشات
+
+Where the cup is
+Où en est la tasse
+أين وصل الفنجان
+
+Next order
+Commande suivante
+الطلب التالي
+
+The halfway home page: Order ahead, pick up in 8 minutes, beside a cup of latte art
+L’accueil halfway : commander à l’avance, retirer en 8 minutes
+رئيسية halfway: اطلب مسبقًا واستلم في 8 دقائق، بجانب فنجان لاتيه مزيّن
+
+Halfway,
+Halfway,
+Halfway،
+
+pick up in 8 minutes.
+retrait en 8 minutes.
+استلم في 8 دقائق.
+
+A specialty coffee and sandwich bar in Tangier where guests order from their phone, pay at pickup and walk in to find it ready.
+Un bar à cafés de spécialité et sandwichs à Tanger : on commande depuis son téléphone, on paie au retrait et tout est prêt.
+مقهى للقهوة المختصة والسندويشات في طنجة: يطلب الزبون من هاتفه ويدفع عند الاستلام ويجد طلبه جاهزًا.
+
+Online ordering
+Commande en ligne
+الطلب عبر الإنترنت
+
+Table QR
+QR sur table
+رمز QR للطاولة
+
+Loyalty club
+Club fidélité
+نادي الأوفياء
+
+Live demo
+Démo en ligne
+عرض حي
+
+Café template, demo content
+Modèle de café, contenu de démo
+قالب مقهى بمحتوى تجريبي
+
+The live demo
+La démo en ligne
+العرض الحي
+
+A good bar,
+Un bon bar,
+مقهى جيد،
+
+no queue.
+sans file.
+بلا طوابير.
+
+Guests want their coffee fast and the team wants to stay at the machine. The site takes the order before the guest reaches the door, with no app to install.
+Les clients veulent leur café vite et l’équipe veut rester à la machine. Le site prend la commande avant l’arrivée, sans application à installer.
+الزبائن يريدون قهوتهم بسرعة، والفريق يريد البقاء عند الآلة. يستقبل الموقع الطلب قبل وصول الزبون، دون تثبيت أي تطبيق.
+
+Pay at pickup
+Paiement au retrait
+الدفع عند الاستلام
+
+Order from the table
+Commander à table
+الطلب من الطاولة
+
+Every 8th cup free
+La 8e tasse offerte
+الفنجان الثامن مجانًا
+
+Works in the browser
+Dans le navigateur
+يعمل في المتصفح
+
+Poured in
+Servi en
+على
+
+four parts.
+quatre temps.
+أربع دفعات.
+
+From the first look at the menu to the free cup.
+Du premier coup d’œil à la carte jusqu’à la tasse offerte.
+من أول نظرة على القائمة إلى الفنجان المجاني.
+
+Today at the bar
+Aujourd’hui au bar
+اليوم في المقهى
+
+A menu with filters by kind and time of day, a sold-out switch and a bag that stays in view.
+Une carte filtrable par type et moment, un interrupteur « épuisé » et un panier toujours visible.
+قائمة بمرشحات حسب النوع والوقت، وزر «نفد»، وسلة تبقى ظاهرة.
+
+The halfway menu with filters, drink cards and the order bag
+La carte halfway avec filtres, boissons et panier
+قائمة halfway بالمرشحات وبطاقات المشروبات وسلة الطلب
+
+Lunch before noon
+Le déjeuner avant midi
+الغداء قبل الظهر
+
+Sandwiches ordered ahead and collected on the lunch break.
+Des sandwichs commandés à l’avance et retirés à la pause.
+سندويشات تُطلب مسبقًا وتُستلم في استراحة الغداء.
+
+The halfway lunch page listing sandwiches on a dark ground
+La page déjeuner halfway listant les sandwichs
+صفحة الغداء في halfway بقائمة السندويشات
+
+Every 8th cup
+Chaque 8e tasse
+كل فنجان ثامن
+
+A loyalty card kept with a phone number: no app and no plastic card.
+Une carte de fidélité liée au numéro : ni application ni carte plastique.
+بطاقة وفاء مرتبطة برقم الهاتف: لا تطبيق ولا بطاقة بلاستيكية.
+
+The halfway club page with a stamp card
+La page club halfway avec carte à tampons
+صفحة النادي في halfway ببطاقة الأختام
+
+In the hand
+En main
+في اليد
+
+Made for someone ordering while walking over.
+Pensé pour qui commande en chemin.
+مصمم لمن يطلب وهو في الطريق.
+
+Three phones showing the halfway home, menu and lunch pages
+Trois téléphones montrant l’accueil, la carte et le déjeuner
+ثلاثة هواتف تعرض الرئيسية والقائمة والغداء
+
+Small things,
+De petites choses,
+تفاصيل صغيرة
+
+done right.
+bien faites.
+أُتقنت.
+
+What a guest never has to think about.
+Ce à quoi le client n’a jamais à penser.
+ما لا يحتاج الزبون إلى التفكير فيه.
+
+minutes: the pickup promise, shown before ordering
+minutes : la promesse de retrait, affichée avant de commander
+دقائق: وعد الاستلام، يظهر قبل الطلب
+
+languages, with Arabic read right to left
+langues, avec l’arabe de droite à gauche
+لغات، مع العربية من اليمين إلى اليسار
+
+No app
+Sans application
+بلا تطبيق
+
+Everything happens in the browser.
+Tout se passe dans le navigateur.
+كل شيء يحدث في المتصفح.
+
+Clear on food
+Clair sur l’assiette
+وضوح في الطعام
+
+Allergens and milk options are listed.
+Allergènes et choix de lait indiqués.
+مسببات الحساسية وخيارات الحليب مذكورة.
+
+Quiet by default
+Discret par défaut
+هادئ افتراضيًا
+
+Optional analytics and the map wait for a yes.
+Les mesures facultatives et la carte attendent votre accord.
+الإحصاءات الاختيارية والخريطة تنتظران موافقتك.
+
+Pull up
+Prenez
+اسحب
+
+a chair.
+une chaise.
+كرسيًا.
+
+The halfway home page
+L’accueil halfway
+رئيسية halfway
+
+Menu
+Carte
+القائمة
+
+The halfway menu
+La carte halfway
+قائمة halfway
+
+Lunch
+Déjeuner
+الغداء
+
+The halfway lunch page
+La page déjeuner halfway
+صفحة الغداء
+
+Club
+Club
+النادي
+
+The halfway loyalty club
+Le club fidélité halfway
+نادي الأوفياء
+
+Beans
+Grains
+حبوب البن
+
+The halfway page selling freshly roasted beans
+La page de vente de café fraîchement torréfié
+صفحة بيع البن المحمص طازجًا
+
+Visit
+Visite
+الزيارة
+
+Opening hours and a map to halfway
+Horaires et plan d’accès
+أوقات العمل وخريطة الوصول
+
+Halfway on three phones
+Halfway sur trois téléphones
+Halfway على ثلاثة هواتف
+
+Open to try.
+Ouvert à l’essai.
+متاح للتجربة.
+
+The café, its menu and its prices are demo content for the template.
+Le café, sa carte et ses prix sont un contenu de démonstration.
+المقهى وقائمته وأسعاره محتوى تجريبي للقالب.
+
+English, French and Arabic
+Anglais, français et arabe
+الإنجليزية والفرنسية والعربية
+
+Habit tracker, for the long run
+Suivi d’habitudes, sur la durée
+متتبع العادات للمدى الطويل
+
+Field journal
+Journal de terrain
+دفتر ميداني
+
+Why
+Pourquoi
+لماذا
+
+Principles
+Principes
+المبادئ
+
+What it protects
+Ce qu’il protège
+ما الذي يحميه
+
+Sketches
+Croquis
+المسودات
+
+So far
+Jusqu’ici
+حتى الآن
+
+Back to the start
+Retour au début
+العودة إلى البداية
+
+A habit app
+Une application d’habitudes
+تطبيق عادات
+
+for the long run.
+pour la durée.
+للمدى الطويل.
+
+Consistency over motivation. An app that looks at months and years, welcomes you back after a rough patch and never guilts you.
+La régularité avant la motivation. Une application qui regarde les mois et les années, vous accueille après un passage difficile et ne culpabilise jamais.
+الاستمرار قبل الحماس. تطبيق ينظر إلى الأشهر والسنوات، ويرحب بعودتك بعد فترة صعبة، ولا يؤنبك أبدًا.
+
+Mobile app
+Application mobile
+تطبيق هاتف
+
+Product design
+Design produit
+تصميم المنتج
+
+Long-term progress
+Progrès durable
+تقدم على المدى الطويل
+
+Planning
+Préparation
+التخطيط
+
+Platform
+Plateforme
+المنصة
+
+Mobile
+Mobile
+الهاتف
+
+Release
+Sortie
+الإصدار
+
+Not yet
+Pas encore
+ليس بعد
+
+A drawing of the idea, not the app
+Un dessin de l’idée, pas l’application
+رسم للفكرة لا للتطبيق
+
+Streaks break.
+Les séries cassent.
+السلاسل تنقطع.
+
+People return.
+Les gens reviennent.
+والناس يعودون.
+
+Many habit apps reward an unbroken run and punish the first missed day. This one is being planned around what happens after that day.
+Beaucoup d’applications récompensent la série parfaite et punissent le premier jour manqué. Celle-ci est pensée pour l’après.
+كثير من تطبيقات العادات تكافئ السلسلة المتصلة وتعاقب على أول يوم فائت. هذا التطبيق يُخطَّط لما يحدث بعد ذلك اليوم.
+
+Months over days
+Des mois plutôt que des jours
+الأشهر قبل الأيام
+
+A kind return
+Un retour bienveillant
+عودة لطيفة
+
+No guilt
+Sans culpabilité
+دون تأنيب
+
+Calm by design
+Calme par nature
+هدوء مقصود
+
+Three promises
+Trois promesses
+ثلاثة وعود
+
+on paper.
+sur le papier.
+على الورق.
+
+The principles the design starts from. Nothing is built yet.
+Les principes de départ. Rien n’est encore construit.
+المبادئ التي ينطلق منها التصميم. لم يُبنَ شيء بعد.
+
+Look further
+Voir plus loin
+انظر أبعد
+
+Progress is read across months and years, so one hard week stays small.
+Le progrès se lit sur des mois et des années : une semaine difficile pèse peu.
+يُقرأ التقدم عبر الأشهر والسنوات، فيبقى الأسبوع الصعب صغيرًا.
+
+Welcome back
+Bon retour
+أهلًا بعودتك
+
+Coming back after a gap is treated as part of the habit, not a failure.
+Revenir après une pause fait partie de l’habitude, ce n’est pas un échec.
+العودة بعد انقطاع جزء من العادة، لا فشل.
+
+Never guilt
+Jamais de culpabilité
+لا تأنيب أبدًا
+
+No shaming messages and no pressure to keep a number alive.
+Ni messages culpabilisants ni pression pour sauver un chiffre.
+لا رسائل محرجة ولا ضغط للحفاظ على رقم.
+
+What comes
+Ce qui passe
+ما يأتي
+
+first.
+d’abord.
+أولًا.
+
+The intentions that decide each screen.
+Les intentions qui décident chaque écran.
+النوايا التي تحدد كل شاشة.
+
+Thumb first
+Le pouce d’abord
+للإبهام أولًا
+
+Designed for a phone in one hand.
+Pensé pour un téléphone tenu d’une main.
+مصمم لهاتف بيد واحدة.
+
+Honest
+Honnête
+صادق
+
+Progress shown without tricks.
+Un progrès montré sans artifices.
+تقدم يُعرض دون حيل.
+
+Gentle
+Doux
+لطيف
+
+Words that help someone start again.
+Des mots qui aident à recommencer.
+كلمات تساعد على البدء من جديد.
+
+Screens
+Écrans
+شاشات
+
+to come.
+à venir.
+قادمة.
+
+Nothing to show yet
+Rien à montrer pour l’instant
+لا شيء للعرض بعد
+
+Still on paper.
+Encore sur le papier.
+ما زال على الورق.
+
+Principles written
+Principes rédigés
+المبادئ مكتوبة
+
+Product design finished
+Design produit terminé
+تصميم المنتج مكتمل
+
+App built
+Application construite
+التطبيق مبني
+
+Altio, a website I created
+Altio, un site que j’ai créé
+Altio، موقع أنشأته

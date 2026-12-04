@@ -4,9 +4,11 @@
  * The last resort, when even the layout fails. It replaces the whole page, so it
  * carries its own small styles.
  */
+import { DIR, LOCALE } from "@/config/i18n";
+
 export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
   return (
-    <html lang="en">
+    <html lang={LOCALE} dir={DIR}>
       <body
         style={{
           margin: 0,

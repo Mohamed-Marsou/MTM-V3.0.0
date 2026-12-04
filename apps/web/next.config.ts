@@ -23,11 +23,13 @@ const siteUrl =
 const nextConfig: NextConfig = {
   // Static hosting today: `npm run build` writes plain files to `out/`.
   output: "export",
+  // French and Arabic are separate builds served under /fr and /ar.
+  basePath: process.env.NEXT_PUBLIC_LOCALE ? `/${process.env.NEXT_PUBLIC_LOCALE}` : "",
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   transpilePackages: ["@mtm/shared"],
-  turbopack: { root: path.join(__dirname, "../..") },
+  turbopack: { root: process.env.MTM_ROOT || path.join(__dirname, "../..") },
   // Does not tell visitors which software built the page.
   poweredByHeader: false,
   // Development only. Next.js blocks any address except localhost by default, and

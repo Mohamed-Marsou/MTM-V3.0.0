@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BASE, DIR, LOCALE } from "@/config/i18n";
 import { pages, site } from "@/config/site";
 import { BROWSER_COLORS } from "@/lib/theme";
 
@@ -11,11 +12,11 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: site.name,
     description: site.description,
     // Keeps one installed app even if the start address changes later.
-    id: "/",
-    start_url: "/",
-    scope: "/",
-    lang: "en",
-    dir: "ltr",
+    id: `${BASE}/`,
+    start_url: `${BASE}/`,
+    scope: `${BASE}/`,
+    lang: LOCALE,
+    dir: DIR,
     display: "standalone",
     categories: ["business", "design"],
     background_color: BROWSER_COLORS.dark,
@@ -28,7 +29,7 @@ export default function manifest(): MetadataRoute.Manifest {
     // Offered when the app icon is held down.
     shortcuts: [pages.work, pages.services, pages.contact].map((page) => ({
       name: page.label,
-      url: page.href,
+      url: `${BASE}${page.href}`,
       icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
     })),
   };

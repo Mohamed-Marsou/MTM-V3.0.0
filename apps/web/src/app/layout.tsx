@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Outfit, Rubik_Glitch } from "next/font/google";
+import { Figtree, Outfit, Readex_Pro, Rubik_Glitch } from "next/font/google";
 import type { ReactNode } from "react";
 import ChatHelper from "@/components/chat/ChatHelper";
 import ContactTransition from "@/components/effects/ContactTransition";
@@ -10,6 +10,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import SiteLoader from "@/components/loader/SiteLoader";
 import JsonLd from "@/components/ui/JsonLd";
+import { DIR, LOCALE, OG_LOCALE } from "@/config/i18n";
 import { features, site, verification } from "@/config/site";
 import chat from "@/content/chat.json";
 import { savedAnswers } from "@/lib/chat";
@@ -24,6 +25,9 @@ import "@/styles/globals.scss";
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 const glitch = Rubik_Glitch({ subsets: ["latin"], weight: "400", variable: "--font-glitch", display: "swap" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+
+// Fetched only by pages that use it: the Arabic ones.
+const arabic = Readex_Pro({ subsets: ["arabic"], variable: "--font-arabic", display: "swap", preload: false });
 
 const indexable = isIndexable({ VERCEL_ENV: process.env.VERCEL_ENV, NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL });
 
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: site.name,
-    locale: "en",
+    locale: OG_LOCALE,
     title: site.title,
     description: site.description,
     images: [socialImage()],
@@ -73,11 +77,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     // The head scripts change data-theme and data-loading before React starts.
     <html
-      lang="en"
-      dir="ltr"
+      lang={LOCALE}
+      dir={DIR}
       data-theme="dark"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${figtree.variable} ${glitch.variable}`}
+      className={`${outfit.variable} ${figtree.variable} ${glitch.variable}${LOCALE === "ar" ? ` ${arabic.variable}` : ""}`}
       suppressHydrationWarning
     >
       <head>

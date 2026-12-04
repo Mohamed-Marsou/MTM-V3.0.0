@@ -1,0 +1,47 @@
+BlogLibrary.tsx::post
+article
+مقال
+
+BlogLibrary.tsx::posts
+articles
+مقالات
+
+time.ts::hour
+heure
+ساعة
+
+time.ts::hours
+heures
+ساعات
+
+time.ts::behind
+en retard de
+متأخر عن
+
+demos.ts::booking
+réservation
+حجز
+
+demos.ts::bookings
+réservations
+حجوزات
+
+SeatDemo.tsx::taken
+prise
+محجوز
+
+SeatDemo.tsx::held
+réservée
+محجوز مؤقتًا
+
+SeatDemo.tsx::free
+libre
+متاح
+
+Switch to light mode
+Passer en mode clair
+التبديل إلى الوضع الفاتح
+
+Switch to dark mode
+Passer en mode sombre
+التبديل إلى الوضع الداكن

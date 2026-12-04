@@ -1,0 +1,24 @@
+/* Arabic type: its own face, no tracking (it would break joined letters), more air. */
+html[lang="ar"],
+html[lang="ar"] main {
+  --font-outfit: var(--font-arabic);
+  --font-figtree: var(--font-arabic);
+  --font-jakarta: var(--font-arabic);
+  --font-serif: var(--font-arabic);
+  --font-inter: var(--font-arabic);
+  --font-instrument: var(--font-arabic);
+}
+html[lang="ar"] *:not(.mtm) { letter-spacing: 0 !important; font-style: normal; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.35; }
+html[lang="ar"] .disp { font-weight: 500; }
+/* Gradient words and rising words: leave room for dots below the line. */
+html[lang="ar"] em { padding-block: 0.08em; }
+html[lang="ar"] .mask { padding-bottom: 0.18em; margin-bottom: -0.18em; }
+/* The logo, Latin names, numbers and addresses read left to right. */
+html[lang="ar"] .brand, html[lang="ar"] .mtm, html[lang="ar"] .ctValue, html[lang="ar"] input[type="email"] { direction: ltr; unicode-bidi: isolate; }
+/* The picture viewer slides by position, so its strip stays as built. */
+html[lang="ar"] [class*="galView"], html[lang="ar"] [class*="galStrip"] { direction: ltr; }
+/* Arrows point the way the page reads. */
+html[lang="ar"] .btn span[aria-hidden="true"], html[lang="ar"] .readOn span, html[lang="ar"] .csArrow { display: inline-block; transform: scaleX(-1); }
+html[lang="ar"] svg.flipRtl { transform: scaleX(-1); }
+html[lang="ar"] .galView svg.flipRtl { transform: none; }

@@ -1,5 +1,6 @@
 "use client";
 
+import { DIR } from "@/config/i18n";
 import Mtm from "@/components/ui/Mtm";
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
@@ -105,7 +106,8 @@ export default function SendScene({ stage, name }: { stage: SendStage; name: str
           <p className="farewellTitle disp">
             {FAREWELL.map((word, w) => (
               <span key={word} className="farewellWord">
-                {[...word].map((letter, i) => (
+                {/* Arabic letters join, so the word stays whole. */}
+                {(DIR === "rtl" ? [word] : [...word]).map((letter, i) => (
                   <span key={i} style={{ "--i": w * 4 + i } as CSSProperties}>
                     {letter}
                   </span>

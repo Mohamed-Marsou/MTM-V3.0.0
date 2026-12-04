@@ -20,7 +20,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       className="round themeBtn"
-      aria-label={`Switch to ${next} mode`}
+      aria-label={next === "light" ? "Switch to light mode" : "Switch to dark mode"}
       onClick={(event) => setTheme(next, event.currentTarget)}
     >
       <Icon name={theme === "dark" ? "sun" : "moon"} />

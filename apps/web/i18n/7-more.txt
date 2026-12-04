@@ -1,0 +1,11 @@
+A clear title and a description people want to open
+Un titre clair et une description qu’on a envie d’ouvrir
+عنوان واضح ووصف يرغب الناس في فتحه
+
+${0} logo
+Logo ${0}
+شعار ${0}
+
+Safe sign-in
+Connexion sûre
+دخول آمن

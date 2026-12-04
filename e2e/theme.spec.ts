@@ -110,20 +110,18 @@ test("the footer day and night buttons work", async ({ page }) => {
   await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
 });
 
-test("lists English, Spanish and Arabic, with only English on", async ({ page }) => {
+test("lists the languages, with Spanish still to come", async ({ page }) => {
   await open(page, "/");
   if (isCompact(page)) await page.getByRole("button", { name: "Open menu" }).click();
   else await page.getByRole("button", { name: "EN, language: English" }).click();
 
   const list = page.locator(isCompact(page) ? "#site-menu .langOptions" : "#language-list .langOptions");
-  await expect(list.getByRole("button")).toHaveCount(3);
-  await expect(list.getByRole("button", { name: "English" })).toHaveAttribute("aria-current", "true");
-  for (const name of [/Español/, /العربية/]) {
-    const option = list.getByRole("button", { name });
-    await expect(option).toHaveAttribute("aria-disabled", "true");
-    await expect(option).toContainText("Soon");
-    await option.click({ force: true });
-  }
+  await expect(list.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
+  await expect(list.getByRole("link", { name: "Français" })).toHaveAttribute("href", "/fr/");
+  await expect(list.getByRole("link", { name: "العربية" })).toHaveAttribute("href", "/ar/");
+  const spanish = list.getByRole("button", { name: /Español/ });
+  await expect(spanish).toHaveAttribute("aria-disabled", "true");
+  await spanish.click({ force: true });
   await expect(page.locator(html)).toHaveAttribute("lang", "en");
-  await expect(page.locator("h1")).toContainText("The work");
+  await expect(page.locator("h1")).toContainText("I build things");
 });

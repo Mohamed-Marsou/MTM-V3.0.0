@@ -131,7 +131,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || request.headers.has("range")) return;
 
   if (request.mode === "navigate") event.respondWith(networkFirst(event, url, true));
-  else if (url.pathname.startsWith("/_next/static/")) event.respondWith(savedFirst(event));
+  else if (url.pathname.includes("/_next/static/")) event.respondWith(savedFirst(event));
   else if (url.pathname.endsWith(".txt")) event.respondWith(networkFirst(event, url, false));
   else event.respondWith(savedThenRefresh(event, url));
 });

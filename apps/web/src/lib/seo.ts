@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LOCALE, LOCALES, OG_LOCALE } from "@/config/i18n";
 import { contactConfig, FEED_PATH, pages, site } from "@/config/site";
 import { serviceAnchor } from "./anchors";
 
@@ -53,12 +54,12 @@ export function pageMetadata({ title, description, path, image, hidden, article 
   return {
     title: fits ? title : { absolute: title },
     description,
-    alternates: { canonical: path, ...feed },
+    alternates: { canonical: path, languages: languageLinks(path), ...feed },
     openGraph: {
       ...(article ? { type: "article" as const, publishedTime: article.published, authors: [site.name] } : { type: "website" as const }),
       url: path,
       siteName: site.name,
-      locale: "en",
+      locale: OG_LOCALE,
       title: fullTitle,
       description,
       images: [card],
@@ -66,6 +67,13 @@ export function pageMetadata({ title, description, path, image, hidden, article 
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [card] },
     ...(hidden ? { robots: { index: false, follow: true } } : {}),
   };
+}
+
+/** The same page in each language, as full addresses, for search engines. */
+export function languageLinks(path: string): Record<string, string> {
+  const root = site.url.replace(/\/(fr|ar)$/, "");
+  const links = Object.fromEntries(LOCALES.map(({ code, prefix }) => [code, `${root}${prefix}${path}`]));
+  return { ...links, "x-default": `${root}${path}` };
 }
 
 /* ---------- Structured data ---------- */
@@ -95,7 +103,7 @@ export function siteGraph() {
         name: site.name,
         url: absolute("/"),
         description: site.description,
-        inLanguage: "en",
+        inLanguage: LOCALE,
         publisher: { "@id": personId },
       },
     ],
@@ -183,7 +191,7 @@ export function blogPosting(post: { title: string; excerpt: string; date: string
     url: absolute(post.path),
     mainEntityOfPage: absolute(post.path),
     image: absolute(socialImage("blog").url),
-    inLanguage: "en",
+    inLanguage: LOCALE,
     author: { "@id": personId },
     publisher: { "@id": personId },
   };

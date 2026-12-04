@@ -126,7 +126,7 @@ describe("hosting headers", () => {
   });
 
   it("keeps hashed build files for a year", () => {
-    const rule = config.headers.find((item) => item.source.startsWith("/_next/static"))!;
+    const rule = config.headers.find((item) => item.source.includes("/_next/static/"))!;
     expect(rule.headers[0].value).toContain("immutable");
   });
 

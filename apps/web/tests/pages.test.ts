@@ -50,9 +50,9 @@ describe("pages", () => {
 });
 
 describe("languages", () => {
-  it("offers English, Spanish and Arabic, with only English switched on", () => {
-    expect(languages.map((language) => language.code)).toEqual(["en", "es", "ar"]);
-    expect(languages.filter((language) => language.ready).map((language) => language.code)).toEqual(["en"]);
+  it("offers English, French and Arabic, with Spanish still to come", () => {
+    expect(languages.map((language) => language.code)).toEqual(["en", "fr", "ar", "es"]);
+    expect(languages.filter((language) => language.ready).map((language) => language.code)).toEqual(["en", "fr", "ar"]);
     expect(languages.find((language) => language.code === "ar")?.dir).toBe("rtl");
   });
 

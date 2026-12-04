@@ -3,6 +3,7 @@
  * NEXT_PUBLIC_ setting of the same kind replaces one. All of them are written
  * into the shipped files at build time, so none may be a secret.
  */
+import { BASE } from "./i18n";
 import details from "./contact.json";
 import codes from "./verification.json";
 
@@ -17,7 +18,7 @@ export const site = {
   title: "MTM · Software engineer",
   description:
     "Mohamed Taoufik Marsou is a software engineer who builds websites, mobile and desktop apps, dashboards and automations that people can rely on.",
-  url: env(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/+$/, "") || "http://localhost:3000",
+  url: env(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/+$/, "") || `http://localhost:3000${BASE}`,
   city: details.city,
   country: details.country,
   countryCode: details.countryCode,
@@ -87,12 +88,10 @@ export const caseStudyHref = (slug: string) => `${pages.work.href}${slug}/`;
 export const postHref = (slug: string) => `${pages.blog.href}${slug}/`;
 export const FEED_PATH = "/blog/feed.xml";
 
-/**
- * English is live. Spanish and Arabic are listed but switched off until their
- * text has been checked. Set `ready` to true when a translation ships.
- */
+/** Spanish is listed but switched off until its text exists. */
 export const languages = [
   { code: "en", label: "English", short: "EN", dir: "ltr", ready: true },
+  { code: "fr", label: "Français", short: "FR", dir: "ltr", ready: true },
+  { code: "ar", label: "العربية", short: "AR", dir: "rtl", ready: true },
   { code: "es", label: "Español", short: "ES", dir: "ltr", ready: false },
-  { code: "ar", label: "العربية", short: "AR", dir: "rtl", ready: false },
 ] as const;

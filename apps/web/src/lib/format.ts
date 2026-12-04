@@ -12,7 +12,7 @@ export function formatDate(iso: string): string {
 
 /** "2026-06-12" becomes "Jun 12". */
 export function shortDate(iso: string): string {
-  return formatDate(iso).replace(/, \d{4}$/, "");
+  return formatDate(iso).replace(/,? \d{4}$/, "");
 }
 
 /** The moon on a post card has five phases, for 5 to 9 minute reads. */

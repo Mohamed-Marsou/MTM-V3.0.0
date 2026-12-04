@@ -213,7 +213,8 @@
   gap: 4px;
 }
 
-.langOptions button {
+.langOptions button,
+.langOptions a {
   width: 100%;
   min-height: 44px;
   display: flex;
@@ -230,7 +231,7 @@
   cursor: pointer;
 }
 
-.langOptions button[aria-current="true"] {
+.langOptions a[aria-current="true"] {
   background: color-mix(in srgb, var(--ember) 16%, transparent);
 }
 
@@ -453,7 +454,8 @@
     animation: none;
   }
 
-  .menuLang .langOptions button {
+  .menuLang .langOptions button,
+  .menuLang .langOptions a {
     flex-direction: column;
     justify-content: center;
     gap: 0;

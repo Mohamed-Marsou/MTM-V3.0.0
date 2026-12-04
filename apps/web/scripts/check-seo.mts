@@ -50,7 +50,8 @@ const ids = new Map(pages.map((page) => [page.address, new Set(all(page.html, /\
 const hidden = new Set<string>();
 
 for (const { address, html } of pages) {
-  if (!/<html[^>]*\slang="en"/.test(html)) report(address, "missing lang");
+  const lang = address.match(/^\/(fr|ar)\//)?.[1] ?? "en";
+  if (html.match(/<html[^>]*\slang="([a-z]+)"/)?.[1] !== lang) report(address, "missing lang");
 
   const title = first(html, /<title>([^<]*)<\/title>/);
   if (title.length < 5 || title.length > 60) report(address, `title length ${title.length}: "${title}"`);
@@ -59,10 +60,10 @@ for (const { address, html } of pages) {
 
   const noindex = /noindex/.test(meta(html, "robots"));
   if (noindex) hidden.add(address);
-  if (titles.has(title)) report(address, `same title as ${titles.get(title)}`);
-  titles.set(title, address);
-  if (descriptions.has(description)) report(address, `same description as ${descriptions.get(description)}`);
-  descriptions.set(description, address);
+  if (titles.has(lang + title)) report(address, `same title as ${titles.get(lang + title)}`);
+  titles.set(lang + title, address);
+  if (descriptions.has(lang + description)) report(address, `same description as ${descriptions.get(lang + description)}`);
+  descriptions.set(lang + description, address);
 
   const canonical = first(html, /<link rel="canonical" href="([^"]+)"/);
   if (new URL(canonical || "x:", site).href !== new URL(address, `${site}/`).href) report(address, `canonical is "${canonical}"`);
@@ -115,7 +116,8 @@ const indexable = !/Disallow: \/\s*$/m.test(readFileSync(join(out, "robots.txt")
 if (indexable) {
   if (!/Sitemap: https:\/\//.test(readFileSync(join(out, "robots.txt"), "utf8"))) report("robots.txt", "does not point to the sitemap");
   for (const page of pages) {
-    if (!hidden.has(page.address) && !listed.includes(page.address)) report("sitemap.xml", `misses ${page.address}`);
+    // French and Arabic are named in the English entries' language links.
+    if (!/^\/(fr|ar)\//.test(page.address) && !hidden.has(page.address) && !listed.includes(page.address)) report("sitemap.xml", `misses ${page.address}`);
   }
 }
 
@@ -130,7 +132,7 @@ for (const file of ["blog/feed.xml", "manifest.webmanifest", "icon.svg", "favico
 for (const file of files) {
   const address = addressOf(file);
   if (!/\.(png|jpe?g|gif|avif|bmp|tiff?)$/i.test(address)) continue;
-  if (!/^\/(splash\/\d+x\d+\.png|icons\/icon-[\w-]+\.png|og\/[\w-]+\.jpg|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png)$/.test(address)) {
+  if (!/^\/((?:(?:fr|ar)\/)?(?:splash\/\d+x\d+\.png|icons\/icon-[\w-]+\.png|og\/[\w-]+\.jpg|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png))$/.test(address)) {
     report(address, "picture is not WebP");
   }
 }

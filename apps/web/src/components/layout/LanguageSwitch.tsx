@@ -1,27 +1,40 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
+import { LOCALE, LOCALES } from "@/config/i18n";
 import { languages } from "@/config/site";
 
 /** The language choices. Only ready ones can be chosen; the rest say "Soon". */
 export function LanguageOptions() {
+  const path = usePathname();
   return (
     <ul className="langOptions">
-      {languages.map((language) => (
-        <li key={language.code}>
-          <button
-            type="button"
-            aria-current={language.ready ? "true" : undefined}
-            aria-disabled={language.ready ? undefined : true}
-          >
-            <span lang={language.code} dir={language.dir}>
-              {language.label}
-            </span>
-            {language.ready ? <Icon name="check" size={16} strokeWidth={2.2} /> : <small>Soon</small>}
-          </button>
-        </li>
-      ))}
+      {languages.map((language) => {
+        const target = LOCALES.find((item) => item.code === language.code);
+        const name = (
+          <span lang={language.code} dir={language.dir}>
+            {language.label}
+          </span>
+        );
+        return (
+          <li key={language.code}>
+            {language.ready && target ? (
+              // A plain link: each language is its own build, so the page loads afresh.
+              <a href={`${target.prefix}${path}`} hrefLang={language.code} aria-current={language.code === LOCALE ? "true" : undefined}>
+                {name}
+                {language.code === LOCALE && <Icon name="check" size={16} strokeWidth={2.2} />}
+              </a>
+            ) : (
+              <button type="button" aria-disabled>
+                {name}
+                <small>Soon</small>
+              </button>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -31,7 +44,7 @@ export default function LanguageSwitch() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const current = languages.find((language) => language.ready) ?? languages[0];
+  const current = languages.find((language) => language.code === LOCALE) ?? languages[0];
 
   useEffect(() => {
     if (!open) return;

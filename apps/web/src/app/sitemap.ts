@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
+import { LOCALE } from "@/config/i18n";
 import { caseStudyHref, pages, postHref, site } from "@/config/site";
+import { languageLinks } from "@/lib/seo";
 import { getCaseStudies, getPosts } from "@/lib/content/repository";
 
 export const dynamic = "force-static";
@@ -11,6 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${site.url}${path}`,
     changeFrequency: "monthly" as const,
     priority,
+    // The English sitemap names every language of each page.
+    ...(LOCALE === "en" ? { alternates: { languages: languageLinks(path) } } : {}),
     ...(lastModified ? { lastModified } : {}),
   });
   return [

@@ -1,0 +1,383 @@
+Something broke
+Un problème est survenu
+حدث خلل ما
+
+This page lost
+Cette page a perdu
+هذه الصفحة خرجت
+
+its orbit.
+son orbite.
+عن مدارها.
+
+Trying again usually fixes it. If not, the home page is one step away.
+Réessayer suffit souvent. Sinon, l’accueil est à un clic.
+غالبًا ما تُصلحه المحاولة من جديد، وإلا فالصفحة الرئيسية على بعد نقرة.
+
+Try again
+Réessayer
+حاول مجددًا
+
+Go to the home page
+Aller à l’accueil
+الذهاب إلى الصفحة الرئيسية
+
+Something broke.
+Un problème est survenu.
+حدث خلل ما.
+
+Please try again in a moment.
+Veuillez réessayer dans un instant.
+يُرجى المحاولة بعد قليل.
+
+Skip to content
+Aller au contenu
+تخطَّ إلى المحتوى
+
+Page not found
+Page introuvable
+الصفحة غير موجودة
+
+This page does not exist. Find your way back to the home page or one of the other pages.
+Cette page n’existe pas. Revenez à l’accueil ou à une autre page.
+هذه الصفحة غير موجودة. عُد إلى الصفحة الرئيسية أو إلى صفحة أخرى.
+
+Error 404
+Erreur 404
+خطأ 404
+
+Nothing in this
+Rien dans cette
+لا شيء في هذا
+
+part of the sky.
+partie du ciel.
+الجزء من السماء.
+
+The page may have moved, or the link has a typo. Pick a nearby star.
+La page a peut-être été déplacée, ou le lien contient une faute. Choisissez une étoile voisine.
+ربما انتقلت الصفحة، أو في الرابط خطأ. اختر نجمة قريبة.
+
+Back to the home page
+Retour à l’accueil
+العودة إلى الصفحة الرئيسية
+
+Other places
+Ailleurs
+أماكن أخرى
+
+Tangier
+Tanger
+طنجة
+
+Morocco
+Maroc
+المغرب
+
+Software engineer
+Ingénieur logiciel
+مهندس برمجيات
+
+MTM · Software engineer
+MTM · Ingénieur logiciel
+MTM · مهندس برمجيات
+
+Mohamed Taoufik Marsou is a software engineer who builds websites, mobile and desktop apps, dashboards and automations that people can rely on.
+Mohamed Taoufik Marsou est un ingénieur logiciel qui crée des sites, des applications mobiles et de bureau, des tableaux de bord et des automatisations fiables.
+محمد توفيق مرسو مهندس برمجيات يبني المواقع وتطبيقات الهاتف والحاسوب ولوحات التحكم والأتمتة التي يمكن الاعتماد عليها.
+
+Bonjour, j'ai visité votre site web et j'aimerais consulter votre CV. Pourriez-vous me le partager, s'il vous plaît ? Merci !
+Bonjour, j'ai visité votre site web et j'aimerais consulter votre CV. Pourriez-vous me le partager, s'il vous plaît ? Merci !
+مرحبًا، زرت موقعك وأودّ الاطلاع على سيرتك الذاتية. هل يمكنك مشاركتها معي من فضلك؟ شكرًا!
+
+About
+À propos
+نبذة عني
+
+Work
+Projets
+الأعمال
+
+What I build
+Ce que je crée
+ما أبنيه
+
+Blog
+Blog
+المدونة
+
+Contact
+Contact
+تواصل
+
+Privacy
+Confidentialité
+الخصوصية
+
+Accessibility
+Accessibilité
+إمكانية الوصول
+
+CV
+CV
+السيرة الذاتية
+
+en-US
+fr-FR
+ar-MA-u-nu-latn
+
+en-GB
+fr-FR
+ar-MA-u-nu-latn
+
+No
+Aucun
+لا
+
+One
+Un
+واحد
+
+Two
+Deux
+اثنان
+
+Three
+Trois
+ثلاثة
+
+Four
+Quatre
+أربعة
+
+Five
+Cinq
+خمسة
+
+Six
+Six
+ستة
+
+Seven
+Sept
+سبعة
+
+Eight
+Huit
+ثمانية
+
+Nine
+Neuf
+تسعة
+
+Ten
+Dix
+عشرة
+
+and
+et
+و
+
+${0} and ${1}
+${0} et ${1}
+${0} و${1}
+
+${0}, software engineer.
+${0}, ingénieur logiciel.
+${0}، مهندس برمجيات.
+
+Opening the contact page.
+Ouverture de la page contact.
+جارٍ فتح صفحة التواصل.
+
+View
+Voir
+عرض
+
+Read
+Lire
+اقرأ
+
+Drag
+Glisser
+اسحب
+
+Got an idea that
+Une idée qui
+هل لديك فكرة
+
+keeps you up?
+vous empêche de dormir ?
+تسرق منك النوم؟
+
+Tell me about it
+Parlez-m’en
+حدّثني عنها
+
+Footer
+Pied de page
+تذييل الصفحة
+
+Explore
+Explorer
+استكشف
+
+CV, ask for it on WhatsApp
+CV, à demander sur WhatsApp
+السيرة الذاتية، اطلبها عبر WhatsApp
+
+Find me
+Me trouver
+تجدني هنا
+
+Back to top
+Haut de page
+العودة إلى الأعلى
+
+BACK TO THE TOP · BACK TO THE TOP ·
+RETOUR EN HAUT · RETOUR EN HAUT ·
+العودة إلى الأعلى · العودة إلى الأعلى ·
+
+. The work is the portrait.
+. L’œuvre est le portrait.
+. العمل هو الصورة.
+
+in
+à
+في
+
+Soon
+Bientôt
+قريبًا
+
+${0}, language: ${1}
+${0}, langue : ${1}
+${0}، اللغة: ${1}
+
+Close menu
+Fermer le menu
+إغلاق القائمة
+
+Main
+Principal
+الرئيسية
+
+Open menu
+Ouvrir le menu
+فتح القائمة
+
+Language
+Langue
+اللغة
+
+My CV
+Mon CV
+سيرتي الذاتية
+
+MTM elsewhere, and the CV
+MTM ailleurs, et le CV
+MTM في أماكن أخرى، والسيرة الذاتية
+
+${0} · soon
+${0} · bientôt
+${0} · قريبًا
+
+${0}, link coming soon
+${0}, lien bientôt disponible
+${0}، الرابط قريبًا
+
+${0} home
+${0}, accueil
+${0}، الصفحة الرئيسية
+
+Choose your sky
+Choisissez votre ciel
+اختر سماءك
+
+Off, as your device asks.
+Désactivé, comme le demande votre appareil.
+متوقفة، كما يطلب جهازك.
+
+Playing
+En cours
+تعمل
+
+Paused
+En pause
+متوقفة
+
+Motion
+Animation
+الحركة
+
+Pointer
+Curseur
+المؤشر
+
+Sun
+Soleil
+شمس
+
+System
+Système
+النظام
+
+Day
+Jour
+نهار
+
+Night
+Nuit
+ليل
+
+Auto
+Auto
+تلقائي
+
+Theme
+Thème
+المظهر
+
+Switch to ${0} mode
+Passer en mode ${0}
+التبديل إلى الوضع ${0}
+
+light
+clair
+الفاتح
+
+dark
+sombre
+الداكن
+
+Copied
+Copié
+تم النسخ
+
+Copying isn't allowed here
+La copie n’est pas autorisée ici
+النسخ غير مسموح هنا
+
+Copy
+Copier
+نسخ
+
+Copy link
+Copier le lien
+نسخ الرابط
+
+Instagram · soon
+Instagram · bientôt
+Instagram · قريبًا
+
+Email
+E-mail
+البريد الإلكتروني
+
+(opens in a new tab)
+(s’ouvre dans un nouvel onglet)
+(يفتح في علامة تبويب جديدة)
+
+Home
+Accueil
+الرئيسية

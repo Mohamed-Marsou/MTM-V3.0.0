@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/config/i18n";
 import { useEffect } from "react";
 
 /** Shown if a page stops working. The rest of the site stays usable. */
@@ -21,7 +22,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         </button>
         {/* A full load, so a broken page state is not carried over. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="btn ghost" href="/">
+        <a className="btn ghost" href={`${BASE}/`}>
           Go to the home page
         </a>
       </div>

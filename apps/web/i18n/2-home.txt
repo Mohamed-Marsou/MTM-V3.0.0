@@ -1,0 +1,476 @@
+· Software engineer
+· Ingénieur logiciel
+· مهندس برمجيات
+
+Hero.tsx::I
+Je
+أبني
+
+Hero.tsx::build
+construis
+أشياء
+
+Hero.tsx::things
+des choses
+∅
+
+
+Hero.tsx::that
+qui
+على
+
+Hero.tsx::hold
+tiennent
+حقّها
+
+Hero.tsx::up.
+bon.
+وطريقها.
+
+Websites and apps that look good, stay reliable and make sense to the people using them every day.
+Des sites et des applications agréables à voir, fiables et clairs pour ceux qui les utilisent chaque jour.
+مواقع وتطبيقات جميلة المظهر، يُعتمد عليها، ويفهمها من يستعملها كل يوم.
+
+Start a conversation
+Démarrer une conversation
+لنبدأ الحديث
+
+See the work
+Voir les projets
+شاهد الأعمال
+
+DESIGN · CODE · MOTION · DETAIL ·
+DESIGN · CODE · MOUVEMENT · DÉTAIL ·
+تصميم · برمجة · حركة · تفاصيل ·
+
+Scroll
+Défiler
+مرّر
+
+Move the sun with a drag or the arrow keys. Home sends it back.
+Déplacez le soleil en le glissant ou avec les flèches. La touche Origine le replace.
+حرّك الشمس بالسحب أو بمفاتيح الأسهم، ومفتاح Home يعيدها.
+
+How it goes
+Le déroulement
+كيف تسير الأمور
+
+Four quiet steps.
+Quatre étapes sereines.
+أربع خطوات هادئة.
+
+Kind words
+Mots gentils
+كلمات طيبة
+
+In their
+Avec leurs
+بكلماتهم
+
+words.
+mots.
+هم.
+
+Sample words for the live demos, until real visitors share theirs.
+Avis d’exemple pour les démos en ligne, en attendant ceux de vrais visiteurs.
+آراء نموذجية للعروض الحية، إلى أن يشاركنا زوار حقيقيون آراءهم.
+
+Sample quote
+Avis d’exemple
+رأي نموذجي
+
+More on how I work
+En savoir plus sur ma méthode
+المزيد عن طريقة عملي
+
+More about me
+En savoir plus sur moi
+المزيد عني
+
+Looks good.
+Beau à voir.
+شكلٌ زوين،
+
+Works harder.
+Solide à l’usage.
+وأداءٌ أقوى.
+
+Hey, I'm Mohamed Taoufik Marsou, a software engineer. I like interfaces people enjoy and systems they can rely on. If it looks great but breaks on a busy day, I'm not done.
+Bonjour, je suis Mohamed Taoufik Marsou, ingénieur logiciel. J’aime les interfaces agréables et les systèmes fiables. Si c’est beau mais que ça casse un jour d’affluence, je n’ai pas fini.
+مرحبًا، أنا محمد توفيق مرسو، مهندس برمجيات. أحب الواجهات الممتعة والأنظمة التي يُعتمد عليها. إن كان الشكل رائعًا لكنه يتعطل في يوم مزدحم، فعملي لم ينتهِ بعد.
+
+Built to be found
+Conçu pour être trouvé
+مبني ليُعثر عليه
+
+your service in your city
+votre service dans votre ville
+خدمتك في مدينتك
+
+A search result for your business moving to the top of the list
+Un résultat de recherche de votre activité qui monte en tête de liste
+نتيجة بحث لنشاطك تصعد إلى رأس القائمة
+
+your-business.com
+votre-activite.com
+your-business.com
+
+Titles and meta
+Titres et descriptions
+العناوين والأوصاف
+
+Sitemap
+Plan du site
+خريطة الموقع
+
+Structured data
+Données structurées
+بيانات منظمة
+
+Fast pages
+Pages rapides
+صفحات سريعة
+
+Fits every screen
+S’adapte à tous les écrans
+يناسب كل الشاشات
+
+Screen size
+Taille d’écran
+حجم الشاشة
+
+Desktop
+Ordinateur
+الحاسوب
+
+Tablet
+Tablette
+اللوحي
+
+Phone
+Téléphone
+الهاتف
+
+yourbrand
+votremarque
+علامتك
+
+Menu   Prices   Contact
+Menu   Tarifs   Contact
+القائمة   الأسعار   تواصل
+
+Open on any screen.
+Ouvert sur tout écran.
+يُفتح على أي شاشة.
+
+Book now
+Réserver
+احجز الآن
+
+Phone-first layouts
+Pensé d’abord pour mobile
+تصميم للهاتف أولًا
+
+Easy tap targets
+Boutons faciles à toucher
+أزرار سهلة اللمس
+
+Readable text
+Texte lisible
+نص مقروء
+
+Light images
+Images légères
+صور خفيفة
+
+Orders
+Commandes
+الطلبات
+
+Bookings
+Réservations
+الحجوزات
+
+Messages
+Messages
+الرسائل
+
+You stay in control
+Vous gardez la main
+أنت المتحكم
+
+Chart range
+Période du graphique
+مدة الرسم البياني
+
+Week
+Semaine
+أسبوع
+
+Month
+Mois
+شهر
+
+Bar chart with sample data
+Graphique en barres avec des données d’exemple
+رسم بياني بأعمدة ببيانات نموذجية
+
+Page is live on the website
+La page est en ligne
+الصفحة ظاهرة في الموقع
+
+Page is hidden
+La page est masquée
+الصفحة مخفية
+
+Show page on the website
+Afficher la page sur le site
+إظهار الصفحة في الموقع
+
+Content editing
+Édition du contenu
+تحرير المحتوى
+
+Team roles
+Rôles de l’équipe
+أدوار الفريق
+
+Book
+Réserver
+احجز
+
+Me
+Moi
+أنا
+
+Safe in your hand
+En sécurité dans votre main
+آمن في يدك
+
+Tap the tabs
+Touchez les onglets
+المس علامات التبويب
+
+Your booking is confirmed ✓
+Votre réservation est confirmée ✓
+تم تأكيد حجزك ✓
+
+Morning visit
+Visite du matin
+زيارة صباحية
+
+Call back
+Rappel
+معاودة الاتصال
+
+Pick a time
+Choisir une heure
+اختر وقتًا
+
+Confirm booking
+Confirmer
+تأكيد الحجز
+
+My space
+Mon espace
+مساحتي
+
+History
+Historique
+السجل
+
+Reminders
+Rappels
+التذكيرات
+
+Settings
+Réglages
+الإعدادات
+
+App tabs
+Onglets de l’application
+أقسام التطبيق
+
+Protected data
+Données protégées
+بيانات محمية
+
+Thumb-first flows
+Parcours à une main
+استعمال بيد واحدة
+
+Notifications
+Notifications
+الإشعارات
+
+A new booking arrives
+Une réservation arrive
+يصل حجز جديد
+
+A confirmation is sent
+Une confirmation part
+يُرسل التأكيد
+
+The calendar is updated
+L’agenda est mis à jour
+يُحدَّث التقويم
+
+A reminder goes out the day before
+Un rappel part la veille
+يُرسل تذكير قبل يوم
+
+Runs on its own
+Fonctionne tout seul
+يعمل من تلقاء نفسه
+
+No one has to remember any of it.
+Personne n’a à y penser.
+لا أحد مضطر لتذكّر شيء.
+
+Run ${0}: done without a click in between.
+Exécution ${0} : terminée sans aucun clic.
+التشغيل ${0}: اكتمل دون أي نقرة.
+
+Run it again
+Relancer
+أعد التشغيل
+
+Confirmations
+Confirmations
+التأكيدات
+
+Reports
+Rapports
+التقارير
+
+Data sync
+Synchronisation
+مزامنة البيانات
+
+Open the blog
+Ouvrir le blog
+افتح المدونة
+
+Notes from
+Notes depuis
+ملاحظات من
+
+the night side.
+la face nocturne.
+جانب الليل.
+
+Short writing on design, motion and building. The fuller the moon, the longer the read.
+De courts textes sur le design, le mouvement et la fabrication. Plus la lune est pleine, plus la lecture est longue.
+كتابات قصيرة عن التصميم والحركة والبناء. كلما اكتمل القمر طالت القراءة.
+
+Each with its own character. Scroll and they stack.
+Chacun son caractère. Faites défiler, ils s’empilent.
+لكل مشروع شخصيته. مرّر لتتراكم.
+
+All projects
+Tous les projets
+كل المشاريع
+
+ContactSection.tsx::Contact me
+Contactez-moi
+مرحبا بيك
+
+ContactSection.tsx::Let's make it
+Faisons-le
+لنجعل مشروعك
+
+ContactSection.tsx::glow.
+briller.
+يتألق.
+
+Contact me
+Contactez-moi
+تواصل معي
+
+Let's make it
+Faisons-le
+لنجعله
+
+glow.
+briller.
+يتألق.
+
+Pick what you need and watch your message write itself.
+Choisissez votre besoin et regardez votre message s’écrire.
+اختر ما تحتاجه وشاهد رسالتك تكتب نفسها.
+
+Illustrated preview of the Altio website
+Aperçu illustré du site Altio
+معاينة مرسومة لموقع Altio
+
+Illustrated preview of the bus tour seat booking screen
+Aperçu illustré de la réservation de places du bus
+معاينة مرسومة لشاشة حجز مقاعد الحافلة
+
+Illustrated preview of the café live order board
+Aperçu illustré du tableau des commandes du café
+معاينة مرسومة للوحة طلبات المقهى
+
+Concept preview of the habit tracker on a phone
+Aperçu du concept de suivi d’habitudes sur téléphone
+تصوّر أولي لتطبيق العادات على الهاتف
+
+Illustrated preview of the school website
+Aperçu illustré du site de l’école
+معاينة مرسومة لموقع المدرسة
+
+Illustrated preview of the Deverda store, with product bottles and a rising search line
+Aperçu illustré de la boutique Deverda, avec des flacons et une courbe de recherche en hausse
+معاينة مرسومة لمتجر Deverda مع قوارير المنتجات وخط بحث صاعد
+
+New
+Nouveau
+جديد
+
+Preparing
+En préparation
+قيد التحضير
+
+Ready
+Prêt
+جاهز
+
+Welcome back.
+Content de vous revoir.
+أهلًا بعودتك.
+
+A missed day is a pause, not a reset.
+Un jour manqué est une pause, pas un retour à zéro.
+اليوم الفائت استراحة، لا بداية من الصفر.
+
+Golden argan, every day.
+L’argan doré, chaque jour.
+أركان ذهبي كل يوم.
+
+Add to bag
+Ajouter au panier
+أضف إلى السلة
+
+Shampoo
+Shampooing
+شامبو
+
+Argan oil
+Huile d’argan
+زيت الأركان
+
+Conditioner
+Après-shampooing
+بلسم
+
+Search visibility · UAE
+Visibilité · Émirats
+الظهور في البحث · الإمارات
+
+École
+École
+مدرسة
+
+Programmes
+Programmes
+البرامج

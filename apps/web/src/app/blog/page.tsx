@@ -5,6 +5,7 @@ import CopyButton from "@/components/ui/CopyButton";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
+import { BASE } from "@/config/i18n";
 import { FEED_PATH, pages, postHref } from "@/config/site";
 import { toCard } from "@/lib/blog";
 import { getPosts } from "@/lib/content/repository";
@@ -125,11 +126,11 @@ export default async function BlogPage() {
               New posts, <em>no noise.</em>
             </h2>
             <p>Add the feed to your reader and each new post arrives on its own.</p>
-            <a className="more" href={FEED_PATH}>
+            <a className="more" href={`${BASE}${FEED_PATH}`}>
               Open the feed
             </a>
           </div>
-          <CopyButton path={FEED_PATH} label="Copy the feed link" icon="copy" className="btn" magnetic />
+          <CopyButton path={`${BASE}${FEED_PATH}`} label="Copy the feed link" icon="copy" className="btn" magnetic />
         </div>
       </section>
     </main>

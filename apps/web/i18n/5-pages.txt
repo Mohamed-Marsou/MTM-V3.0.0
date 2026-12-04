@@ -1,0 +1,1619 @@
+Meet Mohamed Taoufik Marsou, a software engineer who loves building beautiful things that do a real job.
+Découvrez Mohamed Taoufik Marsou, ingénieur logiciel qui aime créer de belles choses vraiment utiles.
+تعرّف على محمد توفيق مرسو، مهندس برمجيات يحب بناء أشياء جميلة تؤدي عملًا حقيقيًا.
+
+I write code that makes
+J’écris du code qui rend
+أكتب شيفرة تجعل
+
+beautiful things useful.
+les belles choses utiles.
+الأشياء الجميلة نافعة.
+
+I'm
+Je suis
+أنا
+
+, a software engineer. I love building things that look good and do a real job for the people using them.
+, ingénieur logiciel. J’aime créer des choses belles qui rendent un vrai service à ceux qui les utilisent.
+، مهندس برمجيات. أحب بناء أشياء حسنة المظهر تخدم فعلًا من يستعملها.
+
+Say hello
+Dites bonjour
+ألقِ التحية
+
+How I work
+Ma méthode
+طريقة عملي
+
+Four phases,
+Quatre phases,
+أربع مراحل،
+
+every time.
+à chaque fois.
+في كل مرة.
+
+The same steady cycle, from the first idea to a site that is looked after.
+Le même cycle régulier, de la première idée à un site suivi.
+الدورة الثابتة نفسها، من الفكرة الأولى إلى موقع تتم رعايته.
+
+Where I am
+Où je suis
+أين أنا
+
+Based in
+Basé à
+مقيم في
+
+The dial shows my day. Write whenever you like; I'll read it when the sun is up here.
+Le cadran montre ma journée. Écrivez quand vous voulez ; je lirai quand le soleil sera levé ici.
+يُظهر القرص يومي. راسلني متى شئت، وسأقرأ رسالتك حين تشرق الشمس هنا.
+
+On my desk
+Sur mon bureau
+على مكتبي
+
+Reading the clock in Morocco.
+Lecture de l’heure au Maroc.
+جارٍ قراءة الساعة في المغرب.
+
+local time
+heure locale
+التوقيت المحلي
+
+It is night in Morocco. I'm probably asleep.
+C’est la nuit au Maroc. Je dors sans doute.
+الوقت ليل في المغرب. أنا نائم على الأرجح.
+
+It is morning in Morocco.
+C’est le matin au Maroc.
+الوقت صباح في المغرب.
+
+It is afternoon in Morocco.
+C’est l’après-midi au Maroc.
+الوقت بعد الظهر في المغرب.
+
+It is evening in Morocco.
+C’est le soir au Maroc.
+الوقت مساء في المغرب.
+
+We share the same clock right now.
+Nous avons la même heure en ce moment.
+توقيتنا متطابق الآن.
+
+I'm ${0} ${1} you right now.
+Je suis ${1} ${0} par rapport à vous.
+توقيتي ${1} توقيتك بمقدار ${0} حاليًا.
+
+ahead of
+en avance de
+متقدم على
+
+behind
+en retard de
+متأخر عن
+
+hour
+heure
+ساعة
+
+hours
+heures
+ساعات
+
+${0} minutes
+${0} minutes
+${0} دقيقة
+
+What the portrait is made of
+De quoi le portrait est fait
+ممَّ تتكون الصورة
+
+A portrait, in parts
+Un portrait en morceaux
+صورة على أجزاء
+
+No face here. Pick any orbit to see what it stands for.
+Pas de visage ici. Choisissez une orbite pour voir ce qu’elle représente.
+لا وجه هنا. اختر أي مدار لترى ما يمثله.
+
+How this site works for everyone: what you can adjust, what has been checked, the known limits and how to report a problem.
+Comment ce site fonctionne pour tous : vos réglages, ce qui a été vérifié, les limites connues et comment signaler un problème.
+كيف يعمل هذا الموقع للجميع: ما يمكنك ضبطه، وما فُحص، والحدود المعروفة، وكيف تبلغ عن مشكلة.
+
+Accessibility problem on the ${0} site
+Problème d’accessibilité sur le site ${0}
+مشكلة في إمكانية الوصول بموقع ${0}
+
+Made for
+Fait pour
+صُنع
+
+everyone.
+tout le monde.
+للجميع.
+
+I want this site to work for every visitor, whatever their eyes, hands, ears or device. If something gets in your way, tell me.
+Je veux que ce site fonctionne pour chacun, quels que soient ses yeux, ses mains, ses oreilles ou son appareil. Si quelque chose vous gêne, dites-le-moi.
+أريد أن يعمل هذا الموقع لكل زائر، مهما كانت عيناه أو يداه أو أذناه أو جهازه. إن اعترضك شيء فأخبرني.
+
+Last checked:
+Dernière vérification :
+آخر فحص:
+
+November 28, 2026
+28 novembre 2026
+28 نونبر 2026
+
+What the site aims for
+L’objectif du site
+ما يسعى إليه الموقع
+
+The target is the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. This is my own assessment: the site has not been audited by an outside organisation, and I don't claim that it passes every rule.
+L’objectif est le niveau AA des règles WCAG 2.2. C’est ma propre évaluation : aucun organisme externe n’a audité le site, et je n’affirme pas qu’il respecte chaque règle.
+الهدف هو المستوى AA من إرشادات WCAG 2.2. هذا تقييمي الخاص: لم تدقق الموقعَ جهة خارجية، ولا أزعم أنه يستوفي كل قاعدة.
+
+What you can adjust
+Vos réglages
+ما يمكنك ضبطه
+
+At the foot of every page you can choose your sky (day, night or your device's setting), pause the motion and switch to your own pointer. These choices are remembered in your browser.
+En bas de chaque page, vous pouvez choisir votre ciel (jour, nuit ou réglage de l’appareil), arrêter les animations et reprendre votre curseur. Ces choix sont gardés dans votre navigateur.
+في أسفل كل صفحة يمكنك اختيار سمائك (نهار أو ليل أو إعداد جهازك)، وإيقاف الحركة، والعودة إلى مؤشرك. تُحفظ هذه الاختيارات في متصفحك.
+
+The site follows your device's light or dark setting until you choose a sky.
+Le site suit le réglage clair ou sombre de votre appareil tant que vous n’avez rien choisi.
+يتبع الموقع إعداد جهازك الفاتح أو الداكن إلى أن تختار سماءك.
+
+If your device asks for less motion, nothing moves by itself.
+Si votre appareil demande moins d’animation, rien ne bouge tout seul.
+إذا طلب جهازك تقليل الحركة، فلا شيء يتحرك من تلقاء نفسه.
+
+Text follows the size set in your browser, and pages can be zoomed.
+Le texte suit la taille réglée dans votre navigateur, et les pages peuvent être agrandies.
+يتبع النص الحجم المحدد في متصفحك، ويمكن تكبير الصفحات.
+
+High contrast and "more contrast" settings are honoured, and your own cursor stays.
+Les réglages de contraste élevé sont respectés, et votre curseur reste.
+تُحترم إعدادات التباين العالي، ويبقى مؤشرك الخاص.
+
+Every page can be printed without the decoration.
+Chaque page s’imprime sans les décorations.
+يمكن طباعة كل صفحة دون زخارف.
+
+Keyboard and screen readers
+Clavier et lecteurs d’écran
+لوحة المفاتيح وقارئات الشاشة
+
+A "Skip to content" link comes first on every page.
+Un lien « Aller au contenu » vient en premier sur chaque page.
+يأتي رابط «تخطَّ إلى المحتوى» أولًا في كل صفحة.
+
+Links, buttons and fields can be reached with the keyboard and show a solid outline.
+Liens, boutons et champs sont accessibles au clavier et entourés d’un contour net.
+يمكن الوصول إلى الروابط والأزرار والحقول بلوحة المفاتيح، ويظهر حولها إطار واضح.
+
+Pages use headings and landmarks, and pictures have a written description.
+Les pages ont des titres et des repères, et les images une description.
+تستعمل الصفحات العناوين والمعالم، وللصور وصف مكتوب.
+
+The sun in the home page logo moves with the arrow keys; Home sends it back.
+Le soleil du logo d’accueil se déplace avec les flèches ; la touche Origine le replace.
+تتحرك شمس الشعار في الرئيسية بمفاتيح الأسهم، ومفتاح Home يعيدها.
+
+Known limits
+Limites connues
+الحدود المعروفة
+
+The project previews are drawings of screens. Each has a short description, but the small lettering inside a drawing does not grow with your text size.
+Les aperçus de projets sont des dessins d’écrans. Chacun a une courte description, mais le petit texte dessiné ne grossit pas avec le vôtre.
+معاينات المشاريع رسوم لشاشات. لكل منها وصف قصير، لكن الكتابة الصغيرة داخل الرسم لا تكبر مع حجم نصك.
+
+The 3D logo is decoration: what it looks like as it turns is not described.
+Le logo 3D est décoratif : son aspect en rotation n’est pas décrit.
+الشعار ثلاثي الأبعاد زخرفة، ولا يوجد وصف لشكله أثناء دورانه.
+
+The contact form is delivered by an outside service, and WhatsApp is an outside app, with their own pages.
+Le formulaire est acheminé par un service externe, et WhatsApp est une application externe, avec leurs propres pages.
+تُوصَّل رسائل النموذج عبر خدمة خارجية، وWhatsApp تطبيق خارجي، ولكل منهما صفحاته.
+
+The site is in English only for now.
+Le site existe en anglais, en français et en arabe.
+الموقع متاح بالإنجليزية والفرنسية والعربية.
+
+It is checked with automated tools in the Chrome and Safari engines. It has not yet been tested with every screen reader and device.
+Il est vérifié avec des outils automatiques sur les moteurs Chrome et Safari. Il n’a pas encore été testé avec tous les lecteurs d’écran et appareils.
+يُفحص بأدوات آلية على محركي Chrome وSafari، ولم يُختبر بعد مع كل قارئات الشاشة والأجهزة.
+
+Report a problem
+Signaler un problème
+الإبلاغ عن مشكلة
+
+Tell me the page, what you tried, what happened, and your device, browser and any assistive technology.
+Indiquez la page, ce que vous avez essayé, ce qui s’est passé, votre appareil, votre navigateur et vos aides techniques.
+أخبرني بالصفحة، وما حاولت فعله، وما حدث، وجهازك ومتصفحك وأي تقنية مساعدة.
+
+I'll reply within ${0}.
+Je répondrai sous ${0}.
+سأرد خلال ${0}.
+
+I'll reply as soon as I can, and say what I will change.
+Je répondrai dès que possible, en disant ce que je vais changer.
+سأرد في أقرب وقت، وأخبرك بما سأغيّره.
+
+Email:
+E-mail :
+البريد:
+
+WhatsApp:
+WhatsApp :
+WhatsApp:
+
+Or use the
+Ou passez par la
+أو استعمل
+
+contact page
+page contact
+صفحة التواصل
+
+If you need something from this site in another form, ask and I'll send it.
+Si vous avez besoin d’un contenu sous une autre forme, demandez et je l’enverrai.
+إن احتجت شيئًا من هذا الموقع بصيغة أخرى فاطلبه وسأرسله.
+
+The MTM blog: short writing on design, motion and building, filed by month and topic. The fuller the moon, the longer the read.
+Le blog MTM : de courts textes sur le design, le mouvement et la fabrication, classés par mois et par sujet.
+مدونة MTM: كتابات قصيرة عن التصميم والحركة والبناء، مرتبة حسب الشهر والموضوع.
+
+Volume 1
+Volume 1
+المجلد 1
+
+Notes from the night side
+Notes depuis la face nocturne
+ملاحظات من جانب الليل
+
+The
+Le
+الـ
+
+Blog.
+Blog.
+مدونة.
+
+Moon sizes by reading time
+Taille des lunes selon la durée de lecture
+أحجام الأقمار حسب مدة القراءة
+
+Front page
+Une
+الصفحة الأولى
+
+Cover story
+À la une
+موضوع الغلاف
+
+min read
+min de lecture
+دقائق قراءة
+
+Sample
+Exemple
+نموذج
+
+Read the post
+Lire l’article
+اقرأ المقال
+
+In this volume
+Dans ce volume
+في هذا المجلد
+
+min
+min
+د
+
+Every post
+Tous les articles
+كل المقالات
+
+Browse by
+Parcourir par
+تصفح حسب
+
+month.
+mois.
+الشهر.
+
+Sample posts
+Articles d’exemple
+مقالات نموذجية
+
+The first post is on its way.
+Le premier article arrive.
+المقال الأول في الطريق.
+
+New posts,
+Nouveaux articles,
+مقالات جديدة،
+
+no noise.
+sans bruit.
+دون ضجيج.
+
+Add the feed to your reader and each new post arrives on its own.
+Ajoutez le flux à votre lecteur et chaque article arrive tout seul.
+أضف الخلاصة إلى قارئك ليصلك كل مقال جديد تلقائيًا.
+
+Open the feed
+Ouvrir le flux
+افتح الخلاصة
+
+Copy the feed link
+Copier le lien du flux
+انسخ رابط الخلاصة
+
+Short writing on design, motion and building.
+De courts textes sur le design, le mouvement et la fabrication.
+كتابات قصيرة عن التصميم والحركة والبناء.
+
+The blog
+Le blog
+المدونة
+
+Sample post
+Article d’exemple
+مقال نموذجي
+
+Written by
+Écrit par
+بقلم
+
+Design and code, from Morocco.
+Design et code, depuis le Maroc.
+تصميم وبرمجة من المغرب.
+
+Still being
+Encore en
+ما زال قيد
+
+written.
+écriture.
+الكتابة.
+
+The full text of this post is on its way.
+Le texte complet arrive.
+النص الكامل لهذا المقال في الطريق.
+
+Read “
+Lire «
+اقرأ «
+
+All posts
+Tous les articles
+كل المقالات
+
+More posts
+D’autres articles
+مقالات أخرى
+
+Earlier ·
+Précédent ·
+السابق ·
+
+Later ·
+Suivant ·
+التالي ·
+
+In this post
+Dans cet article
+في هذا المقال
+
+Back to top, ${0} percent read
+Haut de page, ${0} pour cent lus
+العودة إلى الأعلى، قُرئ ${0} بالمئة
+
+Code in ${0}
+Code en ${0}
+شيفرة ${0}
+
+Text
+Texte
+النص
+
+Background
+Fond
+الخلفية
+
+Examples
+Exemples
+أمثلة
+
+to 1
+pour 1
+إلى 1
+
+Passes
+Réussi
+ناجح
+
+Fails
+Échoue
+راسب
+
+Filter by month
+Filtrer par mois
+تصفية حسب الشهر
+
+All
+Tout
+الكل
+
+posts
+articles
+مقالات
+
+post
+article
+مقال
+
+Filter by topic
+Filtrer par sujet
+تصفية حسب الموضوع
+
+Search posts
+Rechercher
+ابحث في المقالات
+
+Pages
+Pages
+الصفحات
+
+Night sky
+Ciel nocturne
+سماء الليل
+
+of
+sur
+من
+
+Nothing in this part of the sky.
+Rien dans cette partie du ciel.
+لا شيء في هذا الجزء من السماء.
+
+Show all posts
+Voir tous les articles
+عرض كل المقالات
+
+Tell MTM what you are building, from a website or booking system to a dashboard, mobile app or secure web app, and watch the letter write itself.
+Dites à MTM ce que vous construisez, d’un site à une application, et regardez la lettre s’écrire.
+أخبر MTM بما تبنيه، من موقع أو نظام حجز إلى لوحة تحكم أو تطبيق، وشاهد الرسالة تكتب نفسها.
+
+Best for longer ideas and files.
+Idéal pour les idées longues et les fichiers.
+الأنسب للأفكار الطويلة والملفات.
+
+Best for a quick question.
+Idéal pour une question rapide.
+الأنسب لسؤال سريع.
+
+See how the code is written.
+Voyez comment le code est écrit.
+اطّلع على طريقة كتابة الشيفرة.
+
+Keep in touch for later.
+Restons en contact.
+لنبقَ على تواصل.
+
+You'll hear back within ${0}.
+Vous aurez une réponse sous ${0}.
+سيصلك الرد خلال ${0}.
+
+You'll hear back as soon as I can.
+Vous aurez une réponse dès que possible.
+سيصلك ردي في أقرب وقت.
+
+I read it
+Je le lis
+أقرأ رسالتك
+
+Your note comes straight to me. ${0}
+Votre message me parvient directement. ${0}
+تصلني رسالتك مباشرة. ${0}
+
+We talk it through
+Nous en parlons
+نتناقش
+
+A short call or a few messages, until the goal is clear to both of us.
+Un court appel ou quelques messages, jusqu’à ce que le but soit clair pour nous deux.
+مكالمة قصيرة أو بضع رسائل، حتى يتضح الهدف لنا معًا.
+
+Next steps
+La suite
+الخطوات التالية
+
+We agree what happens next, in plain words.
+Nous convenons de la suite, en mots simples.
+نتفق على ما سيأتي بكلمات واضحة.
+
+Write to MTM
+Écrire à MTM
+راسل MTM
+
+Or directly
+Ou directement
+أو مباشرة
+
+Pick your
+Choisissez votre
+اختر
+
+channel.
+canal.
+قناتك.
+
+Address
+Adresse
+العنوان
+
+Where the work gets made.
+Là où le travail se fait.
+حيث يُنجز العمل.
+
+After you press send
+Après l’envoi
+بعد الإرسال
+
+What happens
+Ce qui se passe
+ماذا يحدث
+
+next.
+ensuite.
+بعد ذلك.
+
+The CV of ${0}, software engineer in ${1}: profile, selected work and skills, with the full CV on WhatsApp.
+Le CV de ${0}, ingénieur logiciel à ${1} : profil, projets choisis et compétences, CV complet sur WhatsApp.
+السيرة الذاتية لـ ${0}، مهندس برمجيات في ${1}: نبذة وأعمال مختارة ومهارات، والسيرة الكاملة عبر WhatsApp.
+
+Curriculum vitae
+Curriculum vitae
+السيرة الذاتية
+
+The short
+La version
+النسخة
+
+version.
+courte.
+المختصرة.
+
+Who I am and what I've built. Ask me for the full CV.
+Qui je suis et ce que j’ai construit. Demandez-moi le CV complet.
+من أنا وما بنيته. اطلب مني السيرة الذاتية الكاملة.
+
+Ask for my CV on WhatsApp
+Demander mon CV sur WhatsApp
+اطلب سيرتي الذاتية عبر WhatsApp
+
+Profile
+Profil
+نبذة
+
+Experience
+Expérience
+الخبرة
+
+Selected work
+Projets choisis
+أعمال مختارة
+
+Education
+Formation
+التعليم
+
+Talk to me
+Parlons-en
+تحدّث معي
+
+How this site treats your information: no advertising, and your message goes only where you send it. Plain words, nothing hidden.
+Comment ce site traite vos informations : pas de publicité, et votre message ne va que là où vous l’envoyez.
+كيف يتعامل هذا الموقع مع معلوماتك: لا إعلانات، ورسالتك لا تذهب إلا حيث ترسلها.
+
+Your words stay
+Vos mots restent
+كلماتك تبقى
+
+yours.
+à vous.
+لك.
+
+This is the personal site of
+Ceci est le site personnel de
+هذا هو الموقع الشخصي لـ
+
+), based in
+), basé à
+)، المقيم في
+
+. Here is everything it does with your information.
+. Voici tout ce qu’il fait de vos informations.
+. إليك كل ما يفعله بمعلوماتك.
+
+No advertising
+Pas de publicité
+لا إعلانات
+
+The site runs no advertising tools. Nothing follows you to other sites. Fonts and images come from this site itself.
+Le site n’utilise aucun outil publicitaire. Rien ne vous suit ailleurs. Polices et images viennent du site lui-même.
+لا يستعمل الموقع أي أدوات إعلانية، ولا شيء يتبعك إلى مواقع أخرى. الخطوط والصور تأتي من الموقع نفسه.
+
+What stays in your browser
+Ce qui reste dans votre navigateur
+ما يبقى في متصفحك
+
+Your choice of day or night sky, if you make it, so the site looks the same next time.
+Votre choix de ciel de jour ou de nuit, pour retrouver le même aspect.
+اختيارك لسماء النهار أو الليل، ليبدو الموقع كما هو في المرة القادمة.
+
+A note that the opening animation has played, so it does not play again.
+Une trace que l’animation d’ouverture a été jouée, pour ne pas la rejouer.
+إشارة إلى أن حركة الافتتاح عُرضت، حتى لا تتكرر.
+
+A copy of this site's pages and files, so it opens quickly and works without a connection.
+Une copie des pages et fichiers du site, pour une ouverture rapide, même hors connexion.
+نسخة من صفحات الموقع وملفاته، ليفتح بسرعة ويعمل دون اتصال.
+
+All of this stays on your device. You can remove them by clearing this site's data in your browser.
+Tout reste sur votre appareil. Effacez les données du site dans votre navigateur pour les supprimer.
+كل هذا يبقى في جهازك، ويمكنك حذفه بمسح بيانات الموقع من المتصفح.
+
+When you write to me
+Quand vous m’écrivez
+عندما تراسلني
+
+The contact form sends your name, email address and message to this site's server so that I can read it and reply. I do not use it for anything else or pass it on.
+Le formulaire envoie votre nom, votre e-mail et votre message au serveur du site pour que je puisse lire et répondre. Je ne les utilise pour rien d’autre et ne les transmets pas.
+يرسل النموذج اسمك وبريدك ورسالتك إلى خادم الموقع لأقرأها وأرد. لا أستعملها لغير ذلك ولا أمررها لأحد.
+
+When you press "Send my note", your name, email address and message go to
+Quand vous appuyez sur « Envoyer mon message », vos nom, e-mail et message vont à
+عند الضغط على «أرسل رسالتي» يذهب اسمك وبريدك ورسالتك إلى
+
+, a service that turns a form into an email to my inbox. It keeps a copy for about 30 days, under its own privacy policy. I use your details only to reply to you.
+, un service qui transforme le formulaire en e-mail vers ma boîte. Il garde une copie environ 30 jours, selon sa propre politique. Vos données servent seulement à vous répondre.
+، وهي خدمة تحوّل النموذج إلى رسالة في بريدي. تحتفظ بنسخة نحو 30 يومًا وفق سياسة الخصوصية الخاصة بها. أستعمل بياناتك للرد عليك فقط.
+
+If you choose WhatsApp instead, the site opens it with your message written and nothing is sent until you press send there. WhatsApp handles it under its own privacy policy.
+Si vous choisissez WhatsApp, le site l’ouvre avec votre message rédigé ; rien ne part avant que vous n’appuyiez sur envoyer. WhatsApp le traite selon sa propre politique.
+إذا اخترت WhatsApp، يفتحه الموقع ورسالتك مكتوبة، ولا يُرسل شيء حتى تضغط إرسال هناك. ويعالجها وفق سياسته الخاصة.
+
+The contact form writes your message and opens it in
+Le formulaire rédige votre message et l’ouvre dans
+يكتب النموذج رسالتك ويفتحها في
+
+WhatsApp or your email app, whichever you choose
+WhatsApp ou votre messagerie, au choix
+WhatsApp أو تطبيق بريدك، حسب اختيارك
+
+your email app
+votre messagerie
+تطبيق بريدك
+
+. Nothing is sent until you press send there, and the site keeps no copy.
+. Rien n’est envoyé avant que vous n’appuyiez sur envoyer, et le site ne garde aucune copie.
+. لا يُرسل شيء حتى تضغط إرسال هناك، ولا يحتفظ الموقع بأي نسخة.
+
+Messages sent through WhatsApp are also handled by WhatsApp under its own privacy policy.
+Les messages envoyés par WhatsApp sont aussi traités par WhatsApp selon sa politique.
+الرسائل المرسلة عبر WhatsApp يعالجها أيضًا وفق سياسة الخصوصية الخاصة به.
+
+The contact form is not connected yet, so nothing you type in it leaves your browser.
+Le formulaire n’est pas encore connecté : rien de ce que vous y tapez ne quitte votre navigateur.
+النموذج غير موصول بعد، فلا يغادر متصفحك شيء مما تكتبه فيه.
+
+I keep messages only as long as needed to answer you and to follow up on the work we discuss.
+Je ne garde les messages que le temps de vous répondre et de suivre le travail évoqué.
+أحتفظ بالرسائل بقدر ما يلزم للرد عليك ومتابعة العمل الذي نناقشه.
+
+The chat helper
+L’assistant de discussion
+مساعد المحادثة
+
+The helper in the corner gives automatic replies. What you type stays on the page you are using and is not saved. It is sent only if you open one of the links it offers, such as WhatsApp or email, and press send there.
+L’assistant dans le coin répond automatiquement. Ce que vous tapez reste sur la page et n’est pas enregistré. Rien n’est envoyé sauf si vous ouvrez un lien proposé, comme WhatsApp ou l’e-mail, et appuyez sur envoyer.
+المساعد في الزاوية يرد آليًا. ما تكتبه يبقى في الصفحة ولا يُحفظ، ولا يُرسل إلا إذا فتحت أحد الروابط التي يقترحها مثل WhatsApp أو البريد وضغطت إرسال هناك.
+
+The kinds of project I build: websites, mobile and desktop apps, dashboards, online stores, automations and SEO improvements.
+Les types de projets que je crée : sites, applications mobiles et de bureau, tableaux de bord, boutiques, automatisations et référencement.
+أنواع المشاريع التي أبنيها: المواقع وتطبيقات الهاتف والحاسوب ولوحات التحكم والمتاجر والأتمتة وتحسين الظهور.
+
+Kinds of project
+Types de projets
+أنواع المشاريع
+
+Thank you
+Merci
+شكرًا
+
+Your note to MTM is on its way. Here is what happens next, and where to look around in the meantime.
+Votre message à MTM est en route. Voici la suite, et où flâner en attendant.
+رسالتك إلى MTM في الطريق. إليك ما سيحدث، وأين تتجول في هذه الأثناء.
+
+Selected work: websites, a beauty store redesign, a bus tour booking system, a café ordering system, a school website and a habit app.
+Projets choisis : sites, refonte d’une boutique beauté, réservation de voyages en bus, commande pour un café, site d’école et application d’habitudes.
+أعمال مختارة: مواقع، وإعادة تصميم متجر تجميل، ونظام حجز رحلات، ونظام طلبات لمقهى، وموقع مدرسة، وتطبيق عادات.
+
+Search ready
+Prêt pour la recherche
+جاهز للبحث
+
+Titles, sitemap and structured data.
+Titres, plan du site et données structurées.
+العناوين وخريطة الموقع والبيانات المنظمة.
+
+Phone first
+Mobile d’abord
+الهاتف أولًا
+
+Designed for thumbs, then larger screens.
+Pensé pour le pouce, puis pour les grands écrans.
+مصمم للإبهام ثم للشاشات الأكبر.
+
+Secure basics
+Sécurité de base
+أساسيات الأمان
+
+Checked input, safe sign-in and private files.
+Saisies vérifiées, connexion sûre et fichiers privés.
+تحقق من المدخلات ودخول آمن وملفات خاصة.
+
+Automated tests for what must not break.
+Des tests automatiques sur ce qui ne doit pas casser.
+اختبارات آلية لما يجب ألا يتعطل.
+
+Projects
+Projets
+المشاريع
+
+Made to
+Faits pour
+صُنعت
+
+be used.
+servir.
+لتُستعمل.
+
+Each project with its own character.
+Chaque projet a son caractère.
+لكل مشروع شخصيته.
+
+Pick a planet, or read them as a list.
+Choisissez une planète, ou lisez-les en liste.
+اختر كوكبًا أو اقرأها في قائمة.
+
+In every build
+Dans chaque projet
+في كل مشروع
+
+The parts you
+Les parties qu’on
+الأجزاء التي
+
+don't see.
+ne voit pas.
+لا تراها.
+
+Hello ${0}, ${1}
+Bonjour ${0}, ${1}
+مرحبًا ${0}، ${1}
+
+Instagram
+Instagram
+Instagram
+
+Gmail
+Gmail
+Gmail
+
+WhatsApp
+WhatsApp
+WhatsApp
+
+Chat helper
+Assistant
+مساعد المحادثة
+
+helper
+assistant
+المساعد
+
+Automatic replies
+Réponses automatiques
+ردود آلية
+
+Close chat
+Fermer la discussion
+إغلاق المحادثة
+
+Conversation
+Conversation
+المحادثة
+
+You said:
+Vous :
+قلت:
+
+Reply:
+Réponse :
+الرد:
+
+Reply on WhatsApp
+Répondre sur WhatsApp
+الرد عبر WhatsApp
+
+Thinking
+Réflexion
+جارٍ التفكير
+
+Suggested questions
+Questions suggérées
+أسئلة مقترحة
+
+Write your message
+Écrivez votre message
+اكتب رسالتك
+
+Your message
+Votre message
+رسالتك
+
+Send message
+Envoyer
+إرسال الرسالة
+
+Close the chat helper
+Fermer l’assistant
+إغلاق المساعد
+
+Open the chat helper
+Ouvrir l’assistant
+فتح المساعد
+
+as soon as I can
+dès que possible
+في أقرب وقت
+
+Note sent
+Message envoyé
+أُرسلت الرسالة
+
+Your note is on its way to my inbox. I'll reply to ${0}${1}.
+Votre message arrive dans ma boîte. Je répondrai à ${0}${1}.
+رسالتك في طريقها إلى بريدي. سأرد على ${0}${1}.
+
+One more tap
+Encore un geste
+لمسة أخيرة
+
+WhatsApp opened with your note written. Press send there and it reaches me.
+WhatsApp s’est ouvert avec votre message. Appuyez sur envoyer et il m’arrivera.
+فُتح WhatsApp ورسالتك مكتوبة. اضغط إرسال هناك لتصلني.
+
+Open WhatsApp again
+Rouvrir WhatsApp
+أعد فتح WhatsApp
+
+One more step
+Encore une étape
+خطوة أخيرة
+
+Your email app opened with your note written. Press send there and it reaches me.
+Votre messagerie s’est ouverte avec votre message. Appuyez sur envoyer et il m’arrivera.
+فُتح تطبيق البريد ورسالتك مكتوبة. اضغط إرسال هناك لتصلني.
+
+Open the email again
+Rouvrir l’e-mail
+أعد فتح البريد
+
+Thanks for stopping by. If you wrote to me, I'll reply${0}.
+Merci de votre visite. Si vous m’avez écrit, je répondrai${0}.
+شكرًا على مرورك. إن كنت قد راسلتني فسأرد${0}.
+
+Talk soon,
+À bientôt,
+إلى اللقاء قريبًا،
+
+Back home
+Retour à l’accueil
+العودة للرئيسية
+
+Forgot something?
+Un oubli ?
+هل نسيت شيئًا؟
+
+Write another note
+Écrire un autre message
+اكتب رسالة أخرى
+
+You?
+Vous ?
+أنت؟
+
+The next project
+Le prochain projet
+المشروع القادم
+
+There's room for
+Il y a de la place pour
+هناك مكان
+
+your planet.
+votre planète.
+لكوكبك.
+
+Tell me what you are building. A website, an app, a dashboard or something else.
+Dites-moi ce que vous construisez : un site, une application, un tableau de bord ou autre chose.
+أخبرني بما تبنيه: موقع أو تطبيق أو لوحة تحكم أو غير ذلك.
+
+Ask on WhatsApp
+Demander sur WhatsApp
+اسأل عبر WhatsApp
+
+Blog posts
+Articles du blog
+مقالات المدونة
+
+Lessons,
+Des leçons,
+دروس
+
+written down.
+mises par écrit.
+مدوّنة.
+
+What building these taught me, a page at a time.
+Ce que ces projets m’ont appris, page après page.
+ما علّمني بناء هذه المشاريع، صفحة بعد صفحة.
+
+Pages of blog posts
+Pages d’articles
+صفحات المقالات
+
+Previous page
+Page précédente
+الصفحة السابقة
+
+Page ${0}
+Page ${0}
+الصفحة ${0}
+
+Next page
+Page suivante
+الصفحة التالية
+
+Case studies
+Études de cas
+دراسات الحالة
+
+Step inside
+Entrez dans
+ادخل إلى
+
+each one.
+chacun.
+كل واحد.
+
+The problem, the build and the screens, each told in the project's own colours.
+Le problème, la construction et les écrans, dans les couleurs de chaque projet.
+المشكلة والبناء والشاشات، كلٌّ بألوان المشروع.
+
+Read the story →
+Lire le récit →
+اقرأ القصة ←
+
+Swipe through
+Parcourez
+تصفّح
+
+the work.
+les projets.
+الأعمال.
+
+One card, one story. Slide sideways and open the one that catches you.
+Une carte, une histoire. Glissez et ouvrez celle qui vous attire.
+لكل بطاقة قصة. مرّر جانبيًا وافتح ما يشدّك.
+
+Start swiping
+Commencer
+ابدأ التمرير
+
+Filter by kind
+Filtrer par type
+تصفية حسب النوع
+
+Orbit
+Orbite
+المدار
+
+List
+Liste
+القائمة
+
+projects shown
+projets affichés
+مشاريع معروضة
+
+Open the case study
+Ouvrir l’étude de cas
+افتح دراسة الحالة
+
+Open the live demo
+Ouvrir la démo
+افتح العرض الحي
+
+Ask about this project
+Poser une question
+اسأل عن هذا المشروع
+
+Visit site
+Voir le site
+زيارة الموقع
+
+Project
+Projet
+المشروع
+
+What it does
+Ce qu’il fait
+ماذا يفعل
+
+Type
+Type
+النوع
+
+Read the case study
+Lire l’étude de cas
+اقرأ دراسة الحالة
+
+Nothing in this orbit yet.
+Rien sur cette orbite pour l’instant.
+لا شيء في هذا المدار بعد.
+
+Show every project
+Voir tous les projets
+عرض كل المشاريع
+
+${0} ${1} case study
+Étude de cas ${0} ${1}
+دراسة حالة ${0} ${1}
+
+All work
+Tous les projets
+كل الأعمال
+
+Visit
+Visite
+الزيارة
+
+(done)
+ (fait)
+ (تم)
+
+(still to do)
+ (à faire)
+ (لم يتم بعد)
+
+Held
+Réservé
+محجوز
+
+Paid
+Payé
+مدفوع
+
+Expired
+Expiré
+منتهي
+
+Mark paid: ${0}
+Marquer payé : ${0}
+تأشير الدفع: ${0}
+
+Mark paid
+Marquer payé
+تأشير الدفع
+
+Sample data
+Données d’exemple
+بيانات نموذجية
+
+, view full screen
+, voir en plein écran
+، عرض بملء الشاشة
+
+Picture viewer
+Visionneuse
+عارض الصور
+
+Close the viewer
+Fermer la visionneuse
+إغلاق العارض
+
+Previous picture
+Image précédente
+الصورة السابقة
+
+Show ${0}
+Afficher ${0}
+عرض ${0}
+
+Next picture
+Image suivante
+الصورة التالية
+
+Trip
+Voyage
+الرحلة
+
+Book a trip
+Réserver un voyage
+احجز رحلة
+
+Start over
+Recommencer
+ابدأ من جديد
+
+A visitor sees
+Le visiteur voit
+ما يراه الزائر
+
+Watermarked preview, safe to show anyone.
+Aperçu filigrané, montrable à tous.
+معاينة بعلامة مائية، آمنة للعرض.
+
+Sample picture with a watermark
+Image d’exemple filigranée
+صورة نموذجية بعلامة مائية
+
+A buyer downloads
+L’acheteur télécharge
+ما يحمّله المشتري
+
+The clean original, sent through a signed download link.
+L’original propre, envoyé par un lien signé.
+الأصل النظيف عبر رابط تحميل موقّع.
+
+Sample picture without a watermark
+Image d’exemple sans filigrane
+صورة نموذجية دون علامة
+
+Who is looking
+Qui regarde
+من يشاهد
+
+Illustration
+Illustration
+رسم توضيحي
+
+Your spot
+Votre place
+مكانك
+
+Seat ${0}
+Place ${0}
+المقعد ${0}
+
+${0} is held. Pay by bank transfer before the time runs out.
+${0} est réservé. Payez par virement avant la fin du délai.
+تم حجز ${0}. ادفع بتحويل بنكي قبل انتهاء المهلة.
+
+${0} is free again.
+${0} est de nouveau libre.
+أصبح ${0} متاحًا من جديد.
+
+Pick a free seat.
+Choisissez une place libre.
+اختر مقعدًا متاحًا.
+
+Own-vehicle spot selected.
+Place avec véhicule personnel choisie.
+اخترت المشاركة بسيارتك.
+
+Seat ${0} selected.
+Place ${0} choisie.
+اخترت المقعد ${0}.
+
+Front
+Avant
+المقدمة
+
+Seats on the bus
+Places du bus
+مقاعد الحافلة
+
+Seat ${0}, ${1}
+Place ${0}, ${1}
+المقعد ${0}، ${1}
+
+Join in my own vehicle
+Venir avec mon véhicule
+الانضمام بسيارتي
+
+Release it
+Libérer
+إلغاء الحجز
+
+Hold for 48 hours
+Réserver 48 heures
+احجز لمدة 48 ساعة
+
+taken
+prise
+محجوز
+
+free
+libre
+متاح
+
+selected
+choisie
+مختار
+
+held
+réservée
+محجوز مؤقتًا
+
+Illustration of the booking site on a laptop and a phone
+Illustration du site de réservation sur ordinateur et téléphone
+رسم لموقع الحجز على حاسوب وهاتف
+
+Photos
+Photos
+الصور
+
+Shop
+Boutique
+المتجر
+
+Book a seat
+Réserver
+احجز مقعدًا
+
+Pick your seat.
+Choisissez votre place.
+اختر مقعدك.
+
+Choose a seat
+Choisir une place
+اختر مقعدًا
+
+Seat 2B held
+Place 2B réservée
+المقعد 2B محجوز
+
+Time check
+L’heure
+التوقيت
+
+Our two
+Nos deux
+سماؤنا
+
+skies.
+ciels.
+وسماؤك.
+
+Comparing your clock with mine.
+Comparaison de nos horloges.
+جارٍ مقارنة ساعتك بساعتي.
+
+Where you are
+Chez vous
+حيث أنت
+
+Your local time
+Votre heure locale
+توقيتك المحلي
+
+ABCD
+ABCD
+ABCD
+
+No active bookings yet.
+Aucune réservation active.
+لا حجوزات نشطة بعد.
+
+${0} active ${1}. ${2} left.
+${0} ${1} actives. Reste ${2}.
+الحجوزات النشطة: ${0} (${1}). المتبقي: ${2}.
+
+booking
+réservation
+حجز
+
+bookings
+réservations
+حجوزات
+
+Three in a row: booking now pauses for three months.
+Trois de suite : les réservations font une pause de trois mois.
+ثلاثة متتالية: يتوقف الحجز ثلاثة أشهر.
+
+Traveller A
+Voyageur A
+المسافر A
+
+Traveller B
+Voyageur B
+المسافر B
+
+Traveller C
+Voyageur C
+المسافر C
+
+Traveller D
+Voyageur D
+المسافر D
+
+Seat 2B
+Place 2B
+المقعد 2B
+
+Seat 1A
+Place 1A
+المقعد 1A
+
+Seat 3D
+Place 3D
+المقعد 3D
+
+Own vehicle
+Véhicule personnel
+سيارة خاصة
+
+Send my note
+Envoyer mon message
+أرسل رسالتي
+
+Send on WhatsApp
+Envoyer par WhatsApp
+أرسل عبر WhatsApp
+
+Send by email
+Envoyer par e-mail
+أرسل بالبريد
+
+Sealed and ready to send.
+Cacheté, prêt à partir.
+الرسالة مختومة وجاهزة للإرسال.
+
+Now your email, so I can reply.
+Votre e-mail, pour que je réponde.
+الآن بريدك لأتمكن من الرد.
+
+Add your name to seal it.
+Ajoutez votre nom pour cacheter.
+أضف اسمك لختم الرسالة.
+
+Add your name and email to seal it.
+Ajoutez votre nom et e-mail pour cacheter.
+أضف اسمك وبريدك لختم الرسالة.
+
+That was quick. Give it a few seconds, then send again.
+C’était rapide. Attendez quelques secondes puis renvoyez.
+كان ذلك سريعًا. انتظر ثوانٍ ثم أعد الإرسال.
+
+You have sent a few notes just now. Please wait a few minutes before sending another.
+Vous venez d’envoyer plusieurs messages. Patientez quelques minutes.
+أرسلت عدة رسائل للتو. انتظر بضع دقائق قبل إرسال أخرى.
+
+Contact details aren't set up yet, so nothing was sent.
+Les coordonnées ne sont pas encore configurées : rien n’a été envoyé.
+بيانات التواصل غير مهيأة بعد، فلم يُرسل شيء.
+
+Sending from this page isn't switched on yet. Your words are still here, so please use one of these.
+L’envoi depuis cette page n’est pas encore actif. Votre texte est conservé : utilisez l’une de ces options.
+الإرسال من هذه الصفحة غير مفعّل بعد. كلماتك ما زالت هنا، فاستعمل أحد هذه الخيارات.
+
+That didn't send. Your words are still here, so please try again.
+L’envoi a échoué. Votre texte est conservé, réessayez.
+لم يتم الإرسال. كلماتك ما زالت هنا، حاول مجددًا.
+
+What do you need?
+De quoi avez-vous besoin ?
+ماذا تحتاج؟
+
+When?
+Quand ?
+متى؟
+
+Your name
+Votre nom
+اسمك
+
+How should I call you?
+Comment dois-je vous appeler ?
+بماذا أناديك؟
+
+Anything else? (optional)
+Autre chose ? (facultatif)
+شيء آخر؟ (اختياري)
+
+One or two lines about your idea
+Une ou deux lignes sur votre idée
+سطر أو سطران عن فكرتك
+
+Company
+Société
+الشركة
+
+Send by email instead
+Envoyer plutôt par e-mail
+أرسل بالبريد بدلًا من ذلك
+
+Send on WhatsApp instead
+Envoyer plutôt par WhatsApp
+أرسل عبر WhatsApp بدلًا من ذلك
+
+Your details are only used to reply to you.
+Vos informations servent seulement à vous répondre.
+تُستعمل بياناتك للرد عليك فقط.
+
+To:
+À :
+إلى:
+
+From:
+De :
+من:
+
+your idea
+votre idée
+فكرتك
+
+Hi
+Bonjour
+مرحبًا
+
+, I'm
+, je suis
+، أنا
+
+your name
+votre nom
+اسمك
+
+. I'd like help with
+. J’ai besoin d’aide pour
+. أحتاج مساعدة في
+
+. Timing:
+. Délai :
+. التوقيت:
+
+Talk soon.
+À bientôt.
+إلى اللقاء.
+
+Sending your note.
+Envoi de votre message.
+جارٍ إرسال رسالتك.
+
+SendScene.tsx::Your note is on its way.
+Votre message est en route.
+وصلتني رسالتك، على الراس والعين.
+
+Your note is on its way.
+Votre message est en route.
+رسالتك في الطريق.
+
+Talk soon${0}.
+À bientôt${0}.
+إلى اللقاء قريبًا${0}.
+
+Hello
+Bonjour
+مرحبًا
+
+Sealing your letter
+Cachetage de votre lettre
+جارٍ ختم رسالتك
+
+Thank you, ${0}.
+Merci, ${0}.
+شكرًا يا ${0}.
+
+Thank you.
+Merci.
+شكرًا.
+
+Project note from ${0}
+Message de projet de ${0}
+رسالة مشروع من ${0}
+
+New project note from ${0}
+Nouveau message de projet de ${0}
+رسالة مشروع جديدة من ${0}
+
+Dribbble
+Dribbble
+Dribbble
+
+Behance
+Behance
+Behance
+
+a website
+un site web
+موقع
+
+Booking or shop
+Réservation ou boutique
+حجز أو متجر
+
+online booking or a shop
+une réservation en ligne ou une boutique
+حجز عبر الإنترنت أو متجر
+
+a dashboard
+un tableau de bord
+لوحة تحكم
+
+a mobile app
+une application mobile
+تطبيق هاتف
+
+Secure web app
+Application web sûre
+تطبيق ويب آمن
+
+a secure web app
+une application web sûre
+تطبيق ويب آمن
+
+SEO and speed
+Référencement et vitesse
+الظهور والسرعة
+
+as soon as we can
+dès que possible
+في أقرب وقت
+
+In a few months
+Dans quelques mois
+خلال أشهر
+
+in the next few months
+dans les prochains mois
+خلال الأشهر المقبلة
+
+Just exploring
+Je me renseigne
+أستكشف فقط
+
+I am just exploring
+je me renseigne seulement
+أستكشف فقط
+
+something new
+quelque chose de nouveau
+شيء جديد
+
+Hi MTM, I'm ${0}.
+Bonjour MTM, je suis ${0}.
+مرحبًا MTM، أنا ${0}.
+
+I'd like help with ${0}.
+J’ai besoin d’aide pour ${0}.
+أحتاج مساعدة في ${0}.
+
+Timing: ${0}.
+Délai : ${0}.
+التوقيت: ${0}.
+
+Reply to: ${0}
+Répondre à : ${0}
+الرد على: ${0}
