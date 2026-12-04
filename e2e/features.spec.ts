@@ -47,16 +47,16 @@ test("the work page filters and picks projects", async ({ page }) => {
   await expect(rows).toHaveCount(1);
   {
     await expect(card.getByRole("heading", { level: 2 })).toHaveText("Habit tracker");
-    await expect(page.getByRole("button", { name: "Altio" })).toBeDisabled();
+    await expect(page.locator(".planet", { hasText: "Altio" })).toHaveAttribute("aria-disabled", "true");
   }
   await page.getByRole("button", { name: "All", exact: true }).click();
   await expect(rows).toHaveCount(5);
 
-  await page.getByRole("button", { name: "Theo Hartley" }).click();
+  await page.locator(".planet", { hasText: "Theo Hartley" }).focus();
   await expect(card.getByRole("link", { name: "Open the case study" })).toBeVisible();
   await expect(card.getByRole("link", { name: /Visit site/ })).toHaveAttribute("href", "https://theohartley.altioagency.com");
   // A project with nothing live yet offers no visit link.
-  await page.getByRole("button", { name: "Habit tracker" }).click();
+  await page.locator(".planet", { hasText: "Habit tracker" }).focus();
   await expect(card.getByRole("link", { name: "Open the case study" })).toHaveAttribute("href", "/work/habit-tracker/");
   await expect(card.getByRole("link", { name: /Visit site/ })).toHaveCount(0);
   await page.getByRole("button", { name: "List", exact: true }).click();

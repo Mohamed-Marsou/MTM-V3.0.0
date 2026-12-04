@@ -37,7 +37,7 @@ test("the work page shows planets on tablets and desktops, and a list on phones"
   await expect(planets).toHaveCount(5);
   await expect(planets.filter({ hasText: "Habit tracker" }).locator(".pBadge")).toHaveText("Incoming");
   await expect(planets.filter({ hasText: "Altio" }).locator(".pBadge")).toHaveText("Latest");
-  await planets.filter({ hasText: "Deverda" }).click();
+  await planets.filter({ hasText: "Deverda" }).focus();
   await expect(page.locator(".planetCard h2")).toHaveText("Deverda");
   await expect(page.locator(".planetCard").getByRole("link", { name: "Open the case study" })).toHaveAttribute("href", "/work/deverda/");
   await page.getByRole("button", { name: "Shops" }).click();

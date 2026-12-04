@@ -98,14 +98,15 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
               const visible = fits(project);
               const selected = current.slug === project.slug;
               return (
-                <button
+                <Link
                   key={project.slug}
-                  type="button"
+                  href={linkFor(project)}
+                  data-cursor-kind="view"
                   className={`planet ${PLANET_COLOR[project.cover]}${selected ? " on" : ""}${visible ? "" : " off"}`}
                   style={{ left: `${place.x}%`, top: `${place.y}%` } as CSSProperties}
-                  aria-pressed={selected}
-                  disabled={!visible}
-                  onClick={() => setPicked(project.slug)}
+                  aria-disabled={!visible || undefined}
+                  tabIndex={visible ? undefined : -1}
+                  onFocus={() => setPicked(project.slug)}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse" && visible) setPicked(project.slug);
                   }}
@@ -113,7 +114,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                   <span className="disc" aria-hidden="true" />
                   <span className="pName">{project.shortTitle}</span>
                   {project.badge && <span className={`pBadge ${project.badge === "Incoming" ? "coming" : ""}`}>{project.badge}</span>}
-                </button>
+                </Link>
               );
             })}
           </div>
