@@ -1,5 +1,5 @@
 // Each case study wears the look of its own project: its colours, type and
-// shapes. The look holds in both site themes, as the real product would.
+// shapes, with a light and a dark palette that follow the site's theme.
 .csPage[class*="skin-"] { background: var(--bg); color: var(--ink); padding-bottom: 72px; --glow: transparent; }
 .csPage[class*="skin-"] h1,
 .csPage[class*="skin-"] h2,
@@ -34,7 +34,7 @@
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 .csPage.skin-altio .disp { font-weight: 800; letter-spacing: -.03em; }
-.csPage.skin-altio em { background: none; color: #125ae6; -webkit-text-fill-color: currentColor; font-style: normal; }
+.csPage.skin-altio em { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; font-style: normal; }
 
 // Halfway: cream and espresso, heavy type, an amber marker under the key words.
 .csPage.skin-halfway {
@@ -45,7 +45,7 @@
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 .csPage.skin-halfway .disp { font-weight: 800; letter-spacing: -.035em; }
-.csPage.skin-halfway em { background: linear-gradient(transparent 62%, #f2b233 62%, #f2b233 92%, transparent 92%); color: inherit; -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-style: italic; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.csPage.skin-halfway em { background: linear-gradient(transparent 62%, var(--marker, #f2b233) 62%, var(--marker, #f2b233) 92%, transparent 92%); color: inherit; -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-style: italic; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .csPage.skin-halfway .kicker { color: var(--muted); font-family: var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
 .csPage.skin-halfway .csVisit { background: #f2b233; color: #1c1612; box-shadow: 0 6px 0 -2px #d99a1c; }
 .csPage.skin-halfway .csShotFrame { border-radius: 64px 64px 24px 24px; }
@@ -55,18 +55,18 @@
 // Theo Hartley: field atlas. Paper grid, serif headlines, square hard shadows.
 .csPage.skin-theo {
   --bg: #e9eef4; --surface: #ffffff; --surface2: #dde4ee; --ink: #0a1230; --muted: #3b4466; --line: rgba(10, 18, 48, .2);
-  --ember: #2336c9; --peri: #2336c9; --on-ember: #ffffff; --band: #2336c9; --on-band: #ffffff; --edge: 1px solid #0a1230;
-  --cardshadow: 8px 8px 0 #0a1230; --radius: 0px; --radius-s: 0px; --radius-btn: 0px;
+  --ember: #2336c9; --peri: #2336c9; --on-ember: #ffffff; --band: #2336c9; --on-band: #ffffff; --edge: 1px solid #0a1230; --hard: #0a1230; --grid: rgba(10, 18, 48, .05);
+  --cardshadow: 8px 8px 0 var(--hard); --radius: 0px; --radius-s: 0px; --radius-btn: 0px;
   --display: var(--font-serif), Georgia, serif;
   font-family: var(--font-instrument), system-ui, sans-serif;
-  background-image: linear-gradient(rgba(10, 18, 48, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 18, 48, .05) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 .csPage.skin-theo .disp { font-weight: 400; letter-spacing: -.02em; }
-.csPage.skin-theo em { background: none; color: #2336c9; -webkit-text-fill-color: currentColor; font-style: italic; }
+.csPage.skin-theo em { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; font-style: italic; }
 .csPage.skin-theo .kicker, .csPage.skin-theo .btn, .csPage.skin-theo .tags span { font-family: var(--font-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
 .csPage.skin-theo .tags span { border-radius: 0; }
-.csPage.skin-theo .csVisit { box-shadow: 6px 6px 0 #0a1230; }
+.csPage.skin-theo .csVisit { box-shadow: 6px 6px 0 var(--hard); }
 .csPage.skin-theo .csCover, .csPage.skin-theo .csShotFrame, .csPage.skin-theo .csDemo { border-radius: 0; }
 
 // Deverda: deep olive and argan gold, quiet serif.
@@ -77,7 +77,7 @@
   --display: var(--font-serif), Georgia, serif;
 }
 .csPage.skin-deverda .disp { font-weight: 400; }
-.csPage.skin-deverda em { background: none; color: #dcb768; -webkit-text-fill-color: currentColor; }
+.csPage.skin-deverda em { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; }
 .csPage.skin-deverda .kicker { color: var(--muted); letter-spacing: .22em; text-transform: uppercase; }
 
 // Habit tracker: a calm journal in sage and ink.
@@ -88,7 +88,7 @@
   --display: var(--font-serif), Georgia, serif;
 }
 .csPage.skin-habit .disp { font-weight: 400; }
-.csPage.skin-habit em { background: none; color: #1f6a48; -webkit-text-fill-color: currentColor; font-style: italic; }
+.csPage.skin-habit em { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; font-style: italic; }
 .csPage.skin-habit .kicker { color: var(--muted); }
 
 // On a project page the navigation turns to glass and takes the page's colours.
@@ -111,3 +111,35 @@
 .site:has(main.skin-deverda) .navbar .pill { background: color-mix(in srgb, var(--surface) 78%, transparent); }
 // The logo is never repainted: it keeps its own peach and lavender on every page.
 .site:has(main[class*="skin-"]) .navbar .logo { --ember: #ff9e6b; --peri: #9dacff; }
+
+// ---------- The other theme ----------
+:root:not([data-theme="light"]) .csPage.skin-altio {
+  --bg: #0b0e16; --surface: #141926; --surface2: #1c2333; --ink: #f2f4f9; --muted: #aeb5c6; --line: rgba(242, 244, 249, .13); --ember: #6f9dff; --peri: #6f9dff; --on-ember: #08112a;
+  --band: #125ae6; --on-band: #ffffff; --cardshadow: 0 18px 48px rgba(0, 0, 0, .35);
+}
+:root:not([data-theme="light"]) .site:has(main.skin-altio) .navbar { --bg: #0b0e16; --surface: #141926; --ink: #f2f4f9; --muted: #aeb5c6; --line: rgba(242, 244, 249, .13); --ember: #6f9dff; --on-ember: #08112a; }
+:root:not([data-theme="light"]) .csPage.skin-halfway {
+  --bg: #17110d; --surface: #231b15; --surface2: #2e241c; --ink: #f5f0e8; --muted: #c3b7a9; --line: rgba(245, 240, 232, .13); --ember: #f2b233; --peri: #f2b233; --on-ember: #1c1612;
+  --band: #f2b233; --on-band: #1c1612; --cardshadow: 0 18px 44px rgba(0, 0, 0, .4); --marker: #8a5d06;
+}
+:root:not([data-theme="light"]) .site:has(main.skin-halfway) .navbar { --bg: #17110d; --surface: #231b15; --ink: #f5f0e8; --muted: #c3b7a9; --line: rgba(245, 240, 232, .13); --ember: #f2b233; --on-ember: #1c1612; }
+:root:not([data-theme="light"]) .csPage.skin-theo {
+  --bg: #0a1230; --surface: #121c44; --surface2: #1a2656; --ink: #e9eef4; --muted: #b4bddb; --line: rgba(233, 238, 244, .18); --ember: #97a6ff; --peri: #97a6ff; --on-ember: #0a1230;
+  --band: #2336c9; --on-band: #ffffff; --edge: 1px solid #7f8fe0; --hard: #2f43d6; --grid: rgba(233, 238, 244, .05);
+}
+:root:not([data-theme="light"]) .site:has(main.skin-theo) .navbar { --bg: #0a1230; --surface: #121c44; --ink: #e9eef4; --muted: #b4bddb; --line: rgba(233, 238, 244, .18); --ember: #97a6ff; --on-ember: #0a1230; }
+:root:not([data-theme="light"]) .csPage.skin-habit {
+  --bg: #0f1913; --surface: #17241c; --surface2: #203027; --ink: #ecf2e8; --muted: #b0c0b3; --line: rgba(236, 242, 232, .13); --ember: #6fd0a0; --peri: #6fd0a0; --on-ember: #0f1913;
+  --band: #1f6a48; --on-band: #ffffff; --cardshadow: 0 14px 40px rgba(0, 0, 0, .35);
+}
+:root:not([data-theme="light"]) .site:has(main.skin-habit) .navbar { --bg: #0f1913; --surface: #17241c; --ink: #ecf2e8; --muted: #b0c0b3; --line: rgba(236, 242, 232, .13); --ember: #6fd0a0; --on-ember: #0f1913; }
+:root[data-theme="light"] .csPage.skin-deverda {
+  --bg: #f6f1e4; --surface: #fffcf4; --surface2: #ece4d0; --ink: #17201a; --muted: #4d574c; --line: rgba(23, 32, 26, .14); --ember: #775708; --peri: #775708; --on-ember: #ffffff;
+  --band: #1b2a22; --on-band: #f4eddd; --cardshadow: 0 18px 44px rgba(80, 64, 20, .1);
+}
+:root[data-theme="light"] .site:has(main.skin-deverda) .navbar { --bg: #f6f1e4; --surface: #fffcf4; --ink: #17201a; --muted: #4d574c; --line: rgba(23, 32, 26, .14); --ember: #775708; --on-ember: #ffffff; }
+// Halfway's amber button and band keep dark words in both themes.
+:root:not([data-theme="light"]) .csPage.skin-halfway .csNext { --band: #f2b233; --on-band: #1c1612; }
+// Glass over dark pages keeps more colour; over the light Deverda page, less.
+:root:not([data-theme="light"]) .site:has(main[class*="skin-"]) .navbar .pill { background: color-mix(in srgb, var(--surface) 74%, transparent); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+:root[data-theme="light"] .site:has(main.skin-deverda) .navbar .pill { background: color-mix(in srgb, var(--surface) 55%, transparent); }
