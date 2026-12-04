@@ -218,7 +218,7 @@ The contact form is delivered by an outside service, and WhatsApp is an outside 
 Le formulaire est acheminé par un service externe, et WhatsApp est une application externe, avec leurs propres pages.
 تُوصَّل رسائل النموذج عبر خدمة خارجية، وWhatsApp تطبيق خارجي، ولكل منهما صفحاته.
 
-The site is in English only for now.
+The site is available in English, French and Arabic.
 Le site existe en anglais, en français et en arabe.
 الموقع متاح بالإنجليزية والفرنسية والعربية.
 
