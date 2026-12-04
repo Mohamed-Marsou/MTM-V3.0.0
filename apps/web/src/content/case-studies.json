@@ -3,7 +3,7 @@
     "slug": "altio",
     "skin": "altio",
     "words": {
-      "kicker": "Agency file",
+      "kicker": "Project file",
       "brief": "The ask",
       "log": "How it works",
       "proof": "Under the surface",
@@ -25,11 +25,11 @@
     },
     "title": {
       "text": "Altio,",
-      "accent": "built to win clients."
+      "accent": "a website I created."
     },
-    "lead": "The website of my own agency: custom websites and web apps for local businesses in Morocco, with a free homepage design before anyone pays.",
+    "lead": "A website I designed and built: custom pages, project showcases and a content dashboard, in three languages.",
     "tags": [
-      "Next.js",
+      "Website",
       "SEO",
       "Three languages",
       "Dashboard"
@@ -46,48 +46,32 @@
       {
         "label": "Languages",
         "value": "English, French, Arabic"
-      },
-      {
-        "label": "Built with",
-        "value": "Next.js, TypeScript"
       }
     ],
     "coverCaption": "The live home page",
     "brief": {
       "title": {
-        "text": "Show the work",
-        "accent": "before the invoice."
+        "text": "Clear on every",
+        "accent": "screen."
       },
-      "text": "Local owners want to see something before they trust an agency. The whole site is built around one offer: a homepage design in 48 hours, paid for only if they love it.",
+      "text": "The goal was a site that says plainly what it offers, shows real projects and makes getting in touch easy.",
       "checks": [
-        "One clear offer",
-        "WhatsApp one tap away",
-        "Four services, plainly said",
-        "Real projects to open"
+        "Clear pages",
+        "Contact one tap away",
+        "Real projects to open",
+        "Content you can edit"
       ]
     },
     "log": {
       "title": {
-        "text": "Three ways it",
-        "accent": "earns trust."
+        "text": "Three things it",
+        "accent": "gets right."
       },
       "lead": "What a visitor meets, in order.",
       "entries": [
         {
-          "title": "Four services, one team",
-          "text": "From a first website to a platform that runs the business, each service starts with the free design.",
-          "image": {
-            "src": "altio/services",
-            "alt": "The Altio services page showing four stacked services",
-            "width": 1800,
-            "height": 1125,
-            "widths": [
-              640,
-              960,
-              1200,
-              1800
-            ]
-          }
+          "title": "Easy to read",
+          "text": "Each page has one job, with short words and a clear next step."
         },
         {
           "title": "Projects that open",
@@ -277,7 +261,6 @@
     "lead": "An argan oil beauty store, redesigned from end to end, then hosted and maintained, with a big jump in search visibility in the UAE.",
     "tags": [
       "E-commerce",
-      "Shopify",
       "Redesign",
       "SEO",
       "Hosting"
@@ -290,10 +273,6 @@
       {
         "label": "Market",
         "value": "United Arab Emirates"
-      },
-      {
-        "label": "Platform",
-        "value": "Shopify"
       },
       {
         "label": "Status",
@@ -589,8 +568,7 @@
     "tags": [
       "Booking engine",
       "Dashboard",
-      "Secure sign-in",
-      "Express"
+      "Secure sign-in"
     ],
     "facts": [
       {
@@ -604,10 +582,6 @@
       {
         "label": "Brand",
         "value": "Fictional, made for the template"
-      },
-      {
-        "label": "Built with",
-        "value": "Next.js, Express, Prisma"
       }
     ],
     "coverCaption": "Illustrations of the booking site",
@@ -1284,7 +1258,7 @@
     },
     "next": {
       "project": "altio",
-      "title": "Altio, built to win clients"
+      "title": "Altio, a website I created"
     }
   }
 ]

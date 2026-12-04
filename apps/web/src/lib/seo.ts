@@ -20,7 +20,7 @@ export type SocialImage =
  * exception to WebP: some apps that preview links do not show WebP.
  */
 export function socialImage(name: SocialImage = "home") {
-  return { url: `/og/${name}.jpg`, width: 1200, height: 630, alt: `${site.name}, designer and developer.` };
+  return { url: `/og/${name}.jpg`, width: 1200, height: 630, alt: `${site.name}, software engineer.` };
 }
 
 /** True only for the real site: preview builds ask search engines to stay away. */
@@ -87,7 +87,6 @@ export function siteGraph() {
         address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.countryCode },
         ...(contactConfig.email && { email: `mailto:${contactConfig.email}` }),
         ...(contactConfig.whatsapp && { telephone: `+${contactConfig.whatsapp}` }),
-        worksFor: { "@type": "Organization", name: site.studio },
         sameAs: [contactConfig.instagram, contactConfig.linkedin, contactConfig.dribbble, contactConfig.behance, contactConfig.github].filter(Boolean),
       },
       {

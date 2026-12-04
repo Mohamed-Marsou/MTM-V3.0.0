@@ -16,12 +16,11 @@ const mark = `<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3"
   <circle cx="18.8" cy="5.2" r="4.2" fill="#ff9e6b"/>`;
 
 const CARDS: { file: string; kicker: string; title: string }[] = [
-  { file: "home", kicker: "MTM · Designer and developer", title: "The work <em>is</em><br>the <em>portrait.</em>" },
-  { file: "about", kicker: "About MTM", title: "Pretty is<br>the start.<br><em>I build what's<br>underneath.</em>" },
+  { file: "home", kicker: "MTM · Software engineer", title: "I build things<br><em>that hold up.</em>" },
+  { file: "about", kicker: "About MTM", title: "Beautiful things,<br><em>made useful.</em>" },
   { file: "work", kicker: "Selected work", title: "Made to<br><em>be used.</em>" },
   { file: "case-study", kicker: "Case study", title: "How it was<br><em>built.</em>" },
-  { file: "services", kicker: "Services", title: "Free design<br><em>in 48 hours.</em>" },
-  { file: "faq", kicker: "Questions", title: "Straight<br><em>answers.</em>" },
+  { file: "services", kicker: "What I build", title: "Many shapes.<br><em>One standard.</em>" },
   { file: "blog", kicker: "The MTM blog", title: "Notes from<br><em>the night side.</em>" },
   { file: "contact", kicker: "Contact MTM", title: "Let's make<br>it <em>glow.</em>" },
   { file: "cv", kicker: "Curriculum vitae", title: "The short<br><em>version.</em>" },

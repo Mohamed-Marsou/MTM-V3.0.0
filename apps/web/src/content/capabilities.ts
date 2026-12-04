@@ -1,6 +1,6 @@
 import type { IconName } from "./icons";
 
-export type CapabilityId = "seo" | "mobile" | "dashboard" | "secure" | "apps";
+export type CapabilityId = "seo" | "apps" | "dashboard" | "mobile" | "automation";
 
 export interface Capability {
   id: CapabilityId;
@@ -12,9 +12,9 @@ export interface Capability {
 }
 
 export const capabilities: Capability[] = [
-  { id: "seo", name: "SEO", line: "Built so search engines can read it.", tone: "tEmber", icon: "seo" },
-  { id: "mobile", name: "Mobile friendly", line: "Phones first, then every screen above.", tone: "tPeri", icon: "mobile" },
-  { id: "dashboard", name: "Dashboards", line: "Run your business without touching code.", tone: "tMint", icon: "dashboard" },
-  { id: "secure", name: "Secure apps", line: "Sign-ins, roles and checks from the start.", tone: "tRose", icon: "secure" },
-  { id: "apps", name: "Mobile apps", line: "Product design for the small screen.", tone: "tGold", icon: "apps" },
+  { id: "seo", name: "SEO", line: "Pages search engines can read and people want to open.", tone: "tEmber", icon: "seo" },
+  { id: "apps", name: "Secure mobile apps", line: "Safe sign-in and protected data, on a screen that fits your hand.", tone: "tRose", icon: "secure" },
+  { id: "dashboard", name: "Custom dashboards", line: "The numbers and controls you need, without the clutter.", tone: "tMint", icon: "dashboard" },
+  { id: "mobile", name: "Mobile friendly", line: "Designed for phones first, then every larger screen.", tone: "tPeri", icon: "mobile" },
+  { id: "automation", name: "Automations", line: "Repetitive work that runs on its own.", tone: "tGold", icon: "check" },
 ];

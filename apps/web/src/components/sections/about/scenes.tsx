@@ -184,52 +184,6 @@ export function DashboardScene() {
   );
 }
 
-const ATTACKS = [
-  "Blocked: code hidden in a search field",
-  "Blocked: too many password attempts",
-  "Blocked: script inside a form message",
-  "Blocked: private file without sign-in",
-];
-
-export function SecureScene() {
-  const [attacks, setAttacks] = useState(0);
-  const log = Array.from({ length: Math.min(attacks, 3) }, (_, index) => ({
-    id: attacks - index,
-    text: ATTACKS[(attacks - 1 - index) % ATTACKS.length],
-  }));
-  const hit = attacks === 0 ? "" : attacks % 2 ? "hitA" : "hitB";
-
-  return (
-    <div className="scene tRose">
-      <div className="sceneTop">
-        <p className="disp sceneTitle">Locked from day one</p>
-        <small>Illustration</small>
-      </div>
-      <div className="vault" aria-hidden="true">
-        <svg className={`hex ${hit}`} viewBox="0 0 100 100">
-          <polygon className="h1x" points="50,2 92,26 92,74 50,98 8,74 8,26" />
-          <polygon className="h2x" points="50,13 82,31.5 82,68.5 50,87 18,68.5 18,31.5" />
-          <polygon className="core" points="50,26 71,38 71,62 50,74 29,62 29,38" />
-          <path className="lock" d="M42 49h16v13H42zM45 49v-4a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span className="req q1">Page visit</span>
-        <span className="req bad q2">Injection</span>
-        <span className="req q3">Signed-in owner</span>
-        <span className="req bad q4">Password guessing</span>
-      </div>
-      <div className="logRow">
-        <ul className="log" aria-live="polite">
-          {log.length === 0 ? <li>Watching every request.</li> : log.map((line) => <li key={line.id}>{line.text}</li>)}
-        </ul>
-        <button type="button" className="btn ghost compact" onClick={() => setAttacks((value) => value + 1)}>
-          Try to break in
-        </button>
-      </div>
-      <Checks items={["Sign-in and roles", "Two-step codes", "Checked input", "Spam guard", "Private files"]} />
-    </div>
-  );
-}
-
 type Tab = "today" | "book" | "me";
 
 const TABS: { id: Tab; label: string }[] = [
@@ -244,9 +198,9 @@ export function AppsScene() {
   const [tab, setTab] = useState<Tab>("today");
   const shift = TABS.findIndex((item) => item.id === tab) * -33.3333;
   return (
-    <div className="scene tGold">
+    <div className="scene tRose">
       <div className="sceneTop">
-        <p className="disp sceneTitle">Made for thumbs</p>
+        <p className="disp sceneTitle">Safe in your hand</p>
         <small>Tap the tabs</small>
       </div>
       <div className="apps">
@@ -293,7 +247,38 @@ export function AppsScene() {
           </div>
         </div>
       </div>
-      <Checks items={["Product design", "Thumb-first flows", "Notifications", "Onboarding"]} />
+      <Checks items={["Safe sign-in", "Protected data", "Thumb-first flows", "Notifications"]} />
+    </div>
+  );
+}
+
+const FLOW = ["A new booking arrives", "A confirmation is sent", "The calendar is updated", "A reminder goes out the day before"];
+
+export function AutomationScene() {
+  const [runs, setRuns] = useState(0);
+  return (
+    <div className="scene tGold">
+      <div className="sceneTop">
+        <p className="disp sceneTitle">Runs on its own</p>
+        <small>Illustration</small>
+      </div>
+      {/* Keyed, so every run plays the steps again from the first. */}
+      <ol key={runs} className="flow">
+        {FLOW.map((step, index) => (
+          <li key={step} style={{ animationDelay: `${index * 450}ms` }}>
+            {step}
+          </li>
+        ))}
+      </ol>
+      <div className="logRow">
+        <p className="flowNote" aria-live="polite">
+          {runs === 0 ? "No one has to remember any of it." : `Run ${runs + 1}: done without a click in between.`}
+        </p>
+        <button type="button" className="btn ghost compact" onClick={() => setRuns((value) => value + 1)}>
+          Run it again
+        </button>
+      </div>
+      <Checks items={["Confirmations", "Reminders", "Reports", "Data sync"]} />
     </div>
   );
 }

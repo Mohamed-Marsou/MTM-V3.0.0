@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { languages, navLinks, pages, site } from "@/config/site";
-import { crafts } from "@/content/about";
 import { filterPosts, gridSpans, isPublished, monthsOf, neighbours, splitTitle, toCard, pageOf } from "@/lib/blog";
 import { getPosts } from "@/lib/content/repository";
 import { escapeXml, rssFeed } from "@/lib/feed";
@@ -31,12 +30,6 @@ describe("blog pages", () => {
   });
 });
 
-describe("the craft table", () => {
-  it("gives every craft its own drawing", () => {
-    expect(new Set(crafts.map((craft) => craft.icon)).size).toBe(crafts.length);
-  });
-});
-
 describe("pages", () => {
   it("has a page file behind every link", () => {
     for (const page of Object.values(pages)) {
@@ -45,7 +38,7 @@ describe("pages", () => {
   });
 
   it("keeps the blog in the navigation under its own name", () => {
-    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "Services", "Blog", "FAQ"]);
+    expect(navLinks.map((link) => link.label)).toEqual(["About", "Work", "What I build", "Blog"]);
     expect(pages.blog.href).toBe("/blog/");
   });
 

@@ -20,7 +20,7 @@ const FILTERS = [
 
 type Filter = (typeof FILTERS)[number]["id"];
 
-const PLANET_COLOR: Record<Project["cover"], string> = { agency: "pAltio", booking: "pBus", cafe: "pCafe", habit: "pHabit", shop: "pShop" };
+const PLANET_COLOR: Record<Project["cover"], string> = { agency: "pAltio", booking: "pBus", cafe: "pCafe", habit: "pHabit", shop: "pShop", school: "pSchool" };
 
 function subscribeHash(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -57,7 +57,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
   const current =
     shown.find((project) => project.slug === (picked ?? linked)) ?? shown[0] ?? projects[0];
   const hasStudy = (project: Project) => studies.includes(project.slug);
-  const linkFor = (project: Project) => (hasStudy(project) ? caseStudyHref(project.slug) : pages.contact.href);
+  const linkFor = (project: Project) => (hasStudy(project) ? caseStudyHref(project.slug) : (project.url ?? pages.contact.href));
 
   return (
     <>
@@ -135,7 +135,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                 ))}
               </div>
               <Link className="btn compact" href={linkFor(current)}>
-                {hasStudy(current) ? "Open the case study" : "Ask about this project"} <span aria-hidden="true">→</span>
+                {hasStudy(current) ? "Open the case study" : current.url ? "Open the live demo" : "Ask about this project"} <span aria-hidden="true">→</span>
               </Link>
               {current.url && (
                 <a className="visitLive" href={current.url} target="_blank" rel="noopener noreferrer">
@@ -151,7 +151,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
           <div className="ledgerHead" aria-hidden="true">
             <span>Project</span>
             <span>What it does</span>
-            <span>Built with</span>
+            <span>Type</span>
             <span>Status</span>
           </div>
           <ul>
@@ -166,7 +166,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                   <span>{project.ledger.what}</span>
                   <span>{project.ledger.builtWith}</span>
                   <span className="lStatus">{project.ledger.status}</span>
-                  <span className="lAction">{hasStudy(project) ? "Read the case study" : "Ask about this project"} →</span>
+                  <span className="lAction">{hasStudy(project) ? "Read the case study" : project.url ? "Open the live demo" : "Ask about this project"} →</span>
                 </Link>
               </li>
             ))}

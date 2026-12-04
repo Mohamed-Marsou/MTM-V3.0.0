@@ -5,6 +5,7 @@ const PLACES = [
   { x: 72, y: 82 },
   { x: 17, y: 17 },
   { x: 43, y: 85 },
+  { x: 45, y: 8 },
 ];
 
 /** The designed places come first; more projects are spread along an outer ring. */

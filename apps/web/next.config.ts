@@ -19,14 +19,13 @@ const siteUrl =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
 
 /** Visit counts and speed data: on for Vercel production builds unless set to "off". */
-const analytics = process.env.NEXT_PUBLIC_ANALYTICS?.trim() || (process.env.VERCEL_ENV === "production" ? "on" : "off");
 
 const nextConfig: NextConfig = {
   // Static hosting today: `npm run build` writes plain files to `out/`.
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_SITE_URL: siteUrl, NEXT_PUBLIC_ANALYTICS: analytics },
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   transpilePackages: ["@mtm/shared"],
   turbopack: { root: path.join(__dirname, "../..") },
   // Does not tell visitors which software built the page.

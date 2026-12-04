@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { CONTACT_NEEDS } from "@mtm/shared";
-import quickAnswers from "@/content/answer-moon.json";
 import { apiSource } from "@/lib/content/api-source";
 import { jsonSource } from "@/lib/content/json-source";
 import { createRepository, getCaseStudies, getCv, getFaq, getPosts, getProjects, getQuotes, getServices, pickSource } from "@/lib/content/repository";
@@ -72,25 +71,6 @@ describe("the Altio offer", () => {
     await expect(createRepository(source).getServices()).rejects.toThrow("add up to 100");
   });
 
-  it("says in the questions that a design can take up to 72 hours, and how to pay", async () => {
-    const answers = (await getFaq()).groups.flatMap((group) => group.questions);
-    const find = (words: string) => answers.find((item) => item.question.includes(words))!.answer!;
-    expect(find("How fast")).toContain("72 hours");
-    expect(find("payment plan")).toMatch(/30%.*30%.*40%/);
-    expect(find("domain")).toContain("25 USD");
-    // No question is left without an answer, and no price is quoted.
-    expect(answers.every((item) => item.answer)).toBe(true);
-    expect(JSON.stringify(answers)).not.toMatch(/\bMAD\b|dirham/i);
-  });
-});
-
-describe("the moon that answers", () => {
-  it("only shows numbers the site already states", async () => {
-    const [faq, services] = await Promise.all([getFaq(), getServices()]);
-    const stated = JSON.stringify([faq, services]).replaceAll(" hours", "h");
-    for (const item of quickAnswers) expect(stated, item.ask).toContain(item.number);
-    expect(new Set(quickAnswers.map((item) => item.ask)).size).toBe(quickAnswers.length);
-  });
 });
 
 describe("content sources", () => {

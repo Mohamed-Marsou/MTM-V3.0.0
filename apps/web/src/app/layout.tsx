@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Outfit, Rubik_Glitch } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import ChatHelper from "@/components/chat/ChatHelper";
 import ContactTransition from "@/components/effects/ContactTransition";
@@ -104,12 +102,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <Footer />
           {features.chat && <ChatHelper greeting={chat.greeting} intro={chat.intro} person={chat.person} answers={answers} />}
         </div>
-        {features.analytics && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
       </body>
     </html>
   );

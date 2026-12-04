@@ -35,7 +35,6 @@ const PAGES = [
   "/work/theo-hartley-bus-tours/",
   "/work/deverda/",
   "/services/",
-  "/faq/",
   "/blog/",
   "/blog/workmanship-like-a-pro/",
   "/contact/",

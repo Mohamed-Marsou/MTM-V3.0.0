@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import Stars from "@/components/ui/Stars";
 import { contactConfig, pages } from "@/config/site";
 import { whatsappAddress } from "@/lib/contact/channels";
@@ -25,10 +26,11 @@ export default function NextPlanet() {
           <h2 className="disp h2" id="next-title">
             There&apos;s room for <em>your planet.</em>
           </h2>
-          <p className="lead">Tell me what you are building. A website, a store, an app or a whole brand.</p>
+          <p className="lead">Tell me what you are building. A website, an app, a dashboard or something else.</p>
           <div className="wkWays">
-            <Link className="btn" href={pages.contact.href} data-magnetic>
-              Launch my project <span aria-hidden="true">→</span>
+            <Link className="btn lively" href={pages.contact.href} data-magnetic>
+              Say hello
+              <Icon name="arrowRight" size={18} strokeWidth={2} />
             </Link>
             {contactConfig.whatsapp && (
               <a className="btn ghost" href={whatsappAddress(contactConfig.whatsapp)} target="_blank" rel="noopener noreferrer" data-magnetic>

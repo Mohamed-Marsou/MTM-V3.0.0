@@ -1,16 +1,15 @@
-import Mtm from "@/components/ui/Mtm";
-
-/** Used by the home page section and the About page. */
+/** The words of the home page's About section. */
 export const aboutCopy = {
   kicker: "About me",
   title: (
     <>
-      Pretty is the start. <em>I&nbsp;build what&apos;s underneath.</em>
+      Looks good. <em>Works&nbsp;harder.</em>
     </>
   ),
   lead: (
     <>
-      I&apos;m <Mtm />, the person behind Altio. I design your screens, then make sure people can find them, use them on any phone, manage them and trust them.
+      Hey, I&apos;m Mohamed Taoufik Marsou, a software engineer. I like interfaces people enjoy and systems they can rely on. If it
+      looks great but breaks on a busy day, I&apos;m not done.
     </>
   ),
 };

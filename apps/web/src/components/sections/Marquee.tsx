@@ -1,4 +1,4 @@
-const ITEMS = ["Web design", "SEO", "Mobile friendly", "Dashboards", "Secure apps", "Mobile apps"];
+const ITEMS = ["SEO", "Secure mobile apps", "Custom dashboards", "Mobile friendly", "Automations"];
 
 function Row({ hidden }: { hidden?: boolean }) {
   return (

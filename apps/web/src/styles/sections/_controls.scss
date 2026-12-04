@@ -43,6 +43,27 @@
   }
 }
 
+// The way to reach me: bold, with an arrow that keeps nudging.
+.btn.lively {
+  font-weight: 800;
+
+  svg {
+    animation: nudge 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    translate: 5px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.lively svg {
+    animation: none;
+  }
+}
+
 .btn.ghost {
   background: transparent;
   color: var(--ink);

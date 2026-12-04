@@ -1,5 +1,4 @@
 import Mtm from "@/components/ui/Mtm";
-import Link from "next/link";
 import JsonLd from "@/components/ui/JsonLd";
 import { contactConfig, features, pages, site } from "@/config/site";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
@@ -7,14 +6,10 @@ import "@/styles/pages/privacy.scss";
 
 export const metadata = pageMetadata({
   title: pages.privacy.label,
-  description: features.analytics
-    ? "How this site treats your information: no cookies, anonymous visit counts and speed data, and your message goes only where you send it."
-    : "How this site treats your information: no cookies, no analytics, and your message goes only where you send it. Plain words, nothing hidden.",
+  description: "How this site treats your information: no advertising, and your message goes only where you send it. Plain words, nothing hidden.",
   path: pages.privacy.href,
   image: "privacy",
 });
-
-const UPDATED = "2026-11-28";
 
 export default function PrivacyPage() {
   const { apiUrl, formEndpoint, email, whatsapp } = contactConfig;
@@ -31,69 +26,23 @@ export default function PrivacyPage() {
           This is the personal site of {site.fullName} (<Mtm />), based in {site.location}. Here is everything it does with
           your information.
         </p>
-        <p className="policyDate">
-          Last updated: <time dateTime={UPDATED}>November 28, 2026</time>
-        </p>
       </header>
 
       <div className="policyBody">
         <section aria-labelledby="not-collected">
           <h2 className="disp" id="not-collected">
-            {features.analytics ? "No cookies, no advertising" : "No cookies, no tracking"}
+            No advertising
           </h2>
-          <p>
-            {features.analytics
-              ? "The site sets no cookies and runs no advertising tools. Nothing follows you to other sites."
-              : "The site sets no cookies, runs no analytics or advertising tools and loads no scripts from other companies."}{" "}
-            Fonts and images come from this site itself.
-          </p>
+          <p>The site runs no advertising tools. Nothing follows you to other sites. Fonts and images come from this site itself.</p>
         </section>
-
-        {features.analytics && (
-          <section aria-labelledby="measuring">
-            <h2 className="disp" id="measuring">
-              Counting visits and speed
-            </h2>
-            <p>
-              To see which pages are read and how fast they load on real devices, the site uses Web Analytics and Speed
-              Insights from Vercel, the company that hosts it. Their scripts are served from this site&apos;s own address.
-            </p>
-            <ul>
-              <li>
-                Visit counts: the page, the time, the site you came from, an approximate location, and your type of device,
-                operating system and browser.
-              </li>
-              <li>
-                Speed: how long a page took to appear and respond, the page, the network speed, your type of device and
-                browser, and your country.
-              </li>
-              <li>
-                No cookies. Vercel tells visits apart with a short code made from the request, which it discards after 24
-                hours. I only see totals.
-              </li>
-            </ul>
-            <p>
-              A content blocker stops both, and the site works the same. Details are in{" "}
-              <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener noreferrer">
-                Vercel&apos;s analytics privacy notes
-              </a>
-              .
-            </p>
-          </section>
-        )}
 
         <section aria-labelledby="your-browser">
           <h2 className="disp" id="your-browser">
             What stays in your browser
           </h2>
           <ul>
-            <li>
-              Your choices of day or night sky, paused motion and pointer, if you make them, so the site looks and behaves the
-              same next time.
-            </li>
+            <li>Your choice of day or night sky, if you make it, so the site looks the same next time.</li>
             <li>A note that the opening animation has played, so it does not play again.</li>
-            <li>The times you sent a message in this visit, to stop automated sending. Closing the tab removes them.</li>
-            <li>The note you just sent, so the thank-you page can greet you. Closing the tab removes it.</li>
             <li>A copy of this site&apos;s pages and files, so it opens quickly and works without a connection.</li>
           </ul>
           <p>All of this stays on your device. You can remove them by clearing this site&apos;s data in your browser.</p>
@@ -149,34 +98,6 @@ export default function PrivacyPage() {
             </p>
           </section>
         )}
-
-        <section aria-labelledby="hosting">
-          <h2 className="disp" id="hosting">
-            Hosting
-          </h2>
-          <p>
-            The company that hosts the site keeps short technical records, such as your IP address, browser and the time of each
-            request, to deliver the pages and protect them from abuse.
-          </p>
-        </section>
-
-        <section aria-labelledby="rights">
-          <h2 className="disp" id="rights">
-            Your choices
-          </h2>
-          <p>
-            You can ask to see, correct or delete anything you have sent me.{" "}
-            {email ? (
-              <>
-                Write to <a href={`mailto:${email}`}>{email}</a>.
-              </>
-            ) : (
-              <>
-                Use the <Link href={pages.contact.href}>contact page</Link>.
-              </>
-            )}
-          </p>
-        </section>
       </div>
     </main>
   );

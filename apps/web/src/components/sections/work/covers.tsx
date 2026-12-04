@@ -155,11 +155,38 @@ function Shop() {
   );
 }
 
+function School() {
+  return (
+    <div className="screen web mockPad" style={{ background: "#fbf7ef", gap: 20 }}>
+      <div className="row" style={{ justifyContent: "space-between", color: "#14352b", fontWeight: 700 }}>
+        <span>Ibn Battouta</span>
+        <span className="mockNav">
+          <span>École</span>
+          <span className="mockExtra">Programmes</span>
+          <span>Admissions</span>
+        </span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingTop: 18 }}>
+        {bar("66%", "#14352b", 26)}
+        {bar("48%", "#c9822f", 26)}
+        {bar("58%", "#e4dccb")}
+        {bar("140px", "#1f6b52", 36)}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 12, flex: 1, paddingTop: 12 }}>
+        {["#e8f0e6", "#f6e9d4", "#e8f0e6", "#f6e9d4"].map((color, index) => (
+          <div key={index} style={{ borderRadius: 14, background: color }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const COVERS: Record<Project["cover"], { Art: () => React.JSX.Element; className: string; label: string }> = {
   agency: { Art: Agency, className: "coverAltio", label: "Illustrated preview of the Altio website" },
   booking: { Art: Booking, className: "coverBus", label: "Illustrated preview of the bus tour seat booking screen" },
   cafe: { Art: Cafe, className: "coverCafe", label: "Illustrated preview of the café live order board" },
   habit: { Art: Habit, className: "coverHabit", label: "Concept preview of the habit tracker on a phone" },
+  school: { Art: School, className: "coverSchool", label: "Illustrated preview of the school website" },
   shop: { Art: Shop, className: "coverShop", label: "Illustrated preview of the Deverda store, with product bottles and a rising search line" },
 };
 

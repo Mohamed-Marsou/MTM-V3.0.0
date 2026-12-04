@@ -4,14 +4,14 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useMotionOff } from "@/components/theme/usePrefs";
 import Icon from "@/components/ui/Icon";
 import { capabilities, type CapabilityId } from "@/content/capabilities";
-import { AppsScene, DashboardScene, MobileScene, SecureScene, SeoScene } from "./scenes";
+import { AppsScene, AutomationScene, DashboardScene, MobileScene, SeoScene } from "./scenes";
 
 const SCENES: Record<CapabilityId, () => React.JSX.Element> = {
   seo: SeoScene,
-  mobile: MobileScene,
-  dashboard: DashboardScene,
-  secure: SecureScene,
   apps: AppsScene,
+  dashboard: DashboardScene,
+  mobile: MobileScene,
+  automation: AutomationScene,
 };
 
 /**

@@ -3,7 +3,7 @@ import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { contactConfig, cvRequest, pages, site } from "@/config/site";
-import { crafts, families } from "@/content/about";
+import { projectTypes } from "@/content/build";
 import { contactChannels } from "@/lib/contact/channels";
 import { getCv, getProjects } from "@/lib/content/repository";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
@@ -11,7 +11,7 @@ import "@/styles/pages/cv.scss";
 
 export const metadata = pageMetadata({
   title: pages.cv.label,
-  description: `The CV of ${site.fullName}, designer and developer in ${site.location}: profile, selected work and skills, with the full CV on WhatsApp.`,
+  description: `The CV of ${site.fullName}, software engineer in ${site.location}: profile, selected work and skills, with the full CV on WhatsApp.`,
   path: pages.cv.href,
   image: "cv",
 });
@@ -31,7 +31,7 @@ export default async function CvPage() {
           <h1 className="disp pageTitle fade">
             The short <em>version.</em>
           </h1>
-          <p className="lead fade f2">Who I am, what I&apos;ve built and the tools I use. Ask me for the full CV.</p>
+          <p className="lead fade f2">Who I am and what I&apos;ve built. Ask me for the full CV.</p>
           <div className="actions fade f3">
             <a className="btn" href={cvRequest.href} target="_blank" rel="noopener noreferrer" data-magnetic>
               <Icon name="chat" />
@@ -120,20 +120,8 @@ export default async function CvPage() {
           </section>
 
           <section className="cvPart reveal" aria-labelledby="cv-skills">
-            <h3 id="cv-skills">Skills</h3>
-            <dl className="cvSkills">
-              {families.map((family) => (
-                <div key={family.id}>
-                  <dt>{family.label}</dt>
-                  <dd>
-                    {crafts
-                      .filter((craft) => craft.family === family.id)
-                      .map((craft) => craft.name)
-                      .join(", ")}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <h3 id="cv-skills">What I build</h3>
+            <p>{projectTypes.map((type) => type.name).join(", ")}</p>
           </section>
 
           {cv.education.length > 0 && (
@@ -168,7 +156,7 @@ export default async function CvPage() {
           )}
         </div>
         <div className="moreRow reveal">
-          <Link className="btn ghost" href={pages.contact.href} data-magnetic>
+          <Link className="btn lively" href={pages.contact.href} data-magnetic>
             Talk to me <span aria-hidden="true">→</span>
           </Link>
         </div>

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import TwoSkies from "@/components/pages/contact/TwoSkies";
 import ContactStudio from "@/components/sections/contact/ContactStudio";
 import Icon from "@/components/ui/Icon";
@@ -6,9 +5,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { contactConfig, pages, site } from "@/config/site";
 import type { IconName } from "@/content/icons";
-import { FAQ_ANCHOR } from "@/lib/anchors";
 import { contactChannels, type ChannelId } from "@/lib/contact/channels";
-import { getFaq } from "@/lib/content/repository";
 import { breadcrumbs, contactPage, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/contact.scss";
 
@@ -25,12 +22,11 @@ const WAYS: Record<ChannelId, { icon: IconName; tone: string; text: string }> = 
 
 export default async function ContactPage() {
   const channels = contactChannels(contactConfig);
-  const hasAnswers = (await getFaq()).groups.some((group) => group.questions.some((item) => item.answer));
   const reply = contactConfig.replyTime ? `You'll hear back within ${contactConfig.replyTime}.` : "You'll hear back as soon as I can.";
   const steps = [
     { title: "I read it", text: `Your note comes straight to me. ${reply}` },
     { title: "We talk it through", text: "A short call or a few messages, until the goal is clear to both of us." },
-    { title: "You get a plan", text: "Pages, timing and the next step, on one page you can say yes or no to." },
+    { title: "Next steps", text: "We agree what happens next, in plain words." },
   ];
 
   return (
@@ -122,14 +118,6 @@ export default async function ContactPage() {
             </li>
           ))}
         </ol>
-        {hasAnswers && (
-          <p className="ctAsk reveal">
-            Wondering how it works?{" "}
-            <Link className="more" href={`${pages.faq.href}#${FAQ_ANCHOR}`}>
-              Read the answers <span aria-hidden="true">→</span>
-            </Link>
-          </p>
-        )}
       </section>
     </main>
   );

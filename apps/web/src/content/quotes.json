@@ -1,26 +1,26 @@
 [
   {
-    "id": "deverda-redesign",
-    "project": "deverda",
-    "text": "Placeholder: the client's words about the new store go here, in one or two sentences about what changed for them.",
-    "name": "Client name",
-    "role": "Role, company",
-    "sample": true
-  },
-  {
     "id": "theo-booking",
     "project": "theo-hartley-bus-tours",
-    "text": "Placeholder: what someone says about booking a seat, from the first tap to the confirmation.",
-    "name": "Client name",
-    "role": "Role, company",
+    "lang": "fr",
+    "text": "J'ai réservé ma place depuis mon téléphone en deux minutes. C'est clair, c'est propre, et les photos donnent vraiment envie de partir.",
+    "name": "Theo Hartley Bus Tours",
     "sample": true
   },
   {
     "id": "halfway-orders",
     "project": "halfway",
-    "text": "Placeholder: how the live order board feels during a busy hour, told by the person who runs it.",
-    "name": "Client name",
-    "role": "Role, company",
+    "lang": "fr",
+    "text": "Franchement, j'adore. Les commandes arrivent en direct et on ne se perd plus pendant le rush. Simple et très soigné.",
+    "name": "Halfway",
+    "sample": true
+  },
+  {
+    "id": "school-site",
+    "project": "ibn-battouta-school",
+    "lang": "ar",
+    "text": "عجباتني الخدمة ديالكم بزاف، تبارك الله عليكم. النتيجة جات حسن من اللي كنت كنتسنى. \u2066I recommend!\u2069",
+    "name": "Ibn Battouta School",
     "sample": true
   }
 ]

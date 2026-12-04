@@ -38,7 +38,7 @@ export const projectSchema = z.object({
   summary: text,
   tags: z.array(text).min(1),
   /** Which coded preview to draw until real screenshots exist. */
-  cover: z.enum(["agency", "booking", "cafe", "habit", "shop"]),
+  cover: z.enum(["agency", "booking", "cafe", "habit", "shop", "school"]),
   /** Filters on the work page. */
   kinds: z.array(z.enum(["website", "booking", "shop", "app"])).min(1),
   /** A short tag on the work page's planet, such as "Latest" or "Incoming". */
@@ -218,7 +218,8 @@ export const quoteSchema = z.object({
   project: slug,
   text,
   name: text,
-  role: text,
+  role: text.optional(),
+  lang: z.enum(["en", "fr", "ar"]).optional(),
   /** Sample quotes are placeholders, and are labelled as samples on the page. */
   sample: z.boolean(),
 });

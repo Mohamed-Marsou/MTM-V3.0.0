@@ -1,8 +1,5 @@
 import type { Project, Quote } from "@mtm/shared";
-import Link from "next/link";
 import SectionHead from "@/components/ui/SectionHead";
-import { caseStudyHref, pages } from "@/config/site";
-import { projectAnchor } from "@/lib/anchors";
 
 /** Each card's colour and moon, in turn. */
 const LOOKS = [
@@ -14,12 +11,10 @@ const LOOKS = [
 interface QuotesProps {
   quotes: Quote[];
   projects: Project[];
-  /** Projects that have a case study page. */
-  studies: string[];
 }
 
 /** What people say about the projects. Hover a card and its moon fills. */
-export default function Quotes({ quotes, projects, studies }: QuotesProps) {
+export default function Quotes({ quotes, projects }: QuotesProps) {
   if (quotes.length === 0) return null;
   return (
     <section id="quotes" className="block wrap">
@@ -30,7 +25,7 @@ export default function Quotes({ quotes, projects, studies }: QuotesProps) {
             In their <em>words.</em>
           </>
         }
-        lead="What the work was like, from the people it was made for."
+        lead="Sample words for the live demos, until real visitors share theirs."
       />
       <ul className="quotes">
         {quotes.map((quote, index) => {
@@ -43,7 +38,9 @@ export default function Quotes({ quotes, projects, studies }: QuotesProps) {
                   &ldquo;
                 </span>
                 <blockquote>
-                  <p className="disp">{quote.text}</p>
+                  <p className="disp" lang={quote.lang} dir={quote.lang === "ar" ? "rtl" : "ltr"}>
+                    {quote.text}
+                  </p>
                 </blockquote>
                 <figcaption>
                   <span className={`phase ${moon}`} aria-hidden="true">
@@ -51,18 +48,16 @@ export default function Quotes({ quotes, projects, studies }: QuotesProps) {
                   </span>
                   <span>
                     <b>{quote.name}</b>
-                    <small>{quote.role}</small>
+                    {quote.role && <small>{quote.role}</small>}
                   </span>
                 </figcaption>
               </figure>
               <div className="quoteFoot">
-                {project && (
-                  <Link
-                    className="more"
-                    href={studies.includes(project.slug) ? caseStudyHref(project.slug) : `${pages.work.href}#${projectAnchor(project.slug)}`}
-                  >
-                    About {project.shortTitle} <span aria-hidden="true">→</span>
-                  </Link>
+                {project?.url && (
+                  <a className="more" href={project.url} target="_blank" rel="noopener noreferrer">
+                    Visit {project.shortTitle} <span aria-hidden="true">↗</span>
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
                 )}
                 {quote.sample && <span className="noteTag">Sample quote</span>}
               </div>

@@ -1,8 +1,7 @@
-import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
 import Stars from "@/components/ui/Stars";
-import { pages } from "@/config/site";
+import { pages, site } from "@/config/site";
 import HeroMark from "./HeroMark";
 
 function Word({ delay, accent, children }: { delay: number; accent?: boolean; children: string }) {
@@ -21,34 +20,35 @@ export default function Hero() {
       <div className="heroText">
         <p className="kicker fade f1">
           <span>
-            <Mtm /> · Designer and developer · Behind Altio
+            {site.fullName} · Software engineer
           </span>
         </p>
         <h1 className="disp title">
           <span className="line">
-            <Word delay={1}>The</Word> <Word delay={2}>work</Word>{" "}
-            <Word delay={3} accent>
-              is
-            </Word>
+            <Word delay={1}>I</Word> <Word delay={2}>build</Word> <Word delay={3}>things</Word>
           </span>{" "}
           <span className="line">
-            <Word delay={4}>the</Word>{" "}
+            <Word delay={4} accent>
+              that
+            </Word>{" "}
+            <Word delay={4} accent>
+              hold
+            </Word>{" "}
             <Word delay={5} accent>
-              portrait.
+              up.
             </Word>
           </span>
         </h1>
         <p className="lead fade f2">
-          No headshot, no noise. I design and build websites and apps that feel calm, move beautifully and hold up when
-          real people use them.
+          Websites and apps that look good, stay reliable and make sense to the people using them every day.
         </p>
         <div className="actions fade f3">
-          <Link className="btn" href={pages.work.href} data-magnetic>
-            See the work
-            <Icon name="arrowOut" size={18} strokeWidth={2} />
-          </Link>
-          <Link className="btn ghost" href={pages.contact.href} data-magnetic>
+          <Link className="btn lively" href={pages.contact.href} data-magnetic>
             Start a conversation
+            <Icon name="arrowRight" size={18} strokeWidth={2} />
+          </Link>
+          <Link className="btn ghost" href={pages.work.href} data-magnetic>
+            See the work
           </Link>
         </div>
       </div>

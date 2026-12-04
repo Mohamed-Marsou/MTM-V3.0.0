@@ -5,10 +5,10 @@ import { cleanMessage, emailNote, MESSAGE_LIMIT, savedAnswers, whatsappNote } fr
 import { getFaq } from "@/lib/content/repository";
 
 describe("the chat helper", () => {
-  it("offers five questions, each with a saved answer from the questions page", async () => {
+  it("offers four questions, each with a saved answer from the questions page", async () => {
     const answers = savedAnswers(await getFaq(), chat.picks);
-    expect(answers).toHaveLength(5);
-    expect(new Set(answers.map((item) => item.label)).size).toBe(5);
+    expect(answers).toHaveLength(4);
+    expect(new Set(answers.map((item) => item.label)).size).toBe(4);
     for (const item of answers) expect(item.answer.length, item.label).toBeGreaterThan(10);
   });
 

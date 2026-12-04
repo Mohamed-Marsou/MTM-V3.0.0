@@ -1,16 +1,18 @@
-import Mtm from "@/components/ui/Mtm";
 import Link from "next/link";
 import { DayDial, DayStatus } from "@/components/pages/about/MoroccoDay";
-import CraftTable from "@/components/pages/about/CraftTable";
+import BuildGrid from "@/components/sections/BuildGrid";
 import Portrait from "@/components/pages/about/Portrait";
+import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { pages, site } from "@/config/site";
 import { habit, phases, skills } from "@/content/about";
+import { buildCopy } from "@/content/build";
 import { breadcrumbs, pageMetadata, profilePage } from "@/lib/seo";
 import "@/styles/pages/about.scss";
+import "@/styles/pages/services.scss";
 
-const DESCRIPTION = "Meet MTM, the designer and developer behind Altio: websites, stores, apps, dashboards and brands, built with whichever tools fit the project.";
+const DESCRIPTION = "Meet Mohamed Taoufik Marsou, a software engineer who loves building beautiful things that do a real job.";
 
 export const metadata = pageMetadata({ title: pages.about.label, description: DESCRIPTION, path: pages.about.href, image: "about" });
 
@@ -28,18 +30,19 @@ export default function AboutPage() {
         <div className="intro">
           <p className="kicker fade f1">About me</p>
           <h1 className="disp pageTitle fade">
-            Pretty is the start. <em>I&nbsp;build what&apos;s underneath.</em>
+            I write code that makes <em>beautiful things useful.</em>
           </h1>
           <p className="lead fade f2">
-            I&apos;m <Mtm />, the person behind Altio. I design your screens, then make sure people can find them, use them on any phone,
-            manage them and trust them.
+            I&apos;m {site.fullName}, a software engineer. I love building things that look good and do a real job for the people
+            using them.
           </p>
           <div className="actions fade f3">
-            <Link className="btn" href={pages.work.href} data-magnetic>
-              See the work
-            </Link>
-            <Link className="btn ghost" href={pages.contact.href} data-magnetic>
+            <Link className="btn lively" href={pages.contact.href} data-magnetic>
               Say hello
+              <Icon name="arrowRight" size={18} strokeWidth={2} />
+            </Link>
+            <Link className="btn ghost" href={pages.work.href} data-magnetic>
+              See the work
             </Link>
           </div>
         </div>
@@ -80,14 +83,14 @@ export default function AboutPage() {
       <section className="block wrap" aria-labelledby="toolbox-title">
         <div className="head reveal">
           <div>
-            <p className="kicker">The toolbox</p>
+            <p className="kicker">What I build</p>
             <h2 className="disp h2" id="toolbox-title">
-              Any stack. <em>One standard.</em>
+              {buildCopy.title.text} <em>{buildCopy.title.accent}</em>
             </h2>
           </div>
-          <p className="lead">I&apos;m not tied to one set of tools. The project chooses, from PHP to .NET, from a first logo to a running store.</p>
+          <p className="lead">{buildCopy.lead}</p>
         </div>
-        <CraftTable />
+        <BuildGrid />
       </section>
 
       <section className="block wrap" aria-labelledby="where-title">

@@ -1028,3 +1028,8 @@
   .swipeCard, .swipeFinger { animation-play-state: paused; }
   .swipeFinger { display: none; }
 }
+
+.pSchool .disc,
+.mini.pSchool {
+  background: radial-gradient(circle at 30% 28%, #f6e9d4, #2f8a69 48%, #14352b);
+}

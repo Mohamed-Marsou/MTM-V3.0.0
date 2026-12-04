@@ -1,7 +1,7 @@
-import type { ServicesContent } from "@mtm/shared";
 import SectionHead from "@/components/ui/SectionHead";
+import { steps } from "@/content/build";
 
-export default function Process({ stops }: { stops: ServicesContent["stops"] }) {
+export default function Process() {
   return (
     <section id="process" className="block wrap">
       <SectionHead kicker="How it goes" title="Four quiet steps." />
@@ -9,7 +9,7 @@ export default function Process({ stops }: { stops: ServicesContent["stops"] }) 
         <div className="rail" aria-hidden="true">
           <i />
         </div>
-        {stops.map((step) => (
+        {steps.map((step) => (
           <div key={step.title} className="step reveal">
             <h3 className="disp">{step.title}</h3>
             <p>{step.text}</p>

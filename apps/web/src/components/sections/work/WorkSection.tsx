@@ -2,7 +2,6 @@ import type { Project } from "@mtm/shared";
 import MoreLink from "@/components/ui/MoreLink";
 import SectionHead from "@/components/ui/SectionHead";
 import { pages } from "@/config/site";
-import { countWord } from "@/lib/format";
 import ProjectStack from "./ProjectStack";
 
 export default function WorkSection({ projects, studies }: { projects: Project[]; studies: string[] }) {
@@ -15,7 +14,7 @@ export default function WorkSection({ projects, studies }: { projects: Project[]
             Made to <em>be used.</em>
           </>
         }
-        lead={`${countWord(projects.length)} projects, each with its own character. Scroll and they stack.`}
+        lead="Each with its own character. Scroll and they stack."
       />
       <ProjectStack projects={projects} studies={studies} />
       <MoreLink href={pages.work.href}>All projects</MoreLink>

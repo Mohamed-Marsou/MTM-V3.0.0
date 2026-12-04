@@ -3,21 +3,22 @@ import BlogPreview from "@/components/sections/blog/BlogPreview";
 import ContactSection from "@/components/sections/contact/ContactSection";
 import Hero from "@/components/sections/Hero";
 import Marquee from "@/components/sections/Marquee";
-import Now from "@/components/sections/Now";
 import Process from "@/components/sections/Process";
 import Quotes from "@/components/sections/Quotes";
 import Services from "@/components/sections/Services";
 import WorkSection from "@/components/sections/work/WorkSection";
 import { toCard } from "@/lib/blog";
-import { getCaseStudies, getPosts, getProjects, getQuotes, getServices } from "@/lib/content/repository";
+import { getCaseStudies, getPosts, getProjects, getQuotes } from "@/lib/content/repository";
 import "@/styles/pages/home.scss";
 
+/** The projects shown on the home page, in this order; the rest are one click away. */
+const FEATURED = ["theo-hartley-bus-tours", "halfway", "habit-tracker"];
+
 export default async function HomePage() {
-  const [projects, studies, posts, services, quotes] = await Promise.all([
+  const [projects, studies, posts, quotes] = await Promise.all([
     getProjects(),
     getCaseStudies(),
     getPosts(),
-    getServices(),
     getQuotes(),
   ]);
 
@@ -26,12 +27,11 @@ export default async function HomePage() {
       <Hero />
       <Marquee />
       <AboutSection />
-      <WorkSection projects={projects} studies={studies.map((study) => study.slug)} />
-      <Quotes quotes={quotes} projects={projects} studies={studies.map((study) => study.slug)} />
-      <Services services={services.services} />
-      <Process stops={services.stops} />
+      <WorkSection projects={FEATURED.flatMap((slug) => projects.filter((project) => project.slug === slug))} studies={studies.map((study) => study.slug)} />
+      <Quotes quotes={quotes} projects={projects} />
+      <Services />
+      <Process />
       <BlogPreview posts={posts.map(toCard)} />
-      <Now />
       <ContactSection />
     </main>
   );

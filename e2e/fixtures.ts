@@ -11,7 +11,6 @@ export const PAGES = [
   "/work/halfway/",
   "/work/habit-tracker/",
   "/services/",
-  "/faq/",
   "/blog/",
   "/blog/designing-for-dark-mode/",
   "/blog/workmanship-like-a-pro/",

@@ -34,7 +34,7 @@ export default function ProjectStack({ projects, studies }: { projects: Project[
                   ))}
                 </div>
               </div>
-              <Link className="more" href={hasStudy ? caseStudyHref(project.slug) : pages.contact.href}>
+              <Link className="more" href={hasStudy ? caseStudyHref(project.slug) : (project.url ?? pages.contact.href)}>
                 {hasStudy ? "Read the case study" : "Ask about this project"} <span aria-hidden="true">→</span>
               </Link>
             </div>

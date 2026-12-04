@@ -13,17 +13,16 @@ export const site = {
   name: "MTM",
   /** Used on the privacy page and in the data search engines read. */
   fullName: "Mohamed Taoufik Marsou",
-  jobTitle: "Designer and developer",
-  title: "MTM · Designer and developer",
+  jobTitle: "Software engineer",
+  title: "MTM · Software engineer",
   description:
-    "MTM designs and builds websites, dashboards, secure web apps and mobile app interfaces that are made to be found and to work on every screen.",
+    "Mohamed Taoufik Marsou is a software engineer who builds websites, mobile and desktop apps, dashboards and automations that people can rely on.",
   url: env(process.env.NEXT_PUBLIC_SITE_URL).replace(/\/+$/, "") || "http://localhost:3000",
   city: details.city,
   country: details.country,
   countryCode: details.countryCode,
   location: `${details.city}, ${details.country}`,
   timeZone: "Africa/Casablanca",
-  studio: "Altio",
 };
 
 /** "off" switches a setting off even though contact.json fills it. */
@@ -50,11 +49,6 @@ export const features = {
   chat: env(process.env.NEXT_PUBLIC_CHAT).toLowerCase() !== "off",
   /** The logo screen on a first visit. NEXT_PUBLIC_SITE_LOADER=off removes it. */
   loader: env(process.env.NEXT_PUBLIC_SITE_LOADER).toLowerCase() !== "off",
-  /**
-   * Cookie-free visit counts and real speed measurements from the host (Vercel).
-   * next.config.ts turns this on for Vercel production builds.
-   */
-  analytics: env(process.env.NEXT_PUBLIC_ANALYTICS).toLowerCase() === "on",
 };
 
 /** Codes that prove to search engines the site is yours. Public by design. */
@@ -76,17 +70,15 @@ export const cvRequest = {
 export const pages = {
   about: { label: "About", href: "/about/" },
   work: { label: "Work", href: "/work/" },
-  services: { label: "Services", href: "/services/" },
+  services: { label: "What I build", href: "/services/" },
   blog: { label: "Blog", href: "/blog/" },
-  faq: { label: "FAQ", href: "/faq/" },
   contact: { label: "Contact", href: "/contact/" },
   cv: { label: "CV", href: "/cv/" },
   privacy: { label: "Privacy", href: "/privacy/" },
   accessibility: { label: "Accessibility", href: "/accessibility/" },
 } as const;
 
-/** The free design offer has no link of its own: it is part of the services page. */
-export const navLinks = [pages.about, pages.work, pages.services, pages.blog, pages.faq];
+export const navLinks = [pages.about, pages.work, pages.services, pages.blog];
 
 /** Shown after a note is sent. Hidden from search engines. */
 export const THANK_YOU_PATH = "/thank-you/";

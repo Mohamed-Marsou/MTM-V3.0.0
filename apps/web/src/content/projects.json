@@ -3,21 +3,20 @@
     "slug": "altio",
     "title": "Altio",
     "shortTitle": "Altio",
-    "status": "Agency website · live",
-    "summary": "The website for my agency: a content dashboard, search-ready pages and forms with WhatsApp and email fallback.",
+    "status": "Website · live",
+    "summary": "A website created by me, with a content dashboard, search-ready pages and forms with WhatsApp and email fallback.",
     "tags": [
-      "Next.js",
+      "Website",
       "SEO",
-      "Dashboard",
-      "Playwright"
+      "Dashboard"
     ],
     "cover": "agency",
     "kinds": [
       "website"
     ],
     "ledger": {
-      "what": "Agency website with a content dashboard, search-ready pages and contact fallbacks.",
-      "builtWith": "Next.js · TypeScript",
+      "what": "A website with a content dashboard, search-ready pages and contact fallbacks.",
+      "builtWith": "Website",
       "status": "Live"
     },
     "badge": "Latest",
@@ -31,7 +30,6 @@
     "summary": "An argan beauty store, redesigned from the ground up, then hosted and maintained, with a big jump in search visibility in the UAE.",
     "tags": [
       "E-commerce",
-      "Shopify",
       "Redesign",
       "SEO"
     ],
@@ -43,7 +41,7 @@
     "badge": "Client work",
     "ledger": {
       "what": "Beauty store redesign, hosting, maintenance and SEO for the UAE.",
-      "builtWith": "Shopify",
+      "builtWith": "Online store",
       "status": "Earlier client work"
     }
   },
@@ -54,10 +52,9 @@
     "status": "Template · fictional brand · live demo",
     "summary": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.",
     "tags": [
-      "Booking engine",
+      "Booking",
       "Dashboard",
-      "Secure sign-in",
-      "Express"
+      "Secure sign-in"
     ],
     "cover": "booking",
     "kinds": [
@@ -66,7 +63,7 @@
     ],
     "ledger": {
       "what": "Seat booking, timed holds, a photo shop and an owner dashboard.",
-      "builtWith": "Next.js · Express · Prisma",
+      "builtWith": "Booking website",
       "status": "Template, live demo"
     },
     "url": "https://theohartley.altioagency.com"
@@ -90,10 +87,32 @@
     ],
     "ledger": {
       "what": "Café site with ordering, a live order board, table bookings and QR tables.",
-      "builtWith": "Next.js · Express · Prisma",
+      "builtWith": "Ordering website",
       "status": "Template, live demo"
     },
     "url": "https://halfway.altioagency.com"
+  },
+  {
+    "slug": "ibn-battouta-school",
+    "title": "Ibn Battouta School",
+    "shortTitle": "Ibn Battouta",
+    "status": "Template · fictional school · live demo",
+    "summary": "A website for a private school in Tangier, in French first, made to turn a parent's visit into an enquiry.",
+    "tags": [
+      "School",
+      "Admissions",
+      "Three languages"
+    ],
+    "cover": "school",
+    "kinds": [
+      "website"
+    ],
+    "ledger": {
+      "what": "A school website with programmes, admissions and contact.",
+      "builtWith": "Website",
+      "status": "Template, live demo"
+    },
+    "url": "https://ibnbattouta.altioagency.com"
   },
   {
     "slug": "habit-tracker",
@@ -112,7 +131,7 @@
     ],
     "ledger": {
       "what": "A habit app focused on long-term consistency, with no guilt.",
-      "builtWith": "Product design",
+      "builtWith": "Mobile app",
       "status": "Planning"
     },
     "badge": "Incoming"

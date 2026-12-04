@@ -3,7 +3,6 @@ import SwipeIntro from "@/components/pages/work/SwipeIntro";
 import ProjectFiles from "@/components/pages/work/ProjectFiles";
 import PostPages from "@/components/pages/work/PostPages";
 import WorkExplorer from "@/components/pages/work/WorkExplorer";
-import WorkNotes from "@/components/pages/work/WorkNotes";
 import Icon from "@/components/ui/Icon";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
@@ -11,13 +10,12 @@ import { pages } from "@/config/site";
 import type { IconName } from "@/content/icons";
 import { toCard } from "@/lib/blog";
 import { getCaseStudies, getPosts, getProjects } from "@/lib/content/repository";
-import { countWord } from "@/lib/format";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/work.scss";
 
 export const metadata = pageMetadata({
   title: pages.work.label,
-  description: "Selected work by MTM: an agency website, a beauty store redesign, a bus tour booking system, a café ordering system and a habit app.",
+  description: "Selected work: websites, a beauty store redesign, a bus tour booking system, a café ordering system, a school website and a habit app.",
   path: pages.work.href,
   image: "work",
 });
@@ -45,7 +43,7 @@ export default async function WorkPage() {
               Made to <em>be used.</em>
             </h1>
             <p className="lead fade f2">
-              {countWord(projects.length)} projects, each with its own character.<span className="wideOnly"> Pick a planet, or read them as a list.</span>
+              Each project with its own character.<span className="wideOnly"> Pick a planet, or read them as a list.</span>
             </p>
           </div>
         </div>
@@ -78,7 +76,6 @@ export default async function WorkPage() {
       </section>
 
       <PostPages posts={posts.map(toCard)} />
-      <WorkNotes posts={posts.map(toCard)} />
       <NextPlanet />
     </main>
   );

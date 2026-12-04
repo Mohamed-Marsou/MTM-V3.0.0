@@ -972,3 +972,45 @@
     order: -1;
   }
 }
+
+// The automation picture: steps that tick themselves, one after another.
+.flow {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    animation: flowStep .6s var(--ease) both;
+
+    &::before {
+      content: "✓";
+      margin-right: 12px;
+      color: var(--ember);
+      font-weight: 800;
+    }
+  }
+}
+
+.flowNote {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+}
+
+@keyframes flowStep {
+  from {
+    opacity: 0;
+    translate: -14px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow li {
+    animation: none;
+  }
+}
