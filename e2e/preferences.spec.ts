@@ -192,7 +192,7 @@ test.describe("the browser's text size", () => {
         await open(page, path);
         const spill = await page.evaluate(() => {
           const edge = document.documentElement.clientWidth;
-          const skip = '[aria-hidden="true"], .marquee, .visually-hidden, .trap, .skipLink, .alMonths, .csScreens, .arCode pre';
+          const skip = '[aria-hidden="true"], .marquee, .visually-hidden, .trap, .skipLink, .alMonths, .galTrack, .arCode pre';
           return [...document.querySelectorAll<HTMLElement>(".site *")]
             .filter((element) => !element.closest(skip))
             .filter((element) => [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim()))

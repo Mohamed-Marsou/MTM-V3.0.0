@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import DeskDemo from "@/components/pages/case-study/DeskDemo";
+import Gallery from "@/components/pages/case-study/Gallery";
 import LimitDemo from "@/components/pages/case-study/LimitDemo";
 import PhotoDemo from "@/components/pages/case-study/PhotoDemo";
 import SeatDemo from "@/components/pages/case-study/SeatDemo";
@@ -18,6 +19,7 @@ import { getCaseStudies, getCaseStudy, getProjects } from "@/lib/content/reposit
 import { breadcrumbs, creativeWork, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/case-study.scss";
 import "@/styles/pages/case-study-skins.scss";
+import "@/styles/pages/gallery.scss";
 import { skinFonts } from "./fonts";
 
 type Demo = NonNullable<CaseStudy["log"]["entries"][number]["demo"]>;
@@ -205,7 +207,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </section>
 
       {study.screens.items.length > 0 && (
-        <section className="block csScreensBlock" aria-labelledby="screens-title">
+        <section className="block" aria-labelledby="screens-title">
           <div className="wrap head reveal">
             <div>
               <p className="kicker">{study.words.screens}</p>
@@ -215,14 +217,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             </div>
             <span className="noteTag">{study.screens.caption}</span>
           </div>
-          <ul className="csScreens csPhotos" tabIndex={0} aria-label="Screens, scroll sideways">
-            {study.screens.items.map((screen) => (
-              <li key={screen.label}>
-                <Photo picture={screen.image} sizes="(max-width: 600px) 80vw, 560px" />
-                <span>{screen.label}</span>
-              </li>
-            ))}
-          </ul>
+          <Gallery items={study.screens.items} />
         </section>
       )}
 

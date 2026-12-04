@@ -92,9 +92,6 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
             <span className="orbitLine l4" aria-hidden="true" />
             <div className="sunCore" data-cursor-kind="quiet" onPointerEnter={eclipse} onClick={eclipse}>
               <Logo ref={mark} />
-              <small>
-                <b>{shown.length}</b> {shown.length === 1 ? "project" : "projects"}
-              </small>
             </div>
             {projects.map((project, index) => {
               const place = planetPlace(index);

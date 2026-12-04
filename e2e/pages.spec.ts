@@ -21,7 +21,7 @@ for (const path of PAGES) {
         const width = document.documentElement.clientWidth;
         const clipped: string[] = [];
         // Rows that are meant to scroll sideways, and decoration, are left out.
-        const skip = '[aria-hidden="true"], .marquee, .visually-hidden, .trap, .skipLink, .alMonths, .csScreens, .arCode pre';
+        const skip = '[aria-hidden="true"], .marquee, .visually-hidden, .trap, .skipLink, .alMonths, .galTrack, .arCode pre';
         for (const element of document.querySelectorAll<HTMLElement>(".site *")) {
           if (element.closest(skip)) continue;
           const hasText = [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim());

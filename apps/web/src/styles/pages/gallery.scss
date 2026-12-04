@@ -1,0 +1,65 @@
+// A wall of screens: rows of uneven widths that always fill the line.
+.gal { display: flex; flex-wrap: wrap; gap: 16px; margin-block: 0; padding-block: 0; list-style: none; }
+.gal li { flex: 1 1 30%; min-width: 0; height: 270px; }
+.gal li:nth-child(3n+1) { flex-basis: 56%; height: 360px; }
+.gal li:nth-child(3n+2) { flex-basis: 36%; height: 360px; }
+.gal button { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; padding: 0; border: var(--edge, 1px solid var(--line)); border-radius: var(--radius-s, 18px); background: var(--surface2); cursor: pointer; transition: translate .5s var(--ease), rotate .5s var(--ease), box-shadow .5s var(--ease); }
+.gal .photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: scale .9s var(--ease); }
+.galName { position: absolute; left: 12px; bottom: 12px; padding: 8px 14px; border-radius: var(--radius-btn, 999px); background: rgba(8, 9, 14, .82); color: #fff; font-size: .8125rem; font-weight: 700; }
+.galGrow { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(8, 9, 14, .82); color: #fff; font-size: 1.125rem; transition: opacity .3s, scale .4s var(--ease); }
+@media (hover: hover) {
+  .galGrow { opacity: 0; scale: .6; }
+  .gal button:hover, .gal button:focus-visible { translate: 0 -8px; rotate: -.6deg; box-shadow: var(--cardshadow); }
+  .gal li:nth-child(even) button:hover { rotate: .6deg; }
+  .gal button:hover .photo { scale: 1.06; }
+  .gal button:hover .galGrow, .gal button:focus-visible .galGrow { opacity: 1; scale: 1; }
+}
+
+// The full screen viewer, dark in every theme and skin.
+.galView { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+.galView[open] { display: flex; flex-direction: column; }
+.galView::backdrop { background: rgba(5, 6, 10, .95); animation: galFade .35s ease both; }
+.galView.closing::backdrop { opacity: 0; animation: none; transition: opacity .3s; }
+.galView.closing .galBar, .galView.closing .galNav { opacity: 0; }
+// The site's drawn cursor sits under the viewer, so the device's own returns.
+html[data-cursor-on] .galView, html[data-cursor-on] .galView * { cursor: default !important; }
+html[data-cursor-on] .galView button:not(:disabled) { cursor: pointer !important; }
+
+.galBar, .galNav { display: flex; align-items: center; gap: 16px; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); transition: opacity .2s; animation: galFade .4s ease both; }
+.galBar { justify-content: space-between; padding-top: max(12px, env(safe-area-inset-top)); }
+.galBar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; }
+.galBar span { color: #b9bccb; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.galNav { justify-content: center; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+.galBtn { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; font-size: 1.125rem; transition: background-color .25s, opacity .25s; }
+.galBtn:disabled { opacity: .3; }
+@media (hover: hover) { .galBtn:not(:disabled):hover { background: rgba(255, 255, 255, .22); } }
+.galDots { display: flex; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.galDots button { display: grid; place-items: center; width: 24px; height: 32px; padding: 0; border: 0; background: none; }
+.galDots button::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .35); transition: width .3s var(--ease), background-color .3s; }
+.galDots button[aria-current="true"]::after { width: 20px; background: #fff; }
+
+.galStage { flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.galTrack { display: flex; height: 100%; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.galTrack.held { transition: none; }
+.galSlide { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; height: 100%; padding: 12px; container-type: size; transition: opacity .4s, scale .5s var(--ease); }
+.galSlide[aria-hidden="true"] { opacity: .35; scale: .92; }
+// As large as fits both ways, keeping the picture's shape.
+.galFrame { width: min(100cqw, 100cqh * var(--r)); aspect-ratio: var(--r); }
+.galFrame img { display: block; width: 100%; height: 100%; border-radius: 10px; object-fit: contain; -webkit-user-drag: none; }
+@keyframes galFade { from { opacity: 0; } }
+
+@media (max-width: 37.5em) {
+  .gal { gap: 10px; }
+  .gal li, .gal li:nth-child(3n+2) { flex-basis: 40%; height: 150px; }
+  .gal li:nth-child(3n+1) { flex-basis: 100%; height: 230px; }
+  .galName { left: 8px; bottom: 8px; padding: 5px 10px; }
+  .galGrow { right: 8px; top: 8px; width: 32px; height: 32px; }
+  .galSlide { padding: 6px; }
+  .galNav { gap: 8px; }
+}
+// A phone on its side keeps the room for the picture.
+@media (max-height: 30em) { .galDots { display: none; } .galNav { gap: 32px; } .galBtn { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) {
+  .galTrack, .galSlide, .gal button, .gal .photo { transition: none; }
+  .galView::backdrop, .galBar, .galNav { animation: none; }
+}

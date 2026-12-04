@@ -122,8 +122,6 @@
 .csSmall .capIcon { grid-row: auto; }
 
 /* ---------- Screens ---------- */
-.csScreens { display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 78vw); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(40px, calc((100% - 1160px) / 2)); margin: 0; padding: 8px max(40px, calc((100% - 1160px) / 2)) 32px; list-style: none; scrollbar-width: thin; }
-.csScreens li { display: flex; flex-direction: column; gap: 14px; scroll-snap-align: start; font-weight: 700; font-size: .875rem; }
 /* ---------- Where it stands and next ---------- */
 .csNextWork { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; padding: 48px; }
 .csNextWork > div { display: flex; flex-direction: column; gap: 16px; }
@@ -160,7 +158,6 @@
   .csDemo { min-height: 0; padding: 18px; }
   .csProof { grid-template-columns: minmax(0, 1fr); }
   .csBig, .csSmall { grid-column: auto; }
-  .csScreens { padding-inline: 20px; scroll-padding-inline: 20px; }
   .csNextWork { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 22px; }
   .csNext { padding: 28px 22px; }
 }
@@ -201,9 +198,6 @@
 .csPicture { overflow: hidden; border-radius: 22px; background: var(--surface2); }
 .csPicture .photo { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; transition: scale .9s var(--ease); }
 @media (hover: hover) { .csEntry:hover .csPicture .photo { scale: 1.04; } }
-.csPhotos { grid-auto-columns: min(520px, 82vw); }
-.csPhotos li .photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: var(--surface2); transition: translate .5s var(--ease); }
-@media (hover: hover) { .csPhotos li:hover .photo { translate: 0 -8px; } }
 /* On phones the picture or demo comes first, then its words. */
 @media (max-width: 60em) {
   .csEntry .csEntryText, .csEntry.flip .csEntryText { order: 2; }

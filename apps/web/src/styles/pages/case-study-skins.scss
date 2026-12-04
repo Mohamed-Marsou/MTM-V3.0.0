@@ -13,14 +13,12 @@
 .csShotBar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
 .csShotBar span { margin-left: 12px; color: var(--muted); font-size: .8125rem; }
 .csShotFrame .photo { display: block; width: 100%; height: auto; }
-.csPage:not(.skin-deverda) .csPhotos li .photo { aspect-ratio: 16 / 10; }
 .csPage:not(.skin-deverda) .csPicture .photo { max-height: none; }
 
 // The skins restyle the shared parts through these.
 .csPage[class*="skin-"] .csEntry,
 .csPage[class*="skin-"] .panel { border: var(--edge, 1px solid var(--line)); border-radius: var(--radius); background: var(--surface); box-shadow: var(--cardshadow); }
-.csPage[class*="skin-"] .csPicture,
-.csPage[class*="skin-"] .csPhotos li .photo { border-radius: var(--radius-s); }
+.csPage[class*="skin-"] .csPicture { border-radius: var(--radius-s); }
 .csPage[class*="skin-"] .btn { border-radius: var(--radius-btn); background: var(--ember); color: var(--on-ember); }
 .csPage[class*="skin-"] .csNo { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; }
 .csPage[class*="skin-"] .csTick.done { background: var(--ember); }

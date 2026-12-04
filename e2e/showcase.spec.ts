@@ -10,13 +10,6 @@ test("the Deverda case study shows every picture, sharp and described", async ({
   const pictures = page.locator("main img.photo");
   await expect(pictures).toHaveCount(12);
   await walkDown(page);
-  // The ones off to the side load once scrolled to.
-  await page.locator(".csScreens").evaluate(async (list) => {
-    for (let x = 0; x <= list.scrollWidth; x += 200) {
-      list.scrollLeft = x;
-      await new Promise((resolve) => setTimeout(resolve, 40));
-    }
-  });
   for (const picture of await pictures.all()) {
     await picture.scrollIntoViewIfNeeded();
     await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
