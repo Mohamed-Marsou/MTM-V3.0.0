@@ -1,4 +1,5 @@
 import NextPlanet from "@/components/pages/work/NextPlanet";
+import SwipeIntro from "@/components/pages/work/SwipeIntro";
 import ProjectFiles from "@/components/pages/work/ProjectFiles";
 import PostPages from "@/components/pages/work/PostPages";
 import WorkExplorer from "@/components/pages/work/WorkExplorer";
@@ -49,6 +50,7 @@ export default async function WorkPage() {
           </div>
         </div>
         <WorkExplorer projects={projects} studies={studies.map((study) => study.slug)} />
+        <SwipeIntro studies={studies} />
       </section>
 
       <ProjectFiles projects={projects} studies={studies} />

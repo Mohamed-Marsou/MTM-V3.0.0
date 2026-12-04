@@ -36,22 +36,22 @@ test("the work page filters and picks projects", async ({ page }) => {
   await open(page, "/work/");
   const card = page.locator(".planetCard");
   const rows = page.locator(".ledger li");
+  // Phones get the swipe deck; tablets and desktops get the planets.
+  const phone = page.viewportSize()!.width <= 700;
+  if (phone) {
+    await expect(page.locator(".workArea")).toBeHidden();
+    await expect(page.getByRole("link", { name: "Start swiping" })).toBeVisible();
+    return;
+  }
   await page.getByRole("button", { name: "Apps", exact: true }).click();
   await expect(rows).toHaveCount(1);
-  // Phones get the list; tablets and desktops get the planets.
-  const phone = page.viewportSize()!.width <= 700;
-  if (!phone) {
+  {
     await expect(card.getByRole("heading", { level: 2 })).toHaveText("Habit tracker");
     await expect(page.getByRole("button", { name: "Altio" })).toBeDisabled();
   }
   await page.getByRole("button", { name: "All", exact: true }).click();
   await expect(rows).toHaveCount(5);
 
-  if (phone) {
-    await expect(page.locator(".system")).toBeHidden();
-    await expect(page.getByRole("link", { name: /Theo Hartley Bus Tours/ })).toBeVisible();
-    return;
-  }
   await page.getByRole("button", { name: "Theo Hartley" }).click();
   await expect(card.getByRole("link", { name: "Open the case study" })).toBeVisible();
   await expect(card.getByRole("link", { name: /Visit site/ })).toHaveAttribute("href", "https://theohartley.altioagency.com");

@@ -7,7 +7,7 @@ import { caseStudyHref } from "@/config/site";
 /** Every project that has a story, each opening its own page. */
 export default function ProjectFiles({ projects, studies }: { projects: Project[]; studies: CaseStudy[] }) {
   return (
-    <section className="block wrap" aria-labelledby="files-title">
+    <section className="block wrap" id="projects" aria-labelledby="files-title">
       <div className="head reveal">
         <div>
           <p className="kicker">Case studies</p>

@@ -29,8 +29,8 @@ test("Deverda is on the home page and opens its case study", async ({ page }) =>
 test("the work page shows planets on tablets and desktops, and a list on phones", async ({ page }) => {
   await open(page, "/work/");
   if (width(page) <= 700) {
-    await expect(page.locator(".system")).toBeHidden();
-    await expect(page.locator(".ledger li")).toHaveCount(5);
+    await expect(page.locator(".workArea")).toBeHidden();
+    await expect(page.locator(".swipeIntro")).toBeVisible();
     return;
   }
   const planets = page.locator(".planet");

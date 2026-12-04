@@ -990,3 +990,41 @@
   .wkFileText { padding: 18px 20px 22px; }
 }
 .visitLive { display: inline-flex; align-items: center; min-height: 44px; margin-left: 14px; font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+
+// Phones: one swipe deck instead of a list that repeats the cards below it.
+.swipeIntro { display: none; }
+@media (max-width: 43.75em) {
+  .workTools, .workArea { display: none; }
+  .swipeIntro { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 32px; text-align: center; }
+  .swipeDeck { position: relative; width: 78%; aspect-ratio: 16 / 12; margin-bottom: 18px; }
+  .swipeCard { position: absolute; inset: 0 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--cardshadow); transform-origin: 50% 120%; animation: swipeDeal 9s var(--ease) infinite; }
+  .swipeCard .photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; object-position: top left; }
+  .swipeCard:nth-child(1) { animation-delay: -9s; }
+  .swipeCard:nth-child(2) { animation-delay: -3s; }
+  .swipeCard:nth-child(3) { animation-delay: -6s; }
+  .swipeFinger { position: absolute; z-index: 5; left: 66%; bottom: 2%; width: 40px; height: 40px; border: 2px solid var(--ember); border-radius: 50%; background: color-mix(in srgb, var(--ember) 35%, transparent); animation: swipeFinger 3s var(--ease) infinite; }
+  .swipeTitle { margin: 0; font-size: 2.25rem; line-height: 1.1; }
+  .swipeText { max-width: 30ch; margin: 0; color: var(--muted); }
+
+  .wkFiles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: auto; padding-bottom: 18px; scrollbar-width: none; }
+  .wkFile, .wkFile:first-child { grid-column: auto; scroll-snap-align: center; }
+  .wkFiles .wkFile.reveal { opacity: 1; translate: none; transform: none; animation: none; }
+}
+// In turn each card rests on top, is swiped away, then returns to the bottom.
+@keyframes swipeDeal {
+  0%, 24% { z-index: 3; opacity: 1; transform: none; }
+  33% { z-index: 3; opacity: 0; transform: translateX(-80%) rotate(-16deg); }
+  34% { z-index: 1; opacity: 0; transform: translateY(28px) scale(.86); }
+  40%, 57% { z-index: 1; opacity: .55; transform: translateY(28px) scale(.86); }
+  66%, 90% { z-index: 2; opacity: .85; transform: translateY(14px) scale(.93); }
+  100% { z-index: 3; opacity: 1; transform: none; }
+}
+@keyframes swipeFinger {
+  0%, 55% { opacity: 0; translate: 20px 0; }
+  70% { opacity: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; translate: -150px -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipeCard, .swipeFinger { animation-play-state: paused; }
+  .swipeFinger { display: none; }
+}
