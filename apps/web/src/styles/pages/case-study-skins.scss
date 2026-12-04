@@ -109,3 +109,5 @@
 .site:has(main[class*="skin-"]) main.csPage { padding-top: calc(88px + env(safe-area-inset-top)); }
 // The dark page keeps more of its colour, so the links stay clear over pale pictures.
 .site:has(main.skin-deverda) .navbar .pill { background: color-mix(in srgb, var(--surface) 78%, transparent); }
+// The logo is never repainted: it keeps its own peach and lavender on every page.
+.site:has(main[class*="skin-"]) .navbar .logo { --ember: #ff9e6b; --peri: #9dacff; }
