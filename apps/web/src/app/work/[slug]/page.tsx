@@ -6,7 +6,6 @@ import type { ComponentType } from "react";
 import DeskDemo from "@/components/pages/case-study/DeskDemo";
 import LimitDemo from "@/components/pages/case-study/LimitDemo";
 import PhotoDemo from "@/components/pages/case-study/PhotoDemo";
-import ScreenArt from "@/components/pages/case-study/ScreenArt";
 import SeatDemo from "@/components/pages/case-study/SeatDemo";
 import TheoCover from "@/components/pages/case-study/TheoCover";
 import Cover from "@/components/sections/work/covers";
@@ -15,10 +14,11 @@ import Photo from "@/components/ui/Photo";
 import JsonLd from "@/components/ui/JsonLd";
 import Stars from "@/components/ui/Stars";
 import { caseStudyHref, pages } from "@/config/site";
-import { projectAnchor } from "@/lib/anchors";
 import { getCaseStudies, getCaseStudy, getProjects } from "@/lib/content/repository";
 import { breadcrumbs, creativeWork, pageMetadata } from "@/lib/seo";
 import "@/styles/pages/case-study.scss";
+import "@/styles/pages/case-study-skins.scss";
+import { skinFonts } from "./fonts";
 
 type Demo = NonNullable<CaseStudy["log"]["entries"][number]["demo"]>;
 
@@ -52,9 +52,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const next = projects.find((item) => item.slug === study.next.project);
   const CoverArt = COVERS[slug];
   const path = caseStudyHref(slug);
+  const visit = project.url && new URL(project.url).host;
 
   return (
-    <main id="main">
+    <main id="main" className={`csPage skin-${study.skin} ${skinFonts[study.skin]}`}>
       <JsonLd data={creativeWork({ name: project.title, description: study.lead, path, keywords: study.tags })} />
       <JsonLd
         data={breadcrumbs([
@@ -70,7 +71,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <Icon name="arrowLeft" size={18} />
             All work
           </Link>
-          <p className="kicker fade f1">Case study</p>
+          <p className="kicker fade f1">{study.words.kicker}</p>
           <h1 className="disp pageTitle fade">
             {study.title.text} <em>{study.title.accent}</em>
           </h1>
@@ -80,6 +81,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <span key={tag}>{tag}</span>
             ))}
           </div>
+          {project.url && (
+            <a className="btn csVisit fade f3" href={project.url} target="_blank" rel="noopener noreferrer">
+              Visit {visit} <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
         <dl className="csMeta panel fade f2">
           {study.facts.map((fact) => (
@@ -92,7 +99,21 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </section>
 
       <figure className="wrap csCoverWrap enter">
-        {CoverArt ? <CoverArt /> : <Cover kind={project.cover} />}
+        {study.cover ? (
+          <div className="csShotFrame">
+            <div className="csShotBar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>{visit}</span>
+            </div>
+            <Photo picture={study.cover} sizes="(max-width: 1240px) 100vw, 1160px" eager />
+          </div>
+        ) : CoverArt ? (
+          <CoverArt />
+        ) : (
+          <Cover kind={project.cover} />
+        )}
         <figcaption>
           <span className="noteTag">{study.coverCaption}</span>
         </figcaption>
@@ -100,7 +121,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <section className="block wrap csBrief" aria-labelledby="brief-title">
         <div className="reveal">
-          <p className="kicker">The brief</p>
+          <p className="kicker">{study.words.brief}</p>
           <h2 className="disp h2" id="brief-title">
             {study.brief.title.text} <em>{study.brief.title.accent}</em>
           </h2>
@@ -118,7 +139,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <section className="block wrap" aria-labelledby="log-title">
         <div className="head reveal">
           <div>
-            <p className="kicker">Mission log</p>
+            <p className="kicker">{study.words.log}</p>
             <h2 className="disp h2" id="log-title">
               {study.log.title.text} <em>{study.log.title.accent}</em>
             </h2>
@@ -129,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           {study.log.entries.map((entry, index) => {
             const DemoArt = entry.demo ? DEMOS[entry.demo] : null;
             return (
-              <li key={entry.title} className={index % 2 ? "csEntry flip reveal" : "csEntry reveal"}>
+              <li key={entry.title} className={`csEntry reveal${index % 2 ? " flip" : ""}${DemoArt || entry.image ? "" : " plain"}`}>
                 <div className="csEntryText">
                   <span className="csNo" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
@@ -155,7 +176,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <section className="block wrap" aria-labelledby="proof-title">
         <div className="head reveal">
           <div>
-            <p className="kicker">Under the hood</p>
+            <p className="kicker">{study.words.proof}</p>
             <h2 className="disp h2" id="proof-title">
               {study.proof.title.text} <em>{study.proof.title.accent}</em>
             </h2>
@@ -183,30 +204,32 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section className="block csScreensBlock" aria-labelledby="screens-title">
-        <div className="wrap head reveal">
-          <div>
-            <p className="kicker">Screens</p>
-            <h2 className="disp h2" id="screens-title">
-              {study.screens.title.text} <em>{study.screens.title.accent}</em>
-            </h2>
+      {study.screens.items.length > 0 && (
+        <section className="block csScreensBlock" aria-labelledby="screens-title">
+          <div className="wrap head reveal">
+            <div>
+              <p className="kicker">{study.words.screens}</p>
+              <h2 className="disp h2" id="screens-title">
+                {study.screens.title.text} <em>{study.screens.title.accent}</em>
+              </h2>
+            </div>
+            <span className="noteTag">{study.screens.caption}</span>
           </div>
-          <span className="noteTag">{study.screens.caption}</span>
-        </div>
-        <ul className={study.screens.items.some((screen) => screen.image) ? "csScreens csPhotos" : "csScreens"} tabIndex={0} aria-label="Screens, scroll sideways">
-          {study.screens.items.map((screen) => (
-            <li key={screen.label}>
-              {screen.art ? <ScreenArt art={screen.art} /> : screen.image && <Photo picture={screen.image} sizes="(max-width: 600px) 80vw, 560px" />}
-              <span>{screen.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+          <ul className="csScreens csPhotos" tabIndex={0} aria-label="Screens, scroll sideways">
+            {study.screens.items.map((screen) => (
+              <li key={screen.label}>
+                <Photo picture={screen.image} sizes="(max-width: 600px) 80vw, 560px" />
+                <span>{screen.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="block wrap" aria-labelledby="standing-title">
         <div className="csNextWork panel reveal">
           <div>
-            <p className="kicker">Where it stands</p>
+            <p className="kicker">{study.words.standing}</p>
             <h2 className="disp" id="standing-title">
               {study.standing.title}
             </h2>
@@ -225,9 +248,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </ul>
         </div>
         {next && (
-          <Link className="csNext reveal" href={`${pages.work.href}#${projectAnchor(next.slug)}`} data-cursor-kind="view">
+          <Link className="csNext reveal" href={caseStudyHref(next.slug)} data-cursor-kind="view">
             <span>
-              <small>Next project</small>
+              <small>{study.words.next}</small>
               <b className="disp">{study.next.title}</b>
             </span>
             <span className="csNextArrow" aria-hidden="true">

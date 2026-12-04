@@ -1,4 +1,5 @@
 import NextPlanet from "@/components/pages/work/NextPlanet";
+import ProjectFiles from "@/components/pages/work/ProjectFiles";
 import PostPages from "@/components/pages/work/PostPages";
 import WorkExplorer from "@/components/pages/work/WorkExplorer";
 import WorkNotes from "@/components/pages/work/WorkNotes";
@@ -49,6 +50,8 @@ export default async function WorkPage() {
         </div>
         <WorkExplorer projects={projects} studies={studies.map((study) => study.slug)} />
       </section>
+
+      <ProjectFiles projects={projects} studies={studies} />
 
       <section className="block wrap" aria-labelledby="every-title">
         <div className="head reveal">

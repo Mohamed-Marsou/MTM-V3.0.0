@@ -119,13 +119,9 @@ test("a post on the home page opens its own page", async ({ page }) => {
 
 test("the case study leads on to the next project", async ({ page }) => {
   await open(page, "/work/theo-hartley-bus-tours/");
-  await page.getByRole("link", { name: /Next project/ }).click();
-  await expect(page).toHaveURL(/\/work\/#project-halfway$/);
-  if (page.viewportSize()!.width <= 700) {
-    await expect(page.locator("#project-halfway")).toBeInViewport();
-  } else {
-    await expect(page.locator(".planetCard h2")).toHaveText("Halfway");
-  }
+  await page.getByRole("link", { name: /Next journey/ }).click();
+  await expect(page).toHaveURL(/\/work\/halfway\/$/);
+  await expect(page.locator("h1")).toContainText("pick up in 8 minutes.");
   await page.goBack();
   await expect(page).toHaveURL(/theo-hartley/);
   await ready(page);

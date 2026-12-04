@@ -7,7 +7,7 @@ const file = (picture: Picture, width: number) => `/work/${picture.src}-${width}
  * The static export has no image server, so the sizes are made ahead of time
  * (see scripts/make-project-images.mts).
  */
-export default function Photo({ picture, sizes }: { picture: Picture; sizes: string }) {
+export default function Photo({ picture, sizes, eager }: { picture: Picture; sizes: string; eager?: boolean }) {
   const fallback = picture.widths.find((width) => width >= 960) ?? picture.widths[picture.widths.length - 1];
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -19,7 +19,8 @@ export default function Photo({ picture, sizes }: { picture: Picture; sizes: str
       width={picture.width}
       height={picture.height}
       alt={picture.alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       decoding="async"
     />
   );

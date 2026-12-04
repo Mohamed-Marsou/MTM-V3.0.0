@@ -139,6 +139,12 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
               <Link className="btn compact" href={linkFor(current)}>
                 {hasStudy(current) ? "Open the case study" : "Ask about this project"} <span aria-hidden="true">→</span>
               </Link>
+              {current.url && (
+                <a className="visitLive" href={current.url} target="_blank" rel="noopener noreferrer">
+                  Visit site <span aria-hidden="true">↗</span>
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              )}
             </div>
           </article>
         </div>

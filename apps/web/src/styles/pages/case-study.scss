@@ -124,21 +124,6 @@
 /* ---------- Screens ---------- */
 .csScreens { display: grid; grid-auto-flow: column; grid-auto-columns: min(360px, 78vw); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(40px, calc((100% - 1160px) / 2)); margin: 0; padding: 8px max(40px, calc((100% - 1160px) / 2)) 32px; list-style: none; scrollbar-width: thin; }
 .csScreens li { display: flex; flex-direction: column; gap: 14px; scroll-snap-align: start; font-weight: 700; font-size: .875rem; }
-.csScreens li > div { display: flex; flex-direction: column; gap: 12px; height: 420px; padding: 22px; background: #e6e9ef; border-radius: 18px; overflow: hidden; transition: translate .5s var(--ease); }
-@media (hover: hover) { .csScreens li:hover > div { translate: 0 -8px; } }
-.csScreens i, .csScreens b { display: block; }
-.csScreens .t { width: 100%; height: 26px; border-bottom: 2px solid #141a3a; }
-.csShotA .h { height: 34px; width: 90%; background: #141a3a; } .csShotA .h.s { width: 56%; background: #2336c9; }
-.csShotA .blockx { flex: 1; margin-top: 14px; background: linear-gradient(180deg, #2336c9, #f3a27e); box-shadow: 8px 8px 0 #c8f04b; margin-bottom: 8px; }
-.csShotB .row3 { flex: 1; border: 1px solid #141a3a; background: linear-gradient(90deg, #cdd3e4 42%, #fff 42%); }
-.csShotC .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.csShotC .grid4 b { aspect-ratio: 1; border: 2px solid #141a3a; background: #fff; } .csShotC .grid4 b.x { background: #2336c9; } .csShotC .grid4 b.on { background: #c8f04b; }
-.csShotC .cta { margin-top: auto; height: 46px; background: #141a3a; box-shadow: 6px 6px 0 #c8f04b; }
-.csShotD .grid2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.csShotD .grid2 b:nth-child(1) { background: linear-gradient(180deg, #2336c9, #f3a27e); } .csShotD .grid2 b:nth-child(2) { background: linear-gradient(180deg, #f3a27e, #52305a); } .csShotD .grid2 b:nth-child(3) { background: linear-gradient(180deg, #7a6ad8, #ffd39a); } .csShotD .grid2 b:nth-child(4) { background: linear-gradient(180deg, #52305a, #1d1c48); }
-.csShotE .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .csShotE .stats b { height: 74px; border: 1px solid #141a3a; background: #fff; }
-.csShotE .line { height: 44px; background: #fff; border-left: 8px solid #c8f04b; }
-
 /* ---------- Where it stands and next ---------- */
 .csNextWork { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; padding: 48px; }
 .csNextWork > div { display: flex; flex-direction: column; gap: 16px; }

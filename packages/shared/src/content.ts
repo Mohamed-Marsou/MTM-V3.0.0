@@ -30,6 +30,8 @@ export const pictureSchema = z.object({
 export const projectSchema = z.object({
   slug,
   title: text,
+  /** The live site. Projects without one show no visit link. */
+  url: z.url({ protocol: /^https$/ }).optional(),
   /** Shorter name used on the orbit and in tight spaces. */
   shortTitle: text,
   status: text,
@@ -108,6 +110,12 @@ const icon = z.enum(["secure", "mobile", "seo", "check", "website", "booking", "
 export const caseStudySchema = z.object({
   /** The project this case study belongs to. */
   slug,
+  /** The page takes on the look of the project itself. */
+  skin: z.enum(["altio", "halfway", "theo", "deverda", "habit"]),
+  /** The headings above each part, in the project's own voice. */
+  words: z.object({ kicker: text, brief: text, log: text, proof: text, screens: text, standing: text, next: text }),
+  /** A real picture for the cover; without one the project's drawing is used. */
+  cover: pictureSchema.optional(),
   title: accented,
   lead: text,
   tags: z.array(text).min(1),
@@ -117,12 +125,12 @@ export const caseStudySchema = z.object({
   log: z.object({
     title: accented,
     lead: text,
-    /** Each step shows a working demo or a picture. */
+    /** A step may show a working demo or a picture. */
     entries: z
       .array(
         z
           .object({ title: text, text, demo: z.enum(["seats", "limit", "photo", "desk"]).optional(), image: pictureSchema.optional() })
-          .refine((entry) => Boolean(entry.demo) !== Boolean(entry.image), "give a demo or an image"),
+          .refine((entry) => !(entry.demo && entry.image), "give a demo or an image, not both"),
       )
       .min(1),
   }),
@@ -135,11 +143,8 @@ export const caseStudySchema = z.object({
   screens: z.object({
     title: accented,
     caption: text,
-    items: z.array(
-      z
-        .object({ label: text, art: z.enum(["home", "journeys", "seats", "shop", "dashboard"]).optional(), image: pictureSchema.optional() })
-        .refine((screen) => Boolean(screen.art) !== Boolean(screen.image), "give a drawing or an image"),
-    ),
+    /** Empty while a project has nothing to show yet. */
+    items: z.array(z.object({ label: text, image: pictureSchema })),
   }),
   standing: z.object({
     title: text,

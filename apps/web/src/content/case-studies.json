@@ -1,86 +1,275 @@
 [
   {
-    "slug": "theo-hartley-bus-tours",
-    "title": { "text": "Theo Hartley", "accent": "Bus Tours." },
-    "lead": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and a dashboard for the owner.",
-    "tags": ["Booking engine", "Dashboard", "Secure sign-in", "Express"],
-    "facts": [
-      { "label": "Role", "value": "Design, front end and back end" },
-      { "label": "Status", "value": "Template, in progress" },
-      { "label": "Brand", "value": "Fictional, made for the template" },
-      { "label": "Built with", "value": "Next.js, Express, Prisma" }
+    "slug": "altio",
+    "skin": "altio",
+    "words": {
+      "kicker": "Agency file",
+      "brief": "The ask",
+      "log": "How it works",
+      "proof": "Under the surface",
+      "screens": "The pages",
+      "standing": "Today",
+      "next": "Keep going"
+    },
+    "cover": {
+      "src": "altio/home",
+      "alt": "The Altio home page: A website that works as hard as you do",
+      "width": 1800,
+      "height": 1125,
+      "widths": [
+        640,
+        960,
+        1200,
+        1800
+      ]
+    },
+    "title": {
+      "text": "Altio,",
+      "accent": "built to win clients."
+    },
+    "lead": "The website of my own agency: custom websites and web apps for local businesses in Morocco, with a free homepage design before anyone pays.",
+    "tags": [
+      "Next.js",
+      "SEO",
+      "Three languages",
+      "Dashboard"
     ],
-    "coverCaption": "Illustrations of the booking site",
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Design and development"
+      },
+      {
+        "label": "Status",
+        "value": "Live"
+      },
+      {
+        "label": "Languages",
+        "value": "English, French, Arabic"
+      },
+      {
+        "label": "Built with",
+        "value": "Next.js, TypeScript"
+      }
+    ],
+    "coverCaption": "The live home page",
     "brief": {
-      "title": { "text": "A small tour with", "accent": "twelve seats." },
-      "text": "The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.",
-      "checks": ["Fair seat holds", "Booking limits", "Private photo originals", "One owner dashboard"]
+      "title": {
+        "text": "Show the work",
+        "accent": "before the invoice."
+      },
+      "text": "Local owners want to see something before they trust an agency. The whole site is built around one offer: a homepage design in 48 hours, paid for only if they love it.",
+      "checks": [
+        "One clear offer",
+        "WhatsApp one tap away",
+        "Four services, plainly said",
+        "Real projects to open"
+      ]
     },
     "log": {
-      "title": { "text": "Four things it", "accent": "had to get right." },
-      "lead": "Each demo below works. Try them.",
+      "title": {
+        "text": "Three ways it",
+        "accent": "earns trust."
+      },
+      "lead": "What a visitor meets, in order.",
       "entries": [
         {
-          "title": "Hold a seat, then pay",
-          "text": "A chosen seat is held for 48 hours while the bank transfer arrives. If two people reach for the last seat at the same moment, only one gets it.",
-          "demo": "seats"
+          "title": "Four services, one team",
+          "text": "From a first website to a platform that runs the business, each service starts with the free design.",
+          "image": {
+            "src": "altio/services",
+            "alt": "The Altio services page showing four stacked services",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
         },
         {
-          "title": "Room for everyone",
-          "text": "Nobody can fill the bus on their own. A traveller can keep three active bookings, and after three journeys in a row booking takes a three-month break.",
-          "demo": "limit"
+          "title": "Projects that open",
+          "text": "Each project has its own page, from the problem found to what changed, with a link to the live site.",
+          "image": {
+            "src": "altio/project",
+            "alt": "The Altio case study page for halfway coffee",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
         },
         {
-          "title": "Previews out, originals in",
-          "text": "Every uploaded photo gets a watermarked preview automatically. The original stays private and travels only through a signed download link.",
-          "demo": "photo"
-        },
-        {
-          "title": "The owner's desk",
-          "text": "One dashboard for journeys, bookings and the photo shop. When a transfer arrives, the owner marks it paid and the seat is confirmed.",
-          "demo": "desk"
+          "title": "At home on a phone",
+          "text": "The offer, the services and the work read comfortably on a small screen.",
+          "image": {
+            "src": "altio/phones",
+            "alt": "Three phones showing the Altio home, services and work pages",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
         }
       ]
     },
     "proof": {
-      "title": { "text": "Built to", "accent": "hold up." },
-      "lead": "The part a visitor never sees, and the part that matters when real money is involved.",
-      "numbers": [
-        { "value": "70", "text": "automated checks on the back end, including the last-seat race and the watermark rules" },
-        { "value": "241", "text": "checks in a real browser: booking flows, phones, search basics and accessibility" }
-      ],
+      "title": {
+        "text": "Made to be",
+        "accent": "found and used."
+      },
+      "lead": "The parts that keep it working.",
+      "numbers": [],
       "points": [
-        { "title": "Safe sign-in", "text": "Accounts, owner roles and two-step codes.", "icon": "secure", "tone": "tRose" },
-        { "title": "Works on phones", "text": "Seat picking and checkout sized for thumbs.", "icon": "mobile", "tone": "tPeri" },
-        { "title": "Search basics", "text": "Page titles, sitemap and clean structure.", "icon": "seo", "tone": "tEmber" }
+        {
+          "title": "Search basics",
+          "text": "Page titles, sitemap and structured pages.",
+          "icon": "seo",
+          "tone": "tEmber"
+        },
+        {
+          "title": "Three languages",
+          "text": "English, French and a right-to-left Arabic.",
+          "icon": "website",
+          "tone": "tPeri"
+        },
+        {
+          "title": "Tested",
+          "text": "Unit and browser tests on what must not break.",
+          "icon": "check",
+          "tone": "tMint"
+        }
       ]
     },
     "screens": {
-      "title": { "text": "A look", "accent": "around." },
-      "caption": "Illustrations",
+      "title": {
+        "text": "Around",
+        "accent": "the site."
+      },
+      "caption": "Screenshots of the live site",
       "items": [
-        { "label": "Home", "art": "home" },
-        { "label": "Journeys", "art": "journeys" },
-        { "label": "Seat picker", "art": "seats" },
-        { "label": "Photo shop", "art": "shop" },
-        { "label": "Owner dashboard", "art": "dashboard" }
+        {
+          "label": "Home",
+          "image": {
+            "src": "altio/home",
+            "alt": "The Altio home page",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Services",
+          "image": {
+            "src": "altio/services",
+            "alt": "The Altio services page",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Work",
+          "image": {
+            "src": "altio/work",
+            "alt": "The Altio work page: Real projects, built to be used",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "A project",
+          "image": {
+            "src": "altio/project",
+            "alt": "The halfway case study on Altio",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "On phones",
+          "image": {
+            "src": "altio/phones",
+            "alt": "Altio on three phones",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
       ]
     },
     "standing": {
-      "title": "Still on the bench.",
-      "note": "As of November 2026. This page changes as the work lands.",
+      "title": "Open for business.",
+      "note": "As of December 2026.",
       "items": [
-        { "label": "Front end finished", "done": true },
-        { "label": "Back end built and tested", "done": true },
-        { "label": "Connect the site to the new back end", "done": false },
-        { "label": "Card payments (bank transfer for now)", "done": false },
-        { "label": "Final checks on the live database and real devices", "done": false }
+        {
+          "label": "Public site live",
+          "done": true
+        },
+        {
+          "label": "Three languages",
+          "done": true
+        },
+        {
+          "label": "Project pages with live links",
+          "done": true
+        }
       ]
     },
-    "next": { "project": "halfway", "title": "Halfway, a café that runs itself" }
+    "next": {
+      "project": "halfway",
+      "title": "Halfway, order ahead"
+    }
   },
   {
     "slug": "deverda",
+    "skin": "deverda",
+    "words": {
+      "kicker": "Client journal",
+      "brief": "The commission",
+      "log": "What changed",
+      "proof": "The result",
+      "screens": "The collection",
+      "standing": "Then and now",
+      "next": "Next story"
+    },
     "title": {
       "text": "Deverda, rebuilt",
       "accent": "to be found."
@@ -378,6 +567,724 @@
     "next": {
       "project": "theo-hartley-bus-tours",
       "title": "Theo Hartley Bus Tours"
+    }
+  },
+  {
+    "slug": "theo-hartley-bus-tours",
+    "skin": "theo",
+    "words": {
+      "kicker": "Field atlas",
+      "brief": "The route",
+      "log": "Logbook",
+      "proof": "Under the bonnet",
+      "screens": "Plates",
+      "standing": "Where the bus is",
+      "next": "Next journey"
+    },
+    "title": {
+      "text": "Theo Hartley",
+      "accent": "Bus Tours."
+    },
+    "lead": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and a dashboard for the owner.",
+    "tags": [
+      "Booking engine",
+      "Dashboard",
+      "Secure sign-in",
+      "Express"
+    ],
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Design, front end and back end"
+      },
+      {
+        "label": "Status",
+        "value": "Template, live demo"
+      },
+      {
+        "label": "Brand",
+        "value": "Fictional, made for the template"
+      },
+      {
+        "label": "Built with",
+        "value": "Next.js, Express, Prisma"
+      }
+    ],
+    "coverCaption": "Illustrations of the booking site",
+    "brief": {
+      "title": {
+        "text": "A small tour with",
+        "accent": "twelve seats."
+      },
+      "text": "The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.",
+      "checks": [
+        "Fair seat holds",
+        "Booking limits",
+        "Private photo originals",
+        "One owner dashboard"
+      ]
+    },
+    "log": {
+      "title": {
+        "text": "Four things it",
+        "accent": "had to get right."
+      },
+      "lead": "Each demo below works. Try them.",
+      "entries": [
+        {
+          "title": "Hold a seat, then pay",
+          "text": "A chosen seat is held for 48 hours while the bank transfer arrives. If two people reach for the last seat at the same moment, only one gets it.",
+          "demo": "seats"
+        },
+        {
+          "title": "Room for everyone",
+          "text": "Nobody can fill the bus on their own. A traveller can keep three active bookings, and after three journeys in a row booking takes a three-month break.",
+          "demo": "limit"
+        },
+        {
+          "title": "Previews out, originals in",
+          "text": "Every uploaded photo gets a watermarked preview automatically. The original stays private and travels only through a signed download link.",
+          "demo": "photo"
+        },
+        {
+          "title": "The owner's desk",
+          "text": "One dashboard for journeys, bookings and the photo shop. When a transfer arrives, the owner marks it paid and the seat is confirmed.",
+          "demo": "desk"
+        }
+      ]
+    },
+    "proof": {
+      "title": {
+        "text": "Built to",
+        "accent": "hold up."
+      },
+      "lead": "The part a visitor never sees, and the part that matters when real money is involved.",
+      "numbers": [
+        {
+          "value": "70",
+          "text": "automated checks on the back end, including the last-seat race and the watermark rules"
+        },
+        {
+          "value": "241",
+          "text": "checks in a real browser: booking flows, phones, search basics and accessibility"
+        }
+      ],
+      "points": [
+        {
+          "title": "Safe sign-in",
+          "text": "Accounts, owner roles and two-step codes.",
+          "icon": "secure",
+          "tone": "tRose"
+        },
+        {
+          "title": "Works on phones",
+          "text": "Seat picking and checkout sized for thumbs.",
+          "icon": "mobile",
+          "tone": "tPeri"
+        },
+        {
+          "title": "Search basics",
+          "text": "Page titles, sitemap and clean structure.",
+          "icon": "seo",
+          "tone": "tEmber"
+        }
+      ]
+    },
+    "screens": {
+      "title": {
+        "text": "Plates from",
+        "accent": "the road."
+      },
+      "caption": "Screenshots of the live demo",
+      "items": [
+        {
+          "label": "Home",
+          "image": {
+            "src": "theo-hartley/home",
+            "alt": "The Theo Hartley home page: The long way round Morocco",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Journeys",
+          "image": {
+            "src": "theo-hartley/journeys",
+            "alt": "The list of open journeys",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "A journey",
+          "image": {
+            "src": "theo-hartley/journey",
+            "alt": "The Tangier to Merzouga journey with seat booking",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "The bus",
+          "image": {
+            "src": "theo-hartley/bus",
+            "alt": "The page about the rebuilt school bus",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Prints",
+          "image": {
+            "src": "theo-hartley/prints",
+            "alt": "The photo shop selling prints and files",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Gallery",
+          "image": {
+            "src": "theo-hartley/gallery",
+            "alt": "The gallery of photographs from the road",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "On phones",
+          "image": {
+            "src": "theo-hartley/phones",
+            "alt": "Theo Hartley on three phones",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
+      ]
+    },
+    "standing": {
+      "title": "Still on the bench.",
+      "note": "As of December 2026. The brand is fictional and the page changes as the work lands.",
+      "items": [
+        {
+          "label": "Public demo live",
+          "done": true
+        },
+        {
+          "label": "Front end finished",
+          "done": true
+        },
+        {
+          "label": "Back end built and tested",
+          "done": true
+        },
+        {
+          "label": "Connect the site to the new back end",
+          "done": false
+        },
+        {
+          "label": "Card payments (bank transfer for now)",
+          "done": false
+        },
+        {
+          "label": "Final checks on the live database and real devices",
+          "done": false
+        }
+      ]
+    },
+    "next": {
+      "project": "halfway",
+      "title": "Halfway, a café that runs itself"
+    }
+  },
+  {
+    "slug": "halfway",
+    "skin": "halfway",
+    "words": {
+      "kicker": "From the counter",
+      "brief": "The rush",
+      "log": "What's on",
+      "proof": "Behind the bar",
+      "screens": "The menu of screens",
+      "standing": "Where the cup is",
+      "next": "Next order"
+    },
+    "cover": {
+      "src": "halfway/home",
+      "alt": "The halfway home page: Order ahead, pick up in 8 minutes, beside a cup of latte art",
+      "width": 1800,
+      "height": 1125,
+      "widths": [
+        640,
+        960,
+        1200,
+        1800
+      ]
+    },
+    "title": {
+      "text": "Halfway,",
+      "accent": "pick up in 8 minutes."
+    },
+    "lead": "A specialty coffee and sandwich bar in Tangier where guests order from their phone, pay at pickup and walk in to find it ready.",
+    "tags": [
+      "Online ordering",
+      "Table QR",
+      "Loyalty club",
+      "Three languages"
+    ],
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Design and development"
+      },
+      {
+        "label": "Status",
+        "value": "Live demo"
+      },
+      {
+        "label": "Brand",
+        "value": "Café template, demo content"
+      },
+      {
+        "label": "Languages",
+        "value": "English, French, Arabic"
+      }
+    ],
+    "coverCaption": "The live demo",
+    "brief": {
+      "title": {
+        "text": "A good bar,",
+        "accent": "no queue."
+      },
+      "text": "Guests want their coffee fast and the team wants to stay at the machine. The site takes the order before the guest reaches the door, with no app to install.",
+      "checks": [
+        "Pay at pickup",
+        "Order from the table",
+        "Every 8th cup free",
+        "Works in the browser"
+      ]
+    },
+    "log": {
+      "title": {
+        "text": "Poured in",
+        "accent": "four parts."
+      },
+      "lead": "From the first look at the menu to the free cup.",
+      "entries": [
+        {
+          "title": "Today at the bar",
+          "text": "A menu with filters by kind and time of day, a sold-out switch and a bag that stays in view.",
+          "image": {
+            "src": "halfway/menu",
+            "alt": "The halfway menu with filters, drink cards and the order bag",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "title": "Lunch before noon",
+          "text": "Sandwiches ordered ahead and collected on the lunch break.",
+          "image": {
+            "src": "halfway/lunch",
+            "alt": "The halfway lunch page listing sandwiches on a dark ground",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "title": "Every 8th cup",
+          "text": "A loyalty card kept with a phone number: no app and no plastic card.",
+          "image": {
+            "src": "halfway/club",
+            "alt": "The halfway club page with a stamp card",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "title": "In the hand",
+          "text": "Made for someone ordering while walking over.",
+          "image": {
+            "src": "halfway/phones",
+            "alt": "Three phones showing the halfway home, menu and lunch pages",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
+      ]
+    },
+    "proof": {
+      "title": {
+        "text": "Small things,",
+        "accent": "done right."
+      },
+      "lead": "What a guest never has to think about.",
+      "numbers": [
+        {
+          "value": "8",
+          "text": "minutes: the pickup promise, shown before ordering"
+        },
+        {
+          "value": "3",
+          "text": "languages, with Arabic read right to left"
+        }
+      ],
+      "points": [
+        {
+          "title": "No app",
+          "text": "Everything happens in the browser.",
+          "icon": "mobile",
+          "tone": "tGold"
+        },
+        {
+          "title": "Clear on food",
+          "text": "Allergens and milk options are listed.",
+          "icon": "check",
+          "tone": "tMint"
+        },
+        {
+          "title": "Quiet by default",
+          "text": "Optional analytics and the map wait for a yes.",
+          "icon": "secure",
+          "tone": "tRose"
+        }
+      ]
+    },
+    "screens": {
+      "title": {
+        "text": "Pull up",
+        "accent": "a chair."
+      },
+      "caption": "Screenshots of the live demo",
+      "items": [
+        {
+          "label": "Home",
+          "image": {
+            "src": "halfway/home",
+            "alt": "The halfway home page",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Menu",
+          "image": {
+            "src": "halfway/menu",
+            "alt": "The halfway menu",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Lunch",
+          "image": {
+            "src": "halfway/lunch",
+            "alt": "The halfway lunch page",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Club",
+          "image": {
+            "src": "halfway/club",
+            "alt": "The halfway loyalty club",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Beans",
+          "image": {
+            "src": "halfway/beans",
+            "alt": "The halfway page selling freshly roasted beans",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "Visit",
+          "image": {
+            "src": "halfway/visit",
+            "alt": "Opening hours and a map to halfway",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        },
+        {
+          "label": "On phones",
+          "image": {
+            "src": "halfway/phones",
+            "alt": "Halfway on three phones",
+            "width": 1800,
+            "height": 1125,
+            "widths": [
+              640,
+              960,
+              1200,
+              1800
+            ]
+          }
+        }
+      ]
+    },
+    "standing": {
+      "title": "Open to try.",
+      "note": "The café, its menu and its prices are demo content for the template.",
+      "items": [
+        {
+          "label": "Public demo live",
+          "done": true
+        },
+        {
+          "label": "English, French and Arabic",
+          "done": true
+        }
+      ]
+    },
+    "next": {
+      "project": "habit-tracker",
+      "title": "Habit tracker, for the long run"
+    }
+  },
+  {
+    "slug": "habit-tracker",
+    "skin": "habit",
+    "words": {
+      "kicker": "Field journal",
+      "brief": "Why",
+      "log": "Principles",
+      "proof": "What it protects",
+      "screens": "Sketches",
+      "standing": "So far",
+      "next": "Back to the start"
+    },
+    "title": {
+      "text": "A habit app",
+      "accent": "for the long run."
+    },
+    "lead": "Consistency over motivation. An app that looks at months and years, welcomes you back after a rough patch and never guilts you.",
+    "tags": [
+      "Mobile app",
+      "Product design",
+      "Long-term progress"
+    ],
+    "facts": [
+      {
+        "label": "Role",
+        "value": "Product design"
+      },
+      {
+        "label": "Status",
+        "value": "Planning"
+      },
+      {
+        "label": "Platform",
+        "value": "Mobile"
+      },
+      {
+        "label": "Release",
+        "value": "Not yet"
+      }
+    ],
+    "coverCaption": "A drawing of the idea, not the app",
+    "brief": {
+      "title": {
+        "text": "Streaks break.",
+        "accent": "People return."
+      },
+      "text": "Many habit apps reward an unbroken run and punish the first missed day. This one is being planned around what happens after that day.",
+      "checks": [
+        "Months over days",
+        "A kind return",
+        "No guilt",
+        "Calm by design"
+      ]
+    },
+    "log": {
+      "title": {
+        "text": "Three promises",
+        "accent": "on paper."
+      },
+      "lead": "The principles the design starts from. Nothing is built yet.",
+      "entries": [
+        {
+          "title": "Look further",
+          "text": "Progress is read across months and years, so one hard week stays small."
+        },
+        {
+          "title": "Welcome back",
+          "text": "Coming back after a gap is treated as part of the habit, not a failure."
+        },
+        {
+          "title": "Never guilt",
+          "text": "No shaming messages and no pressure to keep a number alive."
+        }
+      ]
+    },
+    "proof": {
+      "title": {
+        "text": "What comes",
+        "accent": "first."
+      },
+      "lead": "The intentions that decide each screen.",
+      "numbers": [],
+      "points": [
+        {
+          "title": "Thumb first",
+          "text": "Designed for a phone in one hand.",
+          "icon": "mobile",
+          "tone": "tMint"
+        },
+        {
+          "title": "Honest",
+          "text": "Progress shown without tricks.",
+          "icon": "check",
+          "tone": "tPeri"
+        },
+        {
+          "title": "Gentle",
+          "text": "Words that help someone start again.",
+          "icon": "chat",
+          "tone": "tRose"
+        }
+      ]
+    },
+    "screens": {
+      "title": {
+        "text": "Screens",
+        "accent": "to come."
+      },
+      "caption": "Nothing to show yet",
+      "items": []
+    },
+    "standing": {
+      "title": "Still on paper.",
+      "note": "As of December 2026.",
+      "items": [
+        {
+          "label": "Principles written",
+          "done": true
+        },
+        {
+          "label": "Product design finished",
+          "done": false
+        },
+        {
+          "label": "App built",
+          "done": false
+        },
+        {
+          "label": "Release",
+          "done": false
+        }
+      ]
+    },
+    "next": {
+      "project": "altio",
+      "title": "Altio, built to win clients"
     }
   }
 ]

@@ -3,7 +3,7 @@
     "slug": "altio",
     "title": "Altio",
     "shortTitle": "Altio",
-    "status": "Agency website · launch preparation",
+    "status": "Agency website · live",
     "summary": "The website for my agency: a content dashboard, search-ready pages and forms with WhatsApp and email fallback.",
     "tags": [
       "Next.js",
@@ -18,9 +18,10 @@
     "ledger": {
       "what": "Agency website with a content dashboard, search-ready pages and contact fallbacks.",
       "builtWith": "Next.js · TypeScript",
-      "status": "Launch preparation"
+      "status": "Live"
     },
-    "badge": "Latest"
+    "badge": "Latest",
+    "url": "https://www.altioagency.com"
   },
   {
     "slug": "deverda",
@@ -50,7 +51,7 @@
     "slug": "theo-hartley-bus-tours",
     "title": "Theo Hartley Bus Tours",
     "shortTitle": "Theo Hartley",
-    "status": "Template · fictional brand · in progress",
+    "status": "Template · fictional brand · live demo",
     "summary": "Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.",
     "tags": [
       "Booking engine",
@@ -66,14 +67,15 @@
     "ledger": {
       "what": "Seat booking, timed holds, a photo shop and an owner dashboard.",
       "builtWith": "Next.js · Express · Prisma",
-      "status": "Template, in progress"
-    }
+      "status": "Template, live demo"
+    },
+    "url": "https://theohartley.altioagency.com"
   },
   {
     "slug": "halfway",
     "title": "Halfway",
     "shortTitle": "Halfway",
-    "status": "Café template · in review",
+    "status": "Café template · live demo",
     "summary": "A café site that runs the café too: menu, ordering, a live order board, table bookings and QR tables.",
     "tags": [
       "Live orders",
@@ -89,8 +91,9 @@
     "ledger": {
       "what": "Café site with ordering, a live order board, table bookings and QR tables.",
       "builtWith": "Next.js · Express · Prisma",
-      "status": "Template, in review"
-    }
+      "status": "Template, live demo"
+    },
+    "url": "https://halfway.altioagency.com"
   },
   {
     "slug": "habit-tracker",

@@ -35,6 +35,15 @@ whose licence you have read (for example Unsplash, Pexels or Pixabay), at 2400
 pixels or more, converted to WebP in several widths, and add a row here with the
 photographer, the page address and the licence.
 
+### Project screenshots
+
+| Files | What they are | Source |
+| --- | --- | --- |
+| `apps/web/public/work/altio/*.webp`, `halfway/*.webp`, `theo-hartley/*.webp` | Screenshots of the owner's own live sites, taken December 2026 | The sites at altioagency.com and its halfway and theohartley addresses. Photographs seen inside them are covered by each project's own credits |
+
+The case study pages also use Plus Jakarta Sans, Inter, Instrument Serif,
+Instrument Sans and DM Mono (all SIL Open Font License), served by the site itself.
+
 ## Typefaces
 
 | Typeface | Used for | Licence |

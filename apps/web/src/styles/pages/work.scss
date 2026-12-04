@@ -959,3 +959,34 @@
     }
   }
 }
+
+// Case study cards, each edged in its project's colour.
+.wkFiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.wkFile { --file: var(--peri); position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--cardshadow); transition: border-color .3s; }
+.wkFile:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.wkFile:first-child > div { flex: 1 1 0; min-width: 0; }
+.file-altio { --file: #3b7bff; }
+.file-halfway { --file: #f2b233; }
+.file-theo { --file: #5a6cf0; }
+.file-deverda { --file: #dcb768; }
+.file-habit { --file: #3fa878; }
+.wkFile:hover, .wkFile:focus-within { border-color: var(--file); }
+.wkFileArt { overflow: hidden; margin: 14px 14px 0; border-radius: 16px; border-bottom: 3px solid var(--file); }
+.wkFileArt .photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale .8s var(--ease); }
+.wkFileArt > .cover { height: auto; aspect-ratio: 16 / 10; }
+@media (hover: hover) { .wkFile:hover .photo { scale: 1.04; } }
+.wkFileText { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 24px 28px 28px; }
+.wkFileStatus { margin: 0; color: var(--muted); font-size: .8125rem; font-weight: 700; }
+.wkFile h3 { font-size: 1.75rem; }
+.wkFileText > p:not(.wkFileStatus) { color: var(--muted); font-size: .9375rem; }
+// The title's link covers the whole card; the live link sits above it.
+.wkFileLink::after { content: ""; position: absolute; inset: 0; }
+.wkFileActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; font-weight: 700; font-size: .875rem; }
+.wkFileActions a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 60em) {
+  .wkFiles { grid-template-columns: minmax(0, 1fr); }
+  .wkFile:first-child { flex-direction: column; align-items: stretch; }
+  .wkFile:first-child > div { flex: none; }
+  .wkFileText { padding: 18px 20px 22px; }
+}
+.visitLive { display: inline-flex; align-items: center; min-height: 44px; margin-left: 14px; font-weight: 700; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }

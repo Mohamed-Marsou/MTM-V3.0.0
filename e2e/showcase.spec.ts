@@ -51,6 +51,17 @@ test("the work page shows planets on tablets and desktops, and a list on phones"
   await expect(page.locator(".planet:not(.off)")).toHaveCount(1);
 });
 
+test("every project opens its own page, and only live ones link out", async ({ page }) => {
+  await open(page, "/work/");
+  const cards = page.locator(".wkFile");
+  await expect(cards).toHaveCount(5);
+  await expect(cards.locator("a[target=_blank]")).toHaveCount(3);
+  await cards.filter({ hasText: "Halfway" }).locator(".wkFileArt").scrollIntoViewIfNeeded();
+  await cards.filter({ hasText: "Halfway" }).getByRole("link", { name: "Halfway", exact: true }).press("Enter");
+  await expect(page).toHaveURL(/\/work\/halfway\/$/);
+  await expect(page.getByRole("link", { name: /Visit halfway\.altioagency\.com/ })).toHaveAttribute("href", "https://halfway.altioagency.com");
+});
+
 test("the work page deals the three newest posts and invites the next project", async ({ page }) => {
   await open(page, "/work/");
   await expect(page.locator(".wkCard")).toHaveCount(3);

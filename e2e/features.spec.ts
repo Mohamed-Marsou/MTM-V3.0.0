@@ -54,8 +54,11 @@ test("the work page filters and picks projects", async ({ page }) => {
   }
   await page.getByRole("button", { name: "Theo Hartley" }).click();
   await expect(card.getByRole("link", { name: "Open the case study" })).toBeVisible();
-  await page.getByRole("button", { name: "Halfway" }).click();
-  await expect(card.getByRole("link", { name: "Ask about this project" })).toBeVisible();
+  await expect(card.getByRole("link", { name: /Visit site/ })).toHaveAttribute("href", "https://theohartley.altioagency.com");
+  // A project with nothing live yet offers no visit link.
+  await page.getByRole("button", { name: "Habit tracker" }).click();
+  await expect(card.getByRole("link", { name: "Open the case study" })).toHaveAttribute("href", "/work/habit-tracker/");
+  await expect(card.getByRole("link", { name: /Visit site/ })).toHaveCount(0);
   await page.getByRole("button", { name: "List", exact: true }).click();
   await expect(page.locator(".ledger")).toBeVisible();
   await expect(card).toBeHidden();

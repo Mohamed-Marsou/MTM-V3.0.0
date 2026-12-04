@@ -12,6 +12,10 @@ const LIMIT = 200 * 1024;
 const QUALITIES = [80, 76, 72, 68, 62, 56];
 
 const PROJECTS: Record<string, Record<string, string>> = {
+  // Screenshots of the live sites, 1440 x 900 at twice the density; "phones" is three phone views side by side.
+  altio: { "home.png": "home", "services.png": "services", "work.png": "work", "project.png": "project", "phones.png": "phones" },
+  halfway: { "home.png": "home", "menu.png": "menu", "lunch.png": "lunch", "club.png": "club", "beans.png": "beans", "visit.png": "visit", "phones.png": "phones" },
+  "theo-hartley": { "home.png": "home", "journeys.png": "journeys", "journey.png": "journey", "bus.png": "bus", "prints.png": "prints", "gallery.png": "gallery", "phones.png": "phones" },
   deverda: {
     "17.jpg": "phone-in-hand",
     "18.jpg": "tablet-home",

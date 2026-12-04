@@ -1,0 +1,94 @@
+// Each case study wears the look of its own project: its colours, type and
+// shapes. The look holds in both site themes, as the real product would.
+.csPage[class*="skin-"] { background: var(--bg); color: var(--ink); padding-bottom: 72px; --glow: transparent; }
+.csPage[class*="skin-"] h1,
+.csPage[class*="skin-"] h2,
+.csPage[class*="skin-"] h3 { color: var(--ink); }
+.csPage .pageHero .stars, .csPage .csHero > [aria-hidden="true"] { display: none; }
+.csPage .csVisit { align-self: flex-start; }
+.csPage .csEntry.plain, .csPage .csEntry.plain.flip { grid-template-columns: minmax(0, 1fr); }
+
+.csShotFrame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius, 24px); background: var(--surface); box-shadow: var(--cardshadow); }
+.csShotBar { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.csShotBar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.csShotBar span { margin-left: 12px; color: var(--muted); font-size: .8125rem; }
+.csShotFrame .photo { display: block; width: 100%; height: auto; }
+.csPage:not(.skin-deverda) .csPhotos li .photo { aspect-ratio: 16 / 10; }
+.csPage:not(.skin-deverda) .csPicture .photo { max-height: none; }
+
+// The skins restyle the shared parts through these.
+.csPage[class*="skin-"] .csEntry,
+.csPage[class*="skin-"] .panel { border: var(--edge, 1px solid var(--line)); border-radius: var(--radius); background: var(--surface); box-shadow: var(--cardshadow); }
+.csPage[class*="skin-"] .csPicture,
+.csPage[class*="skin-"] .csPhotos li .photo { border-radius: var(--radius-s); }
+.csPage[class*="skin-"] .btn { border-radius: var(--radius-btn); background: var(--ember); color: var(--on-ember); }
+.csPage[class*="skin-"] .csNo { background: none; color: var(--ember); -webkit-text-fill-color: currentColor; }
+.csPage[class*="skin-"] .csTick.done { background: var(--ember); }
+.csPage[class*="skin-"] .csNext { border-radius: var(--radius); background: var(--band); color: var(--on-band); }
+.csPage[class*="skin-"] .csNext b, .csPage[class*="skin-"] .csNext small { color: var(--on-band); }
+
+// Altio: clean white, one confident blue, round buttons.
+.csPage.skin-altio {
+  --bg: #f7f8fa; --surface: #ffffff; --surface2: #eef1f6; --ink: #0b0d12; --muted: #545a68; --line: rgba(11, 13, 18, .12);
+  --ember: #125ae6; --peri: #125ae6; --on-ember: #ffffff; --band: #125ae6; --on-band: #ffffff;
+  --cardshadow: 0 18px 48px rgba(18, 90, 230, .09); --radius: 24px; --radius-s: 16px; --radius-btn: 999px;
+  --display: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+.csPage.skin-altio .disp { font-weight: 800; letter-spacing: -.03em; }
+.csPage.skin-altio em { background: none; color: #125ae6; -webkit-text-fill-color: currentColor; font-style: normal; }
+
+// Halfway: cream and espresso, heavy type, an amber marker under the key words.
+.csPage.skin-halfway {
+  --bg: #f5f0e8; --surface: #ffffff; --surface2: #ece4d6; --ink: #1c1612; --muted: #5f554b; --line: rgba(28, 22, 18, .14);
+  --ember: #1c1612; --peri: #7a5200; --on-ember: #ffffff; --band: #1c1612; --on-band: #f5f0e8;
+  --cardshadow: 0 18px 44px rgba(60, 40, 10, .1); --radius: 32px; --radius-s: 20px; --radius-btn: 999px;
+  --display: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+.csPage.skin-halfway .disp { font-weight: 800; letter-spacing: -.035em; }
+.csPage.skin-halfway em { background: linear-gradient(transparent 62%, #f2b233 62%, #f2b233 92%, transparent 92%); color: inherit; -webkit-text-fill-color: currentColor; -webkit-background-clip: border-box; background-clip: border-box; font-style: italic; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.csPage.skin-halfway .kicker { color: var(--muted); font-family: var(--font-mono), monospace; letter-spacing: .14em; text-transform: uppercase; }
+.csPage.skin-halfway .csVisit { background: #f2b233; color: #1c1612; box-shadow: 0 6px 0 -2px #d99a1c; }
+.csPage.skin-halfway .csShotFrame { border-radius: 64px 64px 24px 24px; }
+.csPage.skin-halfway .csShotBar { padding-inline: 40px; }
+.csPage.skin-halfway .csNext { --band: #f2b233; --on-band: #1c1612; }
+
+// Theo Hartley: field atlas. Paper grid, serif headlines, square hard shadows.
+.csPage.skin-theo {
+  --bg: #e9eef4; --surface: #ffffff; --surface2: #dde4ee; --ink: #0a1230; --muted: #3b4466; --line: rgba(10, 18, 48, .2);
+  --ember: #2336c9; --peri: #2336c9; --on-ember: #ffffff; --band: #2336c9; --on-band: #ffffff; --edge: 1px solid #0a1230;
+  --cardshadow: 8px 8px 0 #0a1230; --radius: 0px; --radius-s: 0px; --radius-btn: 0px;
+  --display: var(--font-serif), Georgia, serif;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  background-image: linear-gradient(rgba(10, 18, 48, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 18, 48, .05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.csPage.skin-theo .disp { font-weight: 400; letter-spacing: -.02em; }
+.csPage.skin-theo em { background: none; color: #2336c9; -webkit-text-fill-color: currentColor; font-style: italic; }
+.csPage.skin-theo .kicker, .csPage.skin-theo .btn, .csPage.skin-theo .tags span { font-family: var(--font-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
+.csPage.skin-theo .tags span { border-radius: 0; }
+.csPage.skin-theo .csVisit { box-shadow: 6px 6px 0 #0a1230; }
+.csPage.skin-theo .csCover, .csPage.skin-theo .csShotFrame, .csPage.skin-theo .csDemo { border-radius: 0; }
+
+// Deverda: deep olive and argan gold, quiet serif.
+.csPage.skin-deverda {
+  --bg: #14201a; --surface: #1b2a22; --surface2: #22342a; --ink: #f4eddd; --muted: #c4c8b8; --line: rgba(244, 237, 221, .16);
+  --ember: #dcb768; --peri: #dcb768; --on-ember: #17201a; --band: #dcb768; --on-band: #17201a;
+  --cardshadow: 0 22px 60px rgba(0, 0, 0, .35); --radius: 8px; --radius-s: 4px; --radius-btn: 4px;
+  --display: var(--font-serif), Georgia, serif;
+}
+.csPage.skin-deverda .disp { font-weight: 400; }
+.csPage.skin-deverda em { background: none; color: #dcb768; -webkit-text-fill-color: currentColor; }
+.csPage.skin-deverda .kicker { color: var(--muted); letter-spacing: .22em; text-transform: uppercase; }
+
+// Habit tracker: a calm journal in sage and ink.
+.csPage.skin-habit {
+  --bg: #eef2ea; --surface: #fbfcf8; --surface2: #e2e9dd; --ink: #172a20; --muted: #4a5c50; --line: rgba(23, 42, 32, .14);
+  --ember: #1f6a48; --peri: #1f6a48; --on-ember: #ffffff; --band: #1f6a48; --on-band: #ffffff;
+  --cardshadow: 0 14px 40px rgba(23, 60, 40, .08); --radius: 28px; --radius-s: 18px; --radius-btn: 999px;
+  --display: var(--font-serif), Georgia, serif;
+}
+.csPage.skin-habit .disp { font-weight: 400; }
+.csPage.skin-habit em { background: none; color: #1f6a48; -webkit-text-fill-color: currentColor; font-style: italic; }
+.csPage.skin-habit .kicker { color: var(--muted); }
