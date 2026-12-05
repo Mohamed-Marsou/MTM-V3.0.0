@@ -22,3 +22,7 @@ html[lang="ar"] [class*="galView"], html[lang="ar"] [class*="galStrip"] { direct
 html[lang="ar"] .btn span[aria-hidden="true"], html[lang="ar"] .readOn span, html[lang="ar"] .csArrow { display: inline-block; transform: scaleX(-1); }
 html[lang="ar"] svg.flipRtl { transform: scaleX(-1); }
 html[lang="ar"] .galView svg.flipRtl { transform: none; }
+/* About hero: Arabic letters run larger, so the headline is sized to sit on two lines, clear of the picture. */
+html[lang="ar"] .portraitHero .pageTitle { max-width: none; font-size: clamp(2.25rem, 3.5vw, 3.375rem); line-height: 1.4; }
+html[lang="ar"] .portraitHero .pageTitle em { display: block; }
+@media (min-width: 60.0625em) { html[lang="ar"] .portraitHero { column-gap: 72px; } }
