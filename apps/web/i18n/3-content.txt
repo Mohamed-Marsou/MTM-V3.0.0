@@ -32,7 +32,7 @@ Conçu d’abord pour le téléphone, puis pour les écrans plus grands.
 
 Automations
 Automatisations
-الأتمتة
+التشغيل التلقائي
 
 Repetitive work that runs on its own.
 Les tâches répétitives qui se font toutes seules.
@@ -224,7 +224,7 @@ About me
 
 Websites, mobile and desktop apps, custom dashboards, online stores, automations and SEO improvements.
 Sites web, applications mobiles et de bureau, tableaux de bord, boutiques en ligne, automatisations et référencement.
-المواقع، وتطبيقات الهاتف والحاسوب، ولوحات التحكم، والمتاجر الإلكترونية، والأتمتة، وتحسين الظهور في البحث.
+المواقع، وتطبيقات الهاتف والحاسوب، ولوحات التحكم، والمتاجر الإلكترونية، والتشغيل التلقائي، وتحسين الظهور في البحث.
 
 Yes. Open the Work page: most projects have a case study, and several have a live demo you can try.
 Oui. Ouvrez la page Projets : la plupart ont une étude de cas, et plusieurs une démo à essayer.

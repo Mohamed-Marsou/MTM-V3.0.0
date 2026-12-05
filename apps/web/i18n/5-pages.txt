@@ -728,7 +728,7 @@ L’assistant dans le coin répond automatiquement. Ce que vous tapez reste sur 
 
 The kinds of project I build: websites, mobile and desktop apps, dashboards, online stores, automations and SEO improvements.
 Les types de projets que je crée : sites, applications mobiles et de bureau, tableaux de bord, boutiques, automatisations et référencement.
-أنواع المشاريع التي أبنيها: المواقع وتطبيقات الهاتف والحاسوب ولوحات التحكم والمتاجر والأتمتة وتحسين الظهور.
+أنواع المشاريع التي أبنيها: المواقع وتطبيقات الهاتف والحاسوب ولوحات التحكم والمتاجر والتشغيل التلقائي وتحسين الظهور.
 
 Kinds of project
 Types de projets
