@@ -1,13 +1,13 @@
 # Languages
 
-English at `/`, French at `/fr/`, Arabic (right to left) at `/ar/`.
+English at `/`, French at `/fr/`, Arabic (right to left) at `/ar/`, Spanish at `/es/`.
 
 ## How it works
 
 - English is written in the code and is the key for the other languages.
 - `apps/web/i18n/*.txt` holds the translations in groups of three lines: English, French, Arabic.
   `File.tsx::Words` applies to one file only.
-- `npm run build` builds English, then translated copies of the source into `out/fr` and `out/ar`.
+- `npm run build` builds English, then translated copies of the source into `out/fr`, `out/ar` and `out/es`.
   Arabic styles are turned around by `scripts/i18n/rtl.mts`, with extras in `rtl-extra.css`.
 
 ## After changing English text
@@ -15,6 +15,8 @@ English at `/`, French at `/fr/`, Arabic (right to left) at `/ar/`.
 Add the new line to a file in `apps/web/i18n`, then list what is still missing:
 
     node --experimental-strip-types apps/web/scripts/i18n/extract.mts fr
+
+Spanish is in `apps/web/i18n/es/`, in pairs: English, Spanish.
 
 A line with no translation shows in English; the build does not stop.
 `npm run dev` shows English only.

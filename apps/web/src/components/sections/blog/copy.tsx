@@ -3,7 +3,7 @@ export const blogCopy = {
   kicker: "Blog",
   title: (
     <>
-      Notes from <em>the night side.</em>
+      Notes on <em>design and code.</em>
     </>
   ),
   lead: "Short writing on design, motion and building. The fuller the moon, the longer the read.",

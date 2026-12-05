@@ -86,7 +86,7 @@ export default function AccessibilityPage() {
             </li>
             <li>The 3D logo is decoration: what it looks like as it turns is not described.</li>
             <li>The contact form is delivered by an outside service, and WhatsApp is an outside app, with their own pages.</li>
-            <li>The site is available in English, French and Arabic.</li>
+            <li>The site is available in English, French, Arabic and Spanish.</li>
             <li>
               It is checked with automated tools in the Chrome and Safari engines. It has not yet been tested with every screen
               reader and device.

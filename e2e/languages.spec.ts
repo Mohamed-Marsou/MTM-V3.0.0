@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/about/", "/work/", "/services/", "/blog/", "/contact/", "/cv/", "/privacy/", "/accessibility/", "/work/halfway/"];
+const PAGES = ["/", "/about/", "/work/", "/services/", "/blog/", "/contact/", "/cv/", "/privacy/", "/accessibility/", "/faq/", "/work/halfway/"];
 
-for (const [lang, dir] of [["fr", "ltr"], ["ar", "rtl"]] as const) {
+for (const [lang, dir] of [["fr", "ltr"], ["ar", "rtl"], ["es", "ltr"]] as const) {
   test(`${lang}: every page loads in its language and fits the screen`, async ({ page }) => {
     test.slow();
     for (const path of PAGES) {

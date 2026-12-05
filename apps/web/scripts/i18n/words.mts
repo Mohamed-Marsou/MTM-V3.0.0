@@ -1,23 +1,26 @@
 // The translations: files in i18n/, in groups of three lines (English, French,
 // Arabic) parted by blank lines. "File.tsx::Words" applies to that file only.
-// "∅" is an empty translation.
+// "∅" is an empty translation. Spanish is in i18n/es/.
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const folder = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "i18n");
 
-export type Lang = "fr" | "ar";
+export type Lang = "fr" | "ar" | "es";
 
 export function loadWords(lang: Lang): Record<string, string> {
   const words: Record<string, string> = {};
-  for (const name of readdirSync(folder).filter((file) => file.endsWith(".txt")).sort()) {
-    const blocks = readFileSync(join(folder, name), "utf8").replace(/\r/g, "").split(/\n\s*\n/);
+  // Spanish has its own folder, in pairs (English, Spanish).
+  const from = lang === "es" ? join(folder, "es") : folder;
+  const size = lang === "es" ? 2 : 3;
+  for (const name of readdirSync(from).filter((file) => file.endsWith(".txt")).sort()) {
+    const blocks = readFileSync(join(from, name), "utf8").replace(/\r/g, "").split(/\n\s*\n/);
     for (const block of blocks) {
       const lines = block.split("\n").filter((line) => line.trim());
       if (!lines.length) continue;
-      if (lines.length !== 3) throw new Error(`${name}: expected three lines, got:\n${block}`);
-      const to = lines[lang === "fr" ? 1 : 2].trim();
+      if (lines.length !== size) throw new Error(`${name}: expected ${size} lines, got:\n${block}`);
+      const to = lines[lang === "ar" ? 2 : 1].trim();
       words[lines[0].trim()] = to === "∅" ? "" : to;
     }
   }

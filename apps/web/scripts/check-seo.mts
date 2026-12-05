@@ -50,7 +50,7 @@ const ids = new Map(pages.map((page) => [page.address, new Set(all(page.html, /\
 const hidden = new Set<string>();
 
 for (const { address, html } of pages) {
-  const lang = address.match(/^\/(fr|ar)\//)?.[1] ?? "en";
+  const lang = address.match(/^\/(fr|ar|es)\//)?.[1] ?? "en";
   if (html.match(/<html[^>]*\slang="([a-z]+)"/)?.[1] !== lang) report(address, "missing lang");
 
   const title = first(html, /<title>([^<]*)<\/title>/);
@@ -101,6 +101,8 @@ for (const { address, html } of pages) {
 
   const text = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
   for (const leftover of [/lorem ipsum/i, /almanac/i, /\[your [^\]]*\]/i, /\btodo\b/i]) {
+    // "todo" is an everyday Spanish word.
+    if (lang === "es" && leftover.source.includes("todo")) continue;
     if (leftover.test(text)) report(address, `leftover text matching ${leftover}`);
   }
 }
@@ -117,7 +119,7 @@ if (indexable) {
   if (!/Sitemap: https:\/\//.test(readFileSync(join(out, "robots.txt"), "utf8"))) report("robots.txt", "does not point to the sitemap");
   for (const page of pages) {
     // French and Arabic are named in the English entries' language links.
-    if (!/^\/(fr|ar)\//.test(page.address) && !hidden.has(page.address) && !listed.includes(page.address)) report("sitemap.xml", `misses ${page.address}`);
+    if (!/^\/(fr|ar|es)\//.test(page.address) && !hidden.has(page.address) && !listed.includes(page.address)) report("sitemap.xml", `misses ${page.address}`);
   }
 }
 
@@ -132,7 +134,7 @@ for (const file of ["blog/feed.xml", "manifest.webmanifest", "icon.svg", "favico
 for (const file of files) {
   const address = addressOf(file);
   if (!/\.(png|jpe?g|gif|avif|bmp|tiff?)$/i.test(address)) continue;
-  if (!/^\/((?:(?:fr|ar)\/)?(?:splash\/\d+x\d+\.png|icons\/icon-[\w-]+\.png|og\/[\w-]+\.jpg|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png))$/.test(address)) {
+  if (!/^\/((?:(?:fr|ar|es)\/)?(?:splash\/\d+x\d+\.png|icons\/icon-[\w-]+\.png|og\/[\w-]+\.jpg|apple-icon\.png|_next\/static\/media\/apple-icon\.[\w-]+\.png))$/.test(address)) {
     report(address, "picture is not WebP");
   }
 }

@@ -110,7 +110,7 @@ test("the footer day and night buttons work", async ({ page }) => {
   await expect(page.locator(html)).toHaveAttribute("data-theme", "dark");
 });
 
-test("lists the languages, with Spanish still to come", async ({ page }) => {
+test("lists the four languages", async ({ page }) => {
   await open(page, "/");
   if (isCompact(page)) await page.getByRole("button", { name: "Open menu" }).click();
   else await page.getByRole("button", { name: "EN, language: English" }).click();
@@ -119,9 +119,6 @@ test("lists the languages, with Spanish still to come", async ({ page }) => {
   await expect(list.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
   await expect(list.getByRole("link", { name: "Français" })).toHaveAttribute("href", "/fr/");
   await expect(list.getByRole("link", { name: "العربية" })).toHaveAttribute("href", "/ar/");
-  const spanish = list.getByRole("button", { name: /Español/ });
-  await expect(spanish).toHaveAttribute("aria-disabled", "true");
-  await spanish.click({ force: true });
-  await expect(page.locator(html)).toHaveAttribute("lang", "en");
+  await expect(list.getByRole("link", { name: "Español" })).toHaveAttribute("href", "/es/");
   await expect(page.locator("h1")).toContainText("I build things");
 });

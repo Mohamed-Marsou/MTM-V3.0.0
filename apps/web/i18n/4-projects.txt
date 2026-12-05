@@ -38,9 +38,9 @@ Online store
 Boutique en ligne
 متجر إلكتروني
 
-Template · fictional brand · live demo
-Modèle · marque fictive · démo en ligne
-قالب · علامة خيالية · عرض حي
+Template · live demo
+Modèle · démo en ligne
+قالب · عرض حي
 
 Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.
 Réservation de places dans un bus scolaire aménagé au Maroc, avec options temporaires, boutique photo à aperçus filigranés et tableau de bord.
@@ -90,9 +90,9 @@ Ibn Battouta
 Ibn Battouta
 ابن بطوطة
 
-Template · fictional school · live demo
-Modèle · école fictive · démo en ligne
-قالب · مدرسة خيالية · عرض حي
+School template · live demo
+Modèle d’école · démo en ligne
+قالب مدرسة · عرض حي
 
 A website for a private school in Tangier, in French first, made to turn a parent's visit into an enquiry.
 Le site d’une école privée à Tanger, en français d’abord, pensé pour transformer la visite d’un parent en demande d’information.
@@ -734,9 +734,9 @@ Template, live demo
 Modèle, démo en ligne
 قالب، عرض حي
 
-Fictional, made for the template
-Fictive, créée pour le modèle
-خيالية، أُنشئت للقالب
+Made for the template
+Créée pour le modèle
+أُنشئت للقالب
 
 Illustrations of the booking site
 Illustrations du site de réservation
@@ -750,9 +750,9 @@ twelve seats.
 douze places.
 باثني عشر مقعدًا.
 
-The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.
-Le modèle suit un hôte fictif qui parcourt chaque mois le Maroc dans un bus scolaire américain aménagé. Les voyageurs réservent l’une des douze places ou suivent avec leur véhicule, puis paient par virement.
-يتتبع القالب مضيفًا خياليًا ينظم رحلات شهرية عبر المغرب بحافلة مدرسية أمريكية معدّلة. يحجز المسافرون أحد اثني عشر مقعدًا أو ينضمون بسياراتهم، ثم يدفعون بتحويل بنكي.
+The template follows a host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.
+Le modèle suit un hôte qui parcourt chaque mois le Maroc dans un bus scolaire américain aménagé. Les voyageurs réservent l’une des douze places ou suivent avec leur véhicule, puis paient par virement.
+يتتبع القالب مضيفًا ينظم رحلات شهرية عبر المغرب بحافلة مدرسية أمريكية معدّلة. يحجز المسافرون أحد اثني عشر مقعدًا أو ينضمون بسياراتهم، ثم يدفعون بتحويل بنكي.
 
 Fair seat holds
 Options équitables
@@ -914,9 +914,9 @@ Still on the bench.
 Encore sur l’établi.
 ما زال قيد العمل.
 
-As of December 2026. The brand is fictional and the page changes as the work lands.
-En décembre 2026. La marque est fictive et la page évolue avec le travail.
-حتى دجنبر 2026. العلامة خيالية، والصفحة تتغير مع تقدم العمل.
+As of December 2026. The page changes as the work lands.
+En décembre 2026. La page évolue avec le travail.
+حتى دجنبر 2026. تتغير الصفحة مع تقدم العمل.
 
 Public demo live
 Démo publique en ligne
@@ -1006,9 +1006,9 @@ Live demo
 Démo en ligne
 عرض حي
 
-Café template, demo content
-Modèle de café, contenu de démo
-قالب مقهى بمحتوى تجريبي
+Café template
+Modèle de café
+قالب مقهى
 
 The live demo
 La démo en ligne
@@ -1206,9 +1206,9 @@ Open to try.
 Ouvert à l’essai.
 متاح للتجربة.
 
-The café, its menu and its prices are demo content for the template.
-Le café, sa carte et ses prix sont un contenu de démonstration.
-المقهى وقائمته وأسعاره محتوى تجريبي للقالب.
+The menu, ordering and bookings can all be tried in the live demo.
+La carte, les commandes et les réservations s’essaient dans la démo en ligne.
+يمكن تجربة القائمة والطلب والحجز في العرض الحي.
 
 English, French and Arabic
 Anglais, français et arabe

@@ -81,7 +81,7 @@ export default function Footer() {
           <Clock /> in {site.location}
         </span>
         <span className="footLinks">
-          {[pages.accessibility, pages.privacy].map((page) => (
+          {[pages.faq, pages.accessibility, pages.privacy].map((page) => (
             <Link key={page.href} className="footLink" href={page.href}>
               {page.label}
             </Link>

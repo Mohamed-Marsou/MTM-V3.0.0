@@ -17,6 +17,10 @@
           "answer": "In Tangier, Morocco."
         },
         {
+          "question": "How are client projects shown here?",
+          "answer": "Once a project is finished, its owner chooses how it appears in this portfolio. It can be published as it is, with its name and live link. Or, to keep the client’s privacy, it can appear as a replica: the idea, the features and the case study are shown under a different brand created for that purpose, with no details about the client. So a project you see here may be a replica rather than the client’s own site."
+        },
+        {
           "question": "How can I reach you?",
           "answer": "Use the contact page, or send a message on WhatsApp or by email."
         }

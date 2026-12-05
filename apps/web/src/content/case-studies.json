@@ -581,7 +581,7 @@
       },
       {
         "label": "Brand",
-        "value": "Fictional, made for the template"
+        "value": "Made for the template"
       }
     ],
     "coverCaption": "Illustrations of the booking site",
@@ -590,7 +590,7 @@
         "text": "A small tour with",
         "accent": "twelve seats."
       },
-      "text": "The template follows a fictional host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.",
+      "text": "The template follows a host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.",
       "checks": [
         "Fair seat holds",
         "Booking limits",
@@ -780,7 +780,7 @@
     },
     "standing": {
       "title": "Still on the bench.",
-      "note": "As of December 2026. The brand is fictional and the page changes as the work lands.",
+      "note": "As of December 2026. The page changes as the work lands.",
       "items": [
         {
           "label": "Public demo live",
@@ -859,7 +859,7 @@
       },
       {
         "label": "Brand",
-        "value": "Café template, demo content"
+        "value": "Café template"
       },
       {
         "label": "Languages",
@@ -1106,7 +1106,7 @@
     },
     "standing": {
       "title": "Open to try.",
-      "note": "The café, its menu and its prices are demo content for the template.",
+      "note": "The menu, ordering and bookings can all be tried in the live demo.",
       "items": [
         {
           "label": "Public demo live",

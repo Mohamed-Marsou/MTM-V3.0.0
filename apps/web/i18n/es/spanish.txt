@@ -1,0 +1,3380 @@
+Something broke
+Algo ha fallado
+
+This page lost
+Esta página perdió
+
+its orbit.
+su órbita.
+
+Trying again usually fixes it. If not, the home page is one step away.
+Al volver a intentarlo suele arreglarse. Si no, la página de inicio está a un paso.
+
+Try again
+Intentar de nuevo
+
+Go to the home page
+Ir a la página de inicio
+
+Something broke.
+Algo ha fallado.
+
+Please try again in a moment.
+Vuelve a intentarlo en un momento.
+
+Skip to content
+Saltar al contenido
+
+Page not found
+Página no encontrada
+
+This page does not exist. Find your way back to the home page or one of the other pages.
+Esta página no existe. Vuelve a la página de inicio o a alguna de las otras páginas.
+
+Error 404
+Error 404
+
+Nothing in this
+No hay nada en esta
+
+part of the sky.
+parte del cielo.
+
+The page may have moved, or the link has a typo. Pick a nearby star.
+Puede que la página se haya movido o que el enlace tenga una errata. Elige una estrella cercana.
+
+Back to the home page
+Volver a la página de inicio
+
+Other places
+Otros lugares
+
+Tangier
+Tánger
+
+Morocco
+Marruecos
+
+Software engineer
+Ingeniero de software
+
+MTM · Software engineer
+MTM · Ingeniero de software
+
+Mohamed Taoufik Marsou is a software engineer who builds websites, mobile and desktop apps, dashboards and automations that people can rely on.
+Mohamed Taoufik Marsou es un ingeniero de software que crea webs, apps móviles y de escritorio, paneles y automatizaciones fiables.
+
+Bonjour, j'ai visité votre site web et j'aimerais consulter votre CV. Pourriez-vous me le partager, s'il vous plaît ? Merci !
+Hola, he visitado tu página web y me gustaría consultar tu CV. ¿Podrías compartirlo conmigo, por favor? ¡Gracias!
+
+About
+Sobre mí
+
+Work
+Proyectos
+
+What I build
+Lo que creo
+
+Blog
+Blog
+
+Contact
+Contacto
+
+Privacy
+Privacidad
+
+Accessibility
+Accesibilidad
+
+CV
+CV
+
+en-US
+es-ES
+
+en-GB
+es-ES
+
+No
+Ningún
+
+One
+Un
+
+Two
+Dos
+
+Three
+Tres
+
+Four
+Cuatro
+
+Five
+Cinco
+
+Six
+Seis
+
+Seven
+Siete
+
+Eight
+Ocho
+
+Nine
+Nueve
+
+Ten
+Diez
+
+and
+y
+
+${0} and ${1}
+${0} y ${1}
+
+${0}, software engineer.
+${0}, ingeniero de software.
+
+Opening the contact page.
+Abriendo la página de contacto.
+
+View
+Ver
+
+Read
+Leer
+
+Drag
+Arrastra
+
+Got an idea that
+¿Tienes una idea que
+
+keeps you up?
+no te deja dormir?
+
+Tell me about it
+Cuéntamela
+
+Footer
+Pie de página
+
+Explore
+Explorar
+
+CV, ask for it on WhatsApp
+CV, pídelo por WhatsApp
+
+Find me
+Encuéntrame
+
+Back to top
+Volver arriba
+
+BACK TO THE TOP · BACK TO THE TOP ·
+VOLVER ARRIBA · VOLVER ARRIBA ·
+
+. The work is the portrait.
+. El trabajo es el retrato.
+
+in
+en
+
+Soon
+Pronto
+
+${0}, language: ${1}
+${0}, idioma: ${1}
+
+Close menu
+Cerrar menú
+
+Main
+Principal
+
+Open menu
+Abrir menú
+
+Language
+Idioma
+
+My CV
+Mi CV
+
+MTM elsewhere, and the CV
+MTM en otros sitios y el CV
+
+${0} · soon
+${0} · pronto
+
+${0}, link coming soon
+${0}, enlace disponible pronto
+
+${0} home
+Inicio de ${0}
+
+Choose your sky
+Elige tu cielo
+
+Off, as your device asks.
+Desactivado, como pide tu dispositivo.
+
+Playing
+En marcha
+
+Paused
+En pausa
+
+Motion
+Movimiento
+
+Pointer
+Puntero
+
+Sun
+Sol
+
+System
+Sistema
+
+Day
+Día
+
+Night
+Noche
+
+Auto
+Auto
+
+Theme
+Tema
+
+Switch to ${0} mode
+Cambiar a modo ${0}
+
+light
+claro
+
+dark
+oscuro
+
+Copied
+Copiado
+
+Copying isn't allowed here
+Aquí no se permite copiar
+
+Copy
+Copiar
+
+Copy link
+Copiar enlace
+
+Instagram · soon
+Instagram · pronto
+
+Email
+Correo
+
+(opens in a new tab)
+(se abre en una pestaña nueva)
+
+Home
+Inicio
+
+· Software engineer
+· Ingeniero de software
+
+Hero.tsx::I
+Creo
+
+Hero.tsx::build
+cosas
+
+Hero.tsx::things
+que
+
+Hero.tsx::that
+aguantan
+
+Hero.tsx::hold
+el
+
+Hero.tsx::up.
+uso.
+
+Websites and apps that look good, stay reliable and make sense to the people using them every day.
+Webs y apps con buena presencia, fiables y claras para quienes las usan cada día.
+
+Start a conversation
+Empezar una conversación
+
+See the work
+Ver los proyectos
+
+DESIGN · CODE · MOTION · DETAIL ·
+DISEÑO · CÓDIGO · MOVIMIENTO · DETALLE ·
+
+Scroll
+Desliza
+
+Move the sun with a drag or the arrow keys. Home sends it back.
+Mueve el sol arrastrándolo o con las flechas. La tecla Inicio lo devuelve a su sitio.
+
+How it goes
+Cómo va
+
+Four quiet steps.
+Cuatro pasos tranquilos.
+
+Kind words
+Palabras amables
+
+In their
+En sus
+
+words.
+palabras.
+
+Sample words for the live demos, until real visitors share theirs.
+Texto de ejemplo para las demos, hasta que visitantes reales compartan el suyo.
+
+Sample quote
+Ejemplo
+
+More on how I work
+Más sobre cómo trabajo
+
+More about me
+Más sobre mí
+
+Looks good.
+Se ve bien.
+
+Works harder.
+Rinde mejor.
+
+Hey, I'm Mohamed Taoufik Marsou, a software engineer. I like interfaces people enjoy and systems they can rely on. If it looks great but breaks on a busy day, I'm not done.
+Hola, soy Mohamed Taoufik Marsou, ingeniero de software. Me gustan las interfaces que se disfrutan y los sistemas en los que se puede confiar. Si se ve genial pero falla un día de mucho tráfico, no he terminado.
+
+Built to be found
+Hecho para que te encuentren
+
+your service in your city
+tu servicio en tu ciudad
+
+A search result for your business moving to the top of the list
+Un resultado de búsqueda de tu negocio que sube al primer puesto de la lista
+
+your-business.com
+tu-negocio.com
+
+Titles and meta
+Títulos y metadatos
+
+Sitemap
+Mapa del sitio
+
+Structured data
+Datos estructurados
+
+Fast pages
+Páginas rápidas
+
+Fits every screen
+Se adapta a cada pantalla
+
+Screen size
+Tamaño de pantalla
+
+Desktop
+Escritorio
+
+Tablet
+Tableta
+
+Phone
+Móvil
+
+yourbrand
+tumarca
+
+Menu   Prices   Contact
+Carta   Precios   Contacto
+
+Open on any screen.
+Se abre en cualquier pantalla.
+
+Book now
+Reservar
+
+Phone-first layouts
+Diseño pensado para móvil
+
+Easy tap targets
+Botones fáciles de tocar
+
+Readable text
+Texto legible
+
+Light images
+Imágenes ligeras
+
+Orders
+Pedidos
+
+Bookings
+Reservas
+
+Messages
+Mensajes
+
+You stay in control
+Tú mantienes el control
+
+Chart range
+Periodo del gráfico
+
+Week
+Semana
+
+Month
+Mes
+
+Bar chart with sample data
+Gráfico de barras con datos de ejemplo
+
+Page is live on the website
+La página está visible en la web
+
+Page is hidden
+La página está oculta
+
+Show page on the website
+Mostrar la página en la web
+
+Content editing
+Edición de contenido
+
+Team roles
+Roles del equipo
+
+Book
+Reservar
+
+Me
+Yo
+
+Safe in your hand
+Segura en tu mano
+
+Tap the tabs
+Toca las pestañas
+
+Your booking is confirmed ✓
+Tu reserva está confirmada ✓
+
+Morning visit
+Visita por la mañana
+
+Call back
+Llamarme
+
+Pick a time
+Elige una hora
+
+Confirm booking
+Confirmar reserva
+
+My space
+Mi espacio
+
+History
+Historial
+
+Reminders
+Recordatorios
+
+Settings
+Ajustes
+
+App tabs
+Pestañas de la app
+
+Protected data
+Datos protegidos
+
+Thumb-first flows
+Pensado para el pulgar
+
+Notifications
+Notificaciones
+
+A new booking arrives
+Llega una reserva nueva
+
+A confirmation is sent
+Se envía una confirmación
+
+The calendar is updated
+Se actualiza el calendario
+
+A reminder goes out the day before
+Sale un recordatorio el día anterior
+
+Runs on its own
+Funciona solo
+
+No one has to remember any of it.
+Nadie tiene que acordarse de nada.
+
+Run ${0}: done without a click in between.
+Ejecutar ${0}: hecho sin un solo clic intermedio.
+
+Run it again
+Ejecutar otra vez
+
+Confirmations
+Confirmaciones
+
+Reports
+Informes
+
+Data sync
+Sincronización de datos
+
+Open the blog
+Abrir el blog
+
+Notes on
+Notas sobre
+
+design and code.
+diseño y código.
+
+Short writing on design, motion and building. The fuller the moon, the longer the read.
+Textos breves sobre diseño, movimiento y desarrollo. Cuanto más llena la luna, más larga la lectura.
+
+Each with its own character. Scroll and they stack.
+Cada uno con su propio carácter. Desliza y se apilan.
+
+All projects
+Todos los proyectos
+
+ContactSection.tsx::Contact me
+Escríbeme
+
+ContactSection.tsx::Let's make it
+Hagamos que
+
+ContactSection.tsx::glow.
+brille.
+
+Contact me
+Escríbeme
+
+Let's make it
+Hagamos que
+
+glow.
+brille.
+
+Pick what you need and watch your message write itself.
+Elige lo que necesitas y mira cómo tu mensaje se escribe solo.
+
+Illustrated preview of the Altio website
+Vista ilustrada de la web de Altio
+
+Illustrated preview of the bus tour seat booking screen
+Vista ilustrada de la pantalla de reserva de asientos del autobús
+
+Illustrated preview of the café live order board
+Vista ilustrada del tablero de pedidos en directo del café
+
+Concept preview of the habit tracker on a phone
+Vista conceptual del registro de hábitos en un móvil
+
+Illustrated preview of the school website
+Vista ilustrada de la web del colegio
+
+Illustrated preview of the Deverda store, with product bottles and a rising search line
+Vista ilustrada de la tienda Deverda, con frascos de producto y una línea de búsqueda al alza
+
+New
+Nuevo
+
+Preparing
+Preparando
+
+Ready
+Listo
+
+Welcome back.
+Qué bien verte de nuevo.
+
+A missed day is a pause, not a reset.
+Un día perdido es una pausa, no volver a cero.
+
+Golden argan, every day.
+Argán dorado, cada día.
+
+Add to bag
+Añadir a la cesta
+
+Shampoo
+Champú
+
+Argan oil
+Aceite de argán
+
+Conditioner
+Acondicionador
+
+Search visibility · UAE
+Visibilidad en buscadores · EAU
+
+École
+Escuela
+
+Programmes
+Programas
+
+SEO
+SEO
+
+Pages search engines can read and people want to open.
+Páginas que los buscadores leen y la gente quiere abrir.
+
+Secure mobile apps
+Apps móviles seguras
+
+Safe sign-in and protected data, on a screen that fits your hand.
+Acceso seguro y datos protegidos, en una pantalla que cabe en tu mano.
+
+Custom dashboards
+Paneles a medida
+
+The numbers and controls you need, without the clutter.
+Las cifras y los controles que necesitas, sin ruido.
+
+Mobile friendly
+Adaptado al móvil
+
+Designed for phones first, then every larger screen.
+Diseñado primero para móvil y luego para pantallas mayores.
+
+Automations
+Automatizaciones
+
+Repetitive work that runs on its own.
+Trabajo repetitivo que se hace solo.
+
+New moon
+Luna nueva
+
+Listen first
+Escuchar primero
+
+Your goal and your visitors decide the design, not trends.
+El diseño lo deciden tu objetivo y tus visitantes, no las modas.
+
+Crescent
+Luna creciente
+
+Show early
+Enseñar pronto
+
+Real screens in the first days, on phone and desktop.
+Pantallas reales desde los primeros días, en móvil y escritorio.
+
+Half moon
+Media luna
+
+Build it properly
+Construir bien
+
+Careful work, forms that keep your words, pages search engines understand.
+Trabajo cuidado, formularios que conservan lo escrito y páginas que los buscadores entienden.
+
+Full moon
+Luna llena
+
+Stay after launch
+Seguir tras el lanzamiento
+
+A handover you can follow, and help when you need it.
+Una entrega que puedes seguir y ayuda cuando la necesites.
+
+A habit app built to still matter a year from now.
+Una app de hábitos pensada para seguir importando dentro de un año.
+
+Consistency over motivation: it looks at months and years, welcomes you back after a rough patch and never guilts you.
+Constancia antes que motivación: mira meses y años, te recibe bien tras una mala racha y nunca te culpa.
+
+In planning
+En planificación
+
+Websites
+Páginas web
+
+Fast, clear and easy to find.
+Rápidas, claras y fáciles de encontrar.
+
+Mobile apps
+Apps móviles
+
+Made for thumbs, with data kept safe.
+Hechas para el pulgar, con los datos a salvo.
+
+Desktop apps
+Apps de escritorio
+
+Tools that live on the computer people work at.
+Herramientas que viven en el ordenador donde se trabaja.
+
+One screen to see and run what matters.
+Una pantalla para ver y gestionar lo importante.
+
+Online stores
+Tiendas online
+
+Browsing and checkout that feel easy.
+Navegar y comprar sin esfuerzo.
+
+SEO improvements
+Mejoras de SEO
+
+Help search engines understand your pages.
+Ayudar a los buscadores a entender tus páginas.
+
+Many shapes.
+Muchas formas.
+
+One standard.
+Un mismo nivel.
+
+Whatever the project needs to be, I care about it the same way.
+Sea lo que sea el proyecto, lo cuido de la misma manera.
+
+Talk
+Hablar
+
+What you want to build, who it is for and what it has to do.
+Qué quieres crear, para quién es y qué tiene que hacer.
+
+Design
+Diseñar
+
+You see real screens early, on phone and desktop.
+Ves pantallas reales pronto, en móvil y escritorio.
+
+Build
+Construir
+
+I build it, and you try it as it grows.
+Lo construyo y tú lo pruebas mientras crece.
+
+Launch
+Lanzar
+
+It goes live, and I check that it works as it should.
+Se publica y compruebo que funcione como debe.
+
+Hi, good to see you.
+Hola, me alegra verte.
+
+I give automatic replies. Pick a question, or write your own.
+Doy respuestas automáticas. Elige una pregunta o escribe la tuya.
+
+Thanks for your message. This is better talked over with a person. Reach me here:
+Gracias por tu mensaje. Esto es mejor hablarlo con una persona. Contáctame aquí:
+
+What do you build?
+¿Qué creas?
+
+Can I see your work?
+¿Puedo ver tu trabajo?
+
+Where are you based?
+¿Dónde estás?
+
+How can I reach you?
+¿Cómo puedo contactarte?
+
+I design and build websites, mobile and desktop apps and dashboards that people can rely on.
+Diseño y construyo webs, apps móviles y de escritorio y paneles en los que se puede confiar.
+
+About me
+Sobre mí
+
+Websites, mobile and desktop apps, custom dashboards, online stores, automations and SEO improvements.
+Webs, apps móviles y de escritorio, paneles a medida, tiendas online, automatizaciones y mejoras de SEO.
+
+Yes. Open the Work page: most projects have a case study, and several have a live demo you can try.
+Sí. Abre la página Proyectos: la mayoría tiene un caso de estudio y varios, una demo que puedes probar.
+
+In Tangier, Morocco.
+En Tánger, Marruecos.
+
+Use the contact page, or send a message on WhatsApp or by email.
+Usa la página de contacto o envía un mensaje por WhatsApp o correo.
+
+Workmanship Like a Pro: Best Practices and Tools
+Trabajar como un profesional: prácticas y herramientas
+
+Workflow
+Método de trabajo
+
+The habits, checklists and small daily rituals that separate polished, professional design work from output that always feels one revision short.
+Los hábitos, listas de control y pequeños rituales que separan un diseño pulido y profesional del que siempre parece necesitar una revisión más.
+
+Why Prototyping Is Essential for Product Success
+Por qué prototipar es clave para un buen producto
+
+Static mockups lie. How quick, rough prototypes catch broken flows early, and how to convince stakeholders they are worth the time.
+Las maquetas estáticas engañan. Cómo los prototipos rápidos detectan flujos rotos a tiempo y cómo convencer de que merecen la pena.
+
+The Essential Tool Sets Every Web Designer Should Know
+Herramientas que todo diseñador web debe conocer
+
+Tools
+Herramientas
+
+From design tokens to handoff plugins, a walkthrough of the tool stack I actually use on client projects, and what I dropped along the way.
+De los tokens de diseño a los plugins de entrega: las herramientas que de verdad uso con clientes y las que dejé por el camino.
+
+Designing for Dark Mode Without Losing Contrast
+Diseñar en modo oscuro sin perder contraste
+
+UI design
+Diseño de interfaz
+
+Dark themes are more than inverted colors. How elevation, saturation and semantic tokens keep dark interfaces readable and calm.
+Un tema oscuro es más que invertir colores. Cómo la elevación, la saturación y los tokens semánticos mantienen la interfaz legible y serena.
+
+Dark is not light turned inside out
+El modo oscuro no es el claro del revés
+
+Invert a light theme and you get glaring white text, shadows that vanish and accent colours that buzz. A dark theme needs decisions of its own: how deep the background goes, how bright the text gets and what sits in front of what.
+Si inviertes un tema claro obtienes texto blanco deslumbrante, sombras que desaparecen y colores de acento que vibran. Un tema oscuro necesita sus propias decisiones: cómo de profundo es el fondo, cuánto brilla el texto y qué va delante de qué.
+
+Start with the background. A very dark blue-grey is easier on the eyes than pure black and leaves room to lift surfaces above it. Then set the text a step below pure white, so headlines stay crisp without glaring.
+Empieza por el fondo. Un azul grisáceo muy oscuro cansa menos que el negro puro y deja margen para elevar superficies. Después pon el texto un paso por debajo del blanco puro, para que los títulos se lean nítidos sin deslumbrar.
+
+Raise surfaces with light
+Eleva las superficies con luz
+
+In daylight, shadows show depth. At night they disappear into the background. Show height by making each layer a little lighter than the one below, and add a hairline border where two layers sit close.
+De día, las sombras muestran la profundidad. De noche se pierden en el fondo. Muestra la altura haciendo cada capa un poco más clara que la de abajo y añade un borde fino donde dos capas estén muy juntas.
+
+Page
+Página
+
+Card
+Tarjeta
+
+Raised
+Elevada
+
+Overlay
+Superpuesta
+
+Four steps are enough for most interfaces.
+Cuatro niveles bastan para casi cualquier interfaz.
+
+If everything glows,
+Si todo brilla,
+
+nothing does.
+nada destaca.
+
+Check contrast, don't guess it
+Mide el contraste, no lo adivines
+
+Your eyes adapt, your screen is not your visitor's screen and "looks fine" is not a measurement. The web accessibility guidelines ask for at least 4.5 to 1 between body text and its background, and 3 to 1 for large text, which means 24 pixels and up, or about 19 pixels in bold.
+Tus ojos se adaptan, tu pantalla no es la de tu visitante y «se ve bien» no es una medida. Las pautas de accesibilidad web piden al menos 4,5 a 1 entre el texto y su fondo, y 3 a 1 para texto grande, es decir, desde 24 píxeles, o unos 19 en negrita.
+
+A headline at night
+Un titular de noche
+
+Body text at its normal size. Read it for a minute and see how your eyes feel.
+Texto a su tamaño normal. Léelo un minuto y observa cómo se sienten tus ojos.
+
+Soft
+Suave
+
+Too dim
+Muy tenue
+
+Glaring
+Deslumbra
+
+Muted text and placeholder text fail most often. Check them first.
+El texto atenuado y el de ejemplo son los que más fallan. Revísalos primero.
+
+Calm the colours down
+Calma los colores
+
+Saturated colours that look cheerful on white can vibrate on a dark background. Lighten them and take a little saturation out. The brand stays recognisable and the words beside it stay readable.
+Los colores saturados que alegran sobre blanco pueden vibrar sobre un fondo oscuro. Acláralos y quítales algo de saturación. La marca se reconoce y las palabras de al lado se siguen leyendo.
+
+Loud
+Estridente
+
+Calm
+Sereno
+
+Name colours by their job
+Nombra los colores por su función
+
+If a button asks for "orange 500", every new theme means hunting through files. If it asks for "accent", "surface" and "text", the whole theme changes in one place.
+Si un botón pide «naranja 500», cada tema nuevo obliga a rebuscar en los archivos. Si pide «acento», «superficie» y «texto», todo el tema cambia desde un solo sitio.
+
+Before you ship
+Antes de publicar
+
+Checklist before shipping a dark theme
+Lista de control antes de publicar un tema oscuro
+
+Body text passes 4.5 to 1 in both themes
+El texto supera 4,5 a 1 en los dos temas
+
+Focus rings show on every surface
+El foco se ve en todas las superficies
+
+Logos and photos look right on dark
+Logotipos y fotos se ven bien en oscuro
+
+Cards stay separate without shadows
+Las tarjetas se distinguen sin sombras
+
+Checked on a real phone at low brightness
+Probado en un móvil real con poco brillo
+
+All checked. Ship it.
+Todo revisado. Publícalo.
+
+Getting Client Feedback That Actually Improves the Work
+Pedir comentarios al cliente que mejoren el trabajo
+
+Clients
+Clientes
+
+Vague feedback kills projects. Framing techniques that turn "make it pop" into specific, actionable direction you can design against.
+Los comentarios vagos matan proyectos. Cómo plantear preguntas que conviertan un «hazlo destacar» en indicaciones concretas.
+
+Design Systems for Small Teams: Start Tiny, Stay Sane
+Sistemas de diseño para equipos pequeños
+
+Design systems
+Sistemas de diseño
+
+You do not need a 40-page component library on day one. A pragmatic path to a design system that grows with your product.
+No necesitas una biblioteca de 40 páginas el primer día. Un camino práctico hacia un sistema de diseño que crece con tu producto.
+
+A Practical Guide to Typographic Hierarchy on the Web
+Guía práctica de jerarquía tipográfica en la web
+
+Typography
+Tipografía
+
+Size is the bluntest instrument in the box. Weight, spacing, color and rhythm do the real work of guiding a reader.
+El tamaño es la herramienta más tosca. El peso, el espacio, el color y el ritmo son los que de verdad guían al lector.
+
+Five Portfolio Mistakes Designers Keep Making
+Cinco errores de portafolio que se repiten
+
+Career
+Carrera
+
+The same five problems show up in portfolios again and again, and every one of them is fixable in a weekend.
+Los mismos cinco problemas aparecen una y otra vez en los portafolios, y todos se arreglan en un fin de semana.
+
+Microinteractions: Motion That Earns Its Place
+Microinteracciones: movimiento con motivo
+
+Good motion explains, confirms and delights. Bad motion decorates. A framework for deciding when animation helps.
+El buen movimiento explica, confirma y agrada. El malo solo decora. Un criterio para decidir cuándo animar ayuda.
+
+Building Accessible Color Palettes From Scratch
+Crear paletas de color accesibles desde cero
+
+Contrast ratios do not have to fight your brand. A step-by-step method for palettes that pass WCAG and still look like you.
+El contraste no tiene que pelearse con tu marca. Un método paso a paso para paletas que cumplen las WCAG y siguen siendo tuyas.
+
+All topics
+Todos los temas
+
+Interface
+Interfaz
+
+Process
+Proceso
+
+People
+Personas
+
+Body text, AA
+Texto normal, AA
+
+Large text, AA
+Texto grande, AA
+
+Body text, AAA
+Texto normal, AAA
+
+Altio
+Altio
+
+Website · live
+Web · publicada
+
+A website created by me, with a content dashboard, search-ready pages and forms with WhatsApp and email fallback.
+Una web creada por mí, con panel de contenidos, páginas preparadas para buscadores y formularios con WhatsApp y correo como alternativa.
+
+A website with a content dashboard, search-ready pages and contact fallbacks.
+Una web con panel de contenidos, páginas para buscadores y contacto alternativo.
+
+Latest
+Lo último
+
+Client project · beauty e-commerce
+Cliente · comercio de belleza
+
+An argan beauty store, redesigned from the ground up, then hosted and maintained, with a big jump in search visibility in the UAE.
+Una tienda de belleza de argán, rediseñada desde cero, luego alojada y mantenida, con un gran salto de visibilidad en buscadores en los EAU.
+
+Client work
+Cliente
+
+Beauty store redesign, hosting, maintenance and SEO for the UAE.
+Rediseño, alojamiento, mantenimiento y SEO de una tienda de belleza para los EAU.
+
+Online store
+Tienda online
+
+Template · live demo
+Plantilla · demo
+
+Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and an owner dashboard.
+Reserva de asientos en un autobús escolar transformado en Marruecos, con bloqueos temporales, tienda de fotos con marca de agua y panel del propietario.
+
+Booking
+Reservas
+
+Seat booking, timed holds, a photo shop and an owner dashboard.
+Reserva de asientos, bloqueos temporales, tienda de fotos y panel.
+
+Booking website
+Web de reservas
+
+Café template · live demo
+Plantilla de café · demo
+
+A café site that runs the café too: menu, ordering, a live order board, table bookings and QR tables.
+Una web de café que además lo gestiona: carta, pedidos, tablero en directo, reservas de mesa y mesas con QR.
+
+Live orders
+Pedidos en directo
+
+Admin
+Administración
+
+Café site with ordering, a live order board, table bookings and QR tables.
+Web de café con pedidos, tablero en directo, reservas y mesas con QR.
+
+Ordering website
+Web de pedidos
+
+Ibn Battouta School
+Colegio Ibn Battouta
+
+Ibn Battouta
+Ibn Battouta
+
+School template · live demo
+Plantilla de colegio · demo
+
+A website for a private school in Tangier, in French first, made to turn a parent's visit into an enquiry.
+La web de un colegio privado de Tánger, primero en francés, pensada para que la visita de una familia acabe en una consulta.
+
+School
+Colegio
+
+Admissions
+Admisiones
+
+A school website with programmes, admissions and contact.
+Una web escolar con programas, admisiones y contacto.
+
+Habit tracker
+Registro de hábitos
+
+Mobile app · planning
+App móvil · en planificación
+
+Consistency over motivation. A habit app that looks at months and years, welcomes you back after a rough patch and never guilts you.
+Constancia antes que motivación. Una app de hábitos que mira meses y años, te recibe bien tras una mala racha y nunca te culpa.
+
+A habit app focused on long-term consistency, with no guilt.
+Una app de hábitos centrada en la constancia a largo plazo, sin culpas.
+
+Incoming
+En camino
+
+Shops
+Tiendas
+
+Apps
+Apps
+
+Project file
+Ficha del proyecto
+
+The ask
+El encargo
+
+How it works
+Cómo funciona
+
+Under the surface
+Por dentro
+
+The pages
+Las páginas
+
+Today
+Hoy
+
+Keep going
+Sigue
+
+The Altio home page: A website that works as hard as you do
+La portada de Altio: una web que trabaja tanto como tú
+
+Altio,
+Altio,
+
+a website I created.
+una web que creé.
+
+A website I designed and built: custom pages, project showcases and a content dashboard, in three languages.
+Una web que diseñé y construí: páginas a medida, escaparates de proyectos y panel de contenidos, en tres idiomas.
+
+Website
+Web
+
+Three languages
+Tres idiomas
+
+Dashboard
+Panel
+
+Role
+Función
+
+Design and development
+Diseño y desarrollo
+
+Status
+Estado
+
+Live
+Publicada
+
+Languages
+Idiomas
+
+English, French, Arabic
+Inglés, francés y árabe
+
+The live home page
+La portada publicada
+
+Clear on every
+Clara en cada
+
+screen.
+pantalla.
+
+The goal was a site that says plainly what it offers, shows real projects and makes getting in touch easy.
+El objetivo era una web que dijera claro lo que ofrece, mostrara proyectos reales y facilitara el contacto.
+
+Clear pages
+Páginas claras
+
+Contact one tap away
+Contacto a un toque
+
+Real projects to open
+Proyectos reales que abrir
+
+Content you can edit
+Contenido que puedes editar
+
+Three things it
+Tres cosas que
+
+gets right.
+hace bien.
+
+What a visitor meets, in order.
+Lo que encuentra el visitante, en orden.
+
+Easy to read
+Fácil de leer
+
+Each page has one job, with short words and a clear next step.
+Cada página tiene una función, con palabras cortas y un siguiente paso claro.
+
+Projects that open
+Proyectos que se abren
+
+Each project has its own page, from the problem found to what changed, with a link to the live site.
+Cada proyecto tiene su página, desde el problema hasta lo que cambió, con un enlace a la web publicada.
+
+The Altio case study page for halfway coffee
+La página del caso de halfway coffee en Altio
+
+At home on a phone
+Cómoda en el móvil
+
+The offer, the services and the work read comfortably on a small screen.
+La oferta, los servicios y los trabajos se leen bien en pantalla pequeña.
+
+Three phones showing the Altio home, services and work pages
+Tres móviles con las páginas de inicio, servicios y trabajos de Altio
+
+Made to be
+Hecha para que
+
+found and used.
+la encuentren y la usen.
+
+The parts that keep it working.
+Las piezas que la mantienen en marcha.
+
+Search basics
+Base de SEO
+
+Page titles, sitemap and structured pages.
+Títulos, mapa del sitio y páginas estructuradas.
+
+English, French and a right-to-left Arabic.
+Inglés, francés y árabe de derecha a izquierda.
+
+Tested
+Probada
+
+Unit and browser tests on what must not break.
+Pruebas unitarias y de navegador sobre lo que no debe fallar.
+
+Around
+Un paseo por
+
+the site.
+la web.
+
+Screenshots of the live site
+Capturas de la web publicada
+
+The Altio home page
+La portada de Altio
+
+Services
+Servicios
+
+The Altio services page
+La página de servicios de Altio
+
+The Altio work page: Real projects, built to be used
+La página de trabajos de Altio: proyectos reales, hechos para usarse
+
+A project
+Un proyecto
+
+The halfway case study on Altio
+El caso halfway en Altio
+
+On phones
+En móviles
+
+Altio on three phones
+Altio en tres móviles
+
+Open for business.
+Abierta al público.
+
+As of December 2026.
+A diciembre de 2026.
+
+Public site live
+Web pública en línea
+
+Project pages with live links
+Páginas de proyecto con enlaces
+
+Halfway, order ahead
+Halfway, pide por adelantado
+
+Client journal
+Diario del cliente
+
+The commission
+El encargo
+
+What changed
+Qué cambió
+
+The result
+El resultado
+
+The collection
+La colección
+
+Then and now
+Antes y ahora
+
+Next story
+Siguiente historia
+
+Deverda, rebuilt
+Deverda, rehecha
+
+to be found.
+para que la encuentren.
+
+An argan oil beauty store, redesigned from end to end, then hosted and maintained, with a big jump in search visibility in the UAE.
+Una tienda de belleza de aceite de argán, rediseñada por completo, luego alojada y mantenida, con un gran salto de visibilidad en buscadores en los EAU.
+
+E-commerce
+Comercio online
+
+Redesign
+Rediseño
+
+Hosting
+Alojamiento
+
+Redesign, hosting and maintenance
+Rediseño, alojamiento y mantenimiento
+
+Market
+Mercado
+
+United Arab Emirates
+Emiratos Árabes Unidos
+
+Earlier client work
+Trabajo anterior para cliente
+
+Illustration of the store
+Ilustración de la tienda
+
+A whole store,
+Toda una tienda,
+
+made new.
+renovada.
+
+Working with the client, the entire website design was remade, and the store was then kept hosted and maintained.
+Junto al cliente se rehízo todo el diseño de la web, y después la tienda siguió alojada y mantenida.
+
+Entire design remade
+Diseño rehecho por completo
+
+Hosting looked after
+Alojamiento atendido
+
+Ongoing maintenance
+Mantenimiento continuo
+
+Search work for the UAE
+Trabajo de SEO para los EAU
+
+What changed,
+Qué cambió
+
+and what it did.
+y qué consiguió.
+
+The store as shoppers saw it, on the screens they used.
+La tienda tal como la veían los compradores, en sus pantallas.
+
+A new face on every page
+Cara nueva en cada página
+
+The home, product and brand story pages were designed again, with the products given room to shine.
+Se rediseñaron las páginas de inicio, producto e historia de marca, dando a los productos espacio para lucir.
+
+The new Deverda home page on a tablet, with argan products in a row
+La nueva portada de Deverda en una tableta, con productos de argán en fila
+
+Comfortable on a phone
+Cómoda en el móvil
+
+The same store, easy to browse and buy from on a small screen.
+La misma tienda, fácil de recorrer y comprar en pantalla pequeña.
+
+Three phones showing the Deverda home page and product collection
+Tres móviles con la portada y la colección de productos de Deverda
+
+Found in the Emirates
+Visible en los Emiratos
+
+Search visibility in the UAE jumped. That brought more sales and carried the brand further.
+La visibilidad en buscadores en los EAU se disparó. Eso trajo más ventas y llevó la marca más lejos.
+
+A hand holding a phone with the Deverda store open at deverda.com
+Una mano sostiene un móvil con la tienda Deverda abierta en deverda.com
+
+Looked after
+Bien cuidada
+
+Hosting and maintenance were handled, so the client could get on with the business.
+El alojamiento y el mantenimiento quedaron resueltos para que el cliente se ocupara de su negocio.
+
+Hands typing on a laptop that shows the Deverda home page in a café
+Manos escribiendo en un portátil con la portada de Deverda en un café
+
+What it
+Lo que
+
+brought.
+aportó.
+
+What the work did for the business.
+Lo que el trabajo hizo por el negocio.
+
+Search visibility
+Visibilidad en buscadores
+
+A massive jump in search results in the UAE.
+Un salto enorme en los resultados de búsqueda en los EAU.
+
+Sales
+Ventas
+
+The wider reach led to a boost in sales.
+El mayor alcance impulsó las ventas.
+
+Brand reach
+Alcance de marca
+
+The name travelled further as more people found it.
+El nombre llegó más lejos al encontrarlo más gente.
+
+The store,
+La tienda,
+
+screen by screen.
+pantalla a pantalla.
+
+Pictures of the redesigned store
+Imágenes de la tienda rediseñada
+
+Every screen
+Todas las pantallas
+
+The Deverda store on a desktop, a laptop, a tablet and a phone
+La tienda Deverda en ordenador, portátil, tableta y móvil
+
+The Deverda home page on a desktop screen
+La portada de Deverda en un monitor
+
+About the brand
+Sobre la marca
+
+The Deverda about page on a laptop, beside the full page
+La página sobre la marca Deverda en un portátil, junto a la página completa
+
+The argan story
+La historia del argán
+
+The Golden Argan story page on a laptop, beside a full product page
+La historia del argán dorado en un portátil, junto a una ficha de producto completa
+
+Product page
+Página de producto
+
+A Deverda product page on a tablet, beside the full page
+Una página de producto de Deverda en tableta, junto a la página completa
+
+Phone and tablet
+Móvil y tableta
+
+The Deverda home page on a phone and a tablet
+La portada de Deverda en un móvil y una tableta
+
+The brand
+La marca
+
+The Deverda wordmark, unearthing the secrets of beauty, beside two bottles and a serum
+El logotipo de Deverda, desvelando los secretos de la belleza, junto a dos frascos y un sérum
+
+The symbol
+El símbolo
+
+The Deverda symbol, a golden sprig on a dark ground
+El símbolo de Deverda, una rama dorada sobre fondo oscuro
+
+Earlier client work.
+Trabajo anterior para cliente.
+
+A store that was redesigned and cared for. The pictures show it as it was then.
+Una tienda rediseñada y cuidada. Las imágenes la muestran como era entonces.
+
+Website redesigned
+Web rediseñada
+
+Maintenance
+Mantenimiento
+
+Theo Hartley Bus Tours
+Theo Hartley Bus Tours
+
+Field atlas
+Atlas de campo
+
+The route
+La ruta
+
+Logbook
+Cuaderno de bitácora
+
+Under the bonnet
+Bajo el capó
+
+Plates
+Láminas
+
+Where the bus is
+Dónde está el autobús
+
+Next journey
+Siguiente viaje
+
+Theo Hartley
+Theo Hartley
+
+Bus Tours.
+Bus Tours.
+
+Seat booking on a converted school bus in Morocco, with timed holds, a photo shop that watermarks previews and a dashboard for the owner.
+Reserva de asientos en un autobús escolar transformado en Marruecos, con bloqueos temporales, tienda de fotos con marca de agua y panel para el propietario.
+
+Booking engine
+Motor de reservas
+
+Secure sign-in
+Acceso seguro
+
+Design, front end and back end
+Diseño, front end y back end
+
+Template, live demo
+Plantilla, demo publicada
+
+Made for the template
+Creada para la plantilla
+
+Illustrations of the booking site
+Ilustraciones de la web de reservas
+
+A small tour with
+Un pequeño viaje con
+
+twelve seats.
+doce asientos.
+
+The template follows a host who runs monthly routes across Morocco in a converted American school bus. Travellers book one of twelve seats or join in their own vehicle, then pay by bank transfer.
+La plantilla sigue a un anfitrión que organiza rutas mensuales por Marruecos en un autobús escolar estadounidense transformado. Los viajeros reservan uno de los doce asientos o se unen en su propio vehículo y pagan por transferencia.
+
+Fair seat holds
+Bloqueos justos
+
+Booking limits
+Límites de reserva
+
+Private photo originals
+Fotos originales privadas
+
+One owner dashboard
+Un panel para el propietario
+
+Four things it
+Cuatro cosas que
+
+had to get right.
+tenía que hacer bien.
+
+Each demo below works. Try them.
+Todas las demos funcionan. Pruébalas.
+
+Hold a seat, then pay
+Reserva un asiento y paga
+
+A chosen seat is held for 48 hours while the bank transfer arrives. If two people reach for the last seat at the same moment, only one gets it.
+El asiento elegido se guarda 48 horas mientras llega la transferencia. Si dos personas van a por el último a la vez, solo una lo consigue.
+
+Room for everyone
+Sitio para todos
+
+Nobody can fill the bus on their own. A traveller can keep three active bookings, and after three journeys in a row booking takes a three-month break.
+Nadie puede llenar el autobús solo. Cada viajero puede tener tres reservas activas y, tras tres viajes seguidos, las reservas se pausan tres meses.
+
+Previews out, originals in
+Salen vistas previas, quedan originales
+
+Every uploaded photo gets a watermarked preview automatically. The original stays private and travels only through a signed download link.
+Cada foto subida recibe automáticamente una vista previa con marca de agua. El original sigue privado y solo viaja por un enlace de descarga firmado.
+
+The owner's desk
+La mesa del propietario
+
+One dashboard for journeys, bookings and the photo shop. When a transfer arrives, the owner marks it paid and the seat is confirmed.
+Un panel para viajes, reservas y la tienda de fotos. Cuando llega una transferencia, el propietario la marca como pagada y el asiento queda confirmado.
+
+Built to
+Hecho para
+
+hold up.
+aguantar.
+
+The part a visitor never sees, and the part that matters when real money is involved.
+La parte que el visitante nunca ve, y la que importa cuando hay dinero de verdad.
+
+automated checks on the back end, including the last-seat race and the watermark rules
+comprobaciones automáticas en el back end, incluidas la disputa por el último asiento y las reglas de marca de agua
+
+checks in a real browser: booking flows, phones, search basics and accessibility
+comprobaciones en un navegador real: reservas, móviles, SEO básico y accesibilidad
+
+Accounts, owner roles and two-step codes.
+Cuentas, roles de propietario y códigos en dos pasos.
+
+Works on phones
+Funciona en el móvil
+
+Seat picking and checkout sized for thumbs.
+Elección de asiento y pago a la medida del pulgar.
+
+Page titles, sitemap and clean structure.
+Títulos, mapa del sitio y estructura limpia.
+
+Plates from
+Láminas del
+
+the road.
+camino.
+
+Screenshots of the live demo
+Capturas de la demo publicada
+
+The Theo Hartley home page: The long way round Morocco
+La portada de Theo Hartley: el camino largo alrededor de Marruecos
+
+Journeys
+Viajes
+
+The list of open journeys
+La lista de viajes abiertos
+
+A journey
+Un viaje
+
+The Tangier to Merzouga journey with seat booking
+El viaje de Tánger a Merzouga con reserva de asientos
+
+The bus
+El autobús
+
+The page about the rebuilt school bus
+La página sobre el autobús escolar reconstruido
+
+Prints
+Fotos
+
+The photo shop selling prints and files
+La tienda que vende impresiones y archivos
+
+Gallery
+Galería
+
+The gallery of photographs from the road
+La galería de fotografías del camino
+
+Theo Hartley on three phones
+Theo Hartley en tres móviles
+
+Still on the bench.
+Aún en el taller.
+
+As of December 2026. The page changes as the work lands.
+A diciembre de 2026. La página cambia según avanza el trabajo.
+
+Public demo live
+Demo pública en línea
+
+Front end finished
+Front end terminado
+
+Back end built and tested
+Back end construido y probado
+
+Connect the site to the new back end
+Conectar la web al nuevo back end
+
+Card payments (bank transfer for now)
+Pago con tarjeta (por ahora, transferencia)
+
+Final checks on the live database and real devices
+Revisión final en la base de datos real y en dispositivos
+
+Halfway, a café that runs itself
+Halfway, un café que se gestiona solo
+
+From the counter
+Desde la barra
+
+The rush
+La hora punta
+
+What's on
+Qué hay
+
+Behind the bar
+Tras la barra
+
+The menu of screens
+La carta de pantallas
+
+Where the cup is
+Dónde está la taza
+
+Next order
+Siguiente pedido
+
+The halfway home page: Order ahead, pick up in 8 minutes, beside a cup of latte art
+La portada de halfway: pide antes y recoge en 8 minutos, junto a una taza con arte latte
+
+Halfway,
+Halfway,
+
+pick up in 8 minutes.
+recoge en 8 minutos.
+
+A specialty coffee and sandwich bar in Tangier where guests order from their phone, pay at pickup and walk in to find it ready.
+Un bar de café de especialidad y bocadillos en Tánger donde se pide desde el móvil, se paga al recoger y se llega con todo listo.
+
+Online ordering
+Pedidos online
+
+Table QR
+QR en mesa
+
+Loyalty club
+Club de fidelidad
+
+Live demo
+Demo
+
+Café template
+Plantilla de café
+
+The live demo
+La demo
+
+A good bar,
+Un buen bar,
+
+no queue.
+sin colas.
+
+Guests want their coffee fast and the team wants to stay at the machine. The site takes the order before the guest reaches the door, with no app to install.
+Los clientes quieren su café rápido y el equipo quiere seguir en la máquina. La web toma el pedido antes de que el cliente llegue a la puerta, sin instalar ninguna app.
+
+Pay at pickup
+Pago al recoger
+
+Order from the table
+Pide desde la mesa
+
+Every 8th cup free
+Cada 8.ª taza gratis
+
+Works in the browser
+Funciona en el navegador
+
+Poured in
+Servido en
+
+four parts.
+cuatro partes.
+
+From the first look at the menu to the free cup.
+Desde el primer vistazo a la carta hasta la taza gratis.
+
+Today at the bar
+Hoy en la barra
+
+A menu with filters by kind and time of day, a sold-out switch and a bag that stays in view.
+Una carta con filtros por tipo y momento del día, aviso de agotado y la cesta siempre a la vista.
+
+The halfway menu with filters, drink cards and the order bag
+La carta de halfway con filtros, bebidas y la cesta del pedido
+
+Lunch before noon
+Comer antes del mediodía
+
+Sandwiches ordered ahead and collected on the lunch break.
+Bocadillos pedidos con antelación y recogidos en la pausa.
+
+The halfway lunch page listing sandwiches on a dark ground
+La página de comidas de halfway con bocadillos sobre fondo oscuro
+
+Every 8th cup
+Cada 8.ª taza
+
+A loyalty card kept with a phone number: no app and no plastic card.
+Una tarjeta de fidelidad ligada al número de teléfono: sin app ni plástico.
+
+The halfway club page with a stamp card
+La página del club de halfway con una tarjeta de sellos
+
+In the hand
+En la mano
+
+Made for someone ordering while walking over.
+Pensada para pedir mientras vas de camino.
+
+Three phones showing the halfway home, menu and lunch pages
+Tres móviles con las páginas de inicio, carta y comidas de halfway
+
+Small things,
+Pequeñas cosas,
+
+done right.
+bien hechas.
+
+What a guest never has to think about.
+Lo que el cliente nunca tiene que pensar.
+
+minutes: the pickup promise, shown before ordering
+minutos: la promesa de recogida, visible antes de pedir
+
+languages, with Arabic read right to left
+idiomas, con el árabe de derecha a izquierda
+
+No app
+Sin app
+
+Everything happens in the browser.
+Todo ocurre en el navegador.
+
+Clear on food
+Claro con la comida
+
+Allergens and milk options are listed.
+Se indican alérgenos y opciones de leche.
+
+Quiet by default
+Discreta por defecto
+
+Optional analytics and the map wait for a yes.
+La analítica opcional y el mapa esperan tu permiso.
+
+Pull up
+Acerca una
+
+a chair.
+silla.
+
+The halfway home page
+La portada de halfway
+
+Menu
+Carta
+
+The halfway menu
+La carta de halfway
+
+Lunch
+Comidas
+
+The halfway lunch page
+La página de comidas de halfway
+
+Club
+Club
+
+The halfway loyalty club
+El club de fidelidad de halfway
+
+Beans
+Café en grano
+
+The halfway page selling freshly roasted beans
+La página de halfway que vende café recién tostado
+
+Visit
+Visita
+
+Opening hours and a map to halfway
+Horario y mapa para llegar a halfway
+
+Halfway on three phones
+Halfway en tres móviles
+
+Open to try.
+Abierta para probar.
+
+The menu, ordering and bookings can all be tried in the live demo.
+La carta, los pedidos y las reservas se pueden probar en la demo.
+
+English, French and Arabic
+Inglés, francés y árabe
+
+Habit tracker, for the long run
+Registro de hábitos a largo plazo
+
+Field journal
+Cuaderno de campo
+
+Why
+Por qué
+
+Principles
+Principios
+
+What it protects
+Qué protege
+
+Sketches
+Bocetos
+
+So far
+Hasta ahora
+
+Back to the start
+Volver al principio
+
+A habit app
+Una app de hábitos
+
+for the long run.
+a largo plazo.
+
+Consistency over motivation. An app that looks at months and years, welcomes you back after a rough patch and never guilts you.
+Constancia antes que motivación. Una app que mira meses y años, te recibe bien tras una mala racha y nunca te culpa.
+
+Mobile app
+App móvil
+
+Product design
+Diseño de producto
+
+Long-term progress
+Progreso a largo plazo
+
+Planning
+Planificación
+
+Platform
+Plataforma
+
+Mobile
+Móvil
+
+Release
+Lanzamiento
+
+Not yet
+Aún no
+
+A drawing of the idea, not the app
+Un dibujo de la idea, no la app
+
+Streaks break.
+Las rachas se rompen.
+
+People return.
+La gente vuelve.
+
+Many habit apps reward an unbroken run and punish the first missed day. This one is being planned around what happens after that day.
+Muchas apps de hábitos premian la racha intacta y castigan el primer día perdido. Esta se está planificando en torno a lo que pasa después de ese día.
+
+Months over days
+Meses antes que días
+
+A kind return
+Un regreso amable
+
+No guilt
+Sin culpa
+
+Calm by design
+Calma por diseño
+
+Three promises
+Tres promesas
+
+on paper.
+sobre el papel.
+
+The principles the design starts from. Nothing is built yet.
+Los principios de los que parte el diseño. Aún no hay nada construido.
+
+Look further
+Mirar más lejos
+
+Progress is read across months and years, so one hard week stays small.
+El progreso se lee en meses y años, para que una semana difícil pese poco.
+
+Welcome back
+Qué bien que vuelves
+
+Coming back after a gap is treated as part of the habit, not a failure.
+Volver tras un parón forma parte del hábito, no es un fracaso.
+
+Never guilt
+Nunca culpar
+
+No shaming messages and no pressure to keep a number alive.
+Sin mensajes que avergüencen ni presión por mantener un número vivo.
+
+What comes
+Qué va
+
+first.
+primero.
+
+The intentions that decide each screen.
+Las intenciones que deciden cada pantalla.
+
+Thumb first
+Primero el pulgar
+
+Designed for a phone in one hand.
+Diseñada para un móvil en una mano.
+
+Honest
+Honesta
+
+Progress shown without tricks.
+El progreso se muestra sin trucos.
+
+Gentle
+Amable
+
+Words that help someone start again.
+Palabras que ayudan a empezar de nuevo.
+
+Screens
+Pantallas
+
+to come.
+por venir.
+
+Nothing to show yet
+Aún no hay nada que enseñar
+
+Still on paper.
+Todavía en papel.
+
+Principles written
+Principios escritos
+
+Product design finished
+Diseño de producto terminado
+
+App built
+App construida
+
+Altio, a website I created
+Altio, una web que creé
+
+Meet Mohamed Taoufik Marsou, a software engineer who loves building beautiful things that do a real job.
+Conoce a Mohamed Taoufik Marsou, ingeniero de software que disfruta creando cosas bonitas que hacen un trabajo real.
+
+I write code that makes
+Escribo código que hace
+
+beautiful things useful.
+útiles las cosas bonitas.
+
+I'm
+Soy
+
+, a software engineer. I love building things that look good and do a real job for the people using them.
+, ingeniero de software. Me encanta crear cosas que se vean bien y hagan un trabajo real para quienes las usan.
+
+Say hello
+Saluda
+
+How I work
+Cómo trabajo
+
+Four phases,
+Cuatro fases,
+
+every time.
+siempre.
+
+The same steady cycle, from the first idea to a site that is looked after.
+El mismo ciclo constante, desde la primera idea hasta una web bien cuidada.
+
+Where I am
+Dónde estoy
+
+Based in
+Vivo en
+
+The dial shows my day. Write whenever you like; I'll read it when the sun is up here.
+El reloj muestra mi día. Escribe cuando quieras; lo leeré cuando aquí haya salido el sol.
+
+On my desk
+En mi mesa
+
+Reading the clock in Morocco.
+Consultando la hora en Marruecos.
+
+local time
+hora local
+
+It is night in Morocco. I'm probably asleep.
+En Marruecos es de noche. Probablemente estoy durmiendo.
+
+It is morning in Morocco.
+En Marruecos es por la mañana.
+
+It is afternoon in Morocco.
+En Marruecos es por la tarde.
+
+It is evening in Morocco.
+En Marruecos está anocheciendo.
+
+We share the same clock right now.
+Ahora mismo tenemos la misma hora.
+
+I'm ${0} ${1} you right now.
+Ahora mismo voy ${0} ${1} respecto a ti.
+
+ahead of
+por delante
+
+behind
+por detrás
+
+hour
+hora
+
+hours
+horas
+
+${0} minutes
+${0} minutos
+
+What the portrait is made of
+De qué está hecho el retrato
+
+A portrait, in parts
+Un retrato por partes
+
+No face here. Pick any orbit to see what it stands for.
+Aquí no hay cara. Elige una órbita para ver qué representa.
+
+How this site works for everyone: what you can adjust, what has been checked, the known limits and how to report a problem.
+Cómo funciona esta web para todas las personas: qué puedes ajustar, qué se ha comprobado, los límites conocidos y cómo avisar de un problema.
+
+Accessibility problem on the ${0} site
+Problema de accesibilidad en la web de ${0}
+
+Made for
+Hecha para
+
+everyone.
+todos.
+
+I want this site to work for every visitor, whatever their eyes, hands, ears or device. If something gets in your way, tell me.
+Quiero que esta web funcione para cualquier visitante, sean como sean sus ojos, manos, oídos o dispositivo. Si algo te estorba, dímelo.
+
+Last checked:
+Última revisión:
+
+November 28, 2026
+28 de noviembre de 2026
+
+What the site aims for
+Lo que persigue la web
+
+The target is the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. This is my own assessment: the site has not been audited by an outside organisation, and I don't claim that it passes every rule.
+El objetivo son las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA. Es mi propia evaluación: ninguna organización externa ha auditado la web y no afirmo que cumpla todas las reglas.
+
+What you can adjust
+Lo que puedes ajustar
+
+At the foot of every page you can choose your sky (day, night or your device's setting), pause the motion and switch to your own pointer. These choices are remembered in your browser.
+Al pie de cada página puedes elegir tu cielo (día, noche o el de tu dispositivo), pausar el movimiento y activar tu propio puntero. El navegador recuerda estas opciones.
+
+The site follows your device's light or dark setting until you choose a sky.
+La web sigue el modo claro u oscuro de tu dispositivo hasta que elijas un cielo.
+
+If your device asks for less motion, nothing moves by itself.
+Si tu dispositivo pide menos movimiento, nada se mueve solo.
+
+Text follows the size set in your browser, and pages can be zoomed.
+El texto sigue el tamaño elegido en tu navegador y las páginas se pueden ampliar.
+
+High contrast and "more contrast" settings are honoured, and your own cursor stays.
+Se respetan los ajustes de alto contraste y «más contraste», y conservas tu cursor.
+
+Every page can be printed without the decoration.
+Todas las páginas se pueden imprimir sin la decoración.
+
+Keyboard and screen readers
+Teclado y lectores de pantalla
+
+A "Skip to content" link comes first on every page.
+Cada página empieza con un enlace «Saltar al contenido».
+
+Links, buttons and fields can be reached with the keyboard and show a solid outline.
+Enlaces, botones y campos se alcanzan con el teclado y muestran un contorno claro.
+
+Pages use headings and landmarks, and pictures have a written description.
+Las páginas usan encabezados y regiones, y las imágenes tienen descripción.
+
+The sun in the home page logo moves with the arrow keys; Home sends it back.
+El sol del logotipo de la portada se mueve con las flechas; la tecla Inicio lo devuelve.
+
+Known limits
+Límites conocidos
+
+The project previews are drawings of screens. Each has a short description, but the small lettering inside a drawing does not grow with your text size.
+Las vistas de los proyectos son dibujos de pantallas. Cada una tiene una breve descripción, pero la letra pequeña del dibujo no crece con tu tamaño de texto.
+
+The 3D logo is decoration: what it looks like as it turns is not described.
+El logotipo en 3D es decorativo: no se describe cómo se ve al girar.
+
+The contact form is delivered by an outside service, and WhatsApp is an outside app, with their own pages.
+El formulario de contacto lo entrega un servicio externo y WhatsApp es una app externa, con sus propias páginas.
+
+The site is available in English, French, Arabic and Spanish.
+La web está disponible en inglés, francés, árabe y español.
+
+It is checked with automated tools in the Chrome and Safari engines. It has not yet been tested with every screen reader and device.
+Se comprueba con herramientas automáticas en los motores de Chrome y Safari. Aún no se ha probado con todos los lectores de pantalla y dispositivos.
+
+Report a problem
+Avisar de un problema
+
+Tell me the page, what you tried, what happened, and your device, browser and any assistive technology.
+Dime la página, qué intentaste, qué ocurrió y tu dispositivo, navegador y tecnología de apoyo.
+
+I'll reply within ${0}.
+Responderé en ${0}.
+
+I'll reply as soon as I can, and say what I will change.
+Responderé en cuanto pueda y te diré qué voy a cambiar.
+
+Email:
+Correo:
+
+WhatsApp:
+WhatsApp:
+
+Or use the
+O usa la
+
+contact page
+página de contacto
+
+If you need something from this site in another form, ask and I'll send it.
+Si necesitas algo de esta web en otro formato, pídelo y te lo envío.
+
+The MTM blog: short writing on design, motion and building, filed by month and topic. The fuller the moon, the longer the read.
+El blog de MTM: textos breves sobre diseño, movimiento y desarrollo, ordenados por mes y tema. Cuanto más llena la luna, más larga la lectura.
+
+Volume 1
+Volumen 1
+
+Notes on design and code
+Notas sobre diseño y código
+
+The
+El
+
+Blog.
+Blog.
+
+Moon sizes by reading time
+Tamaños de luna según la lectura
+
+Front page
+Portada
+
+Cover story
+En portada
+
+min read
+min de lectura
+
+Sample
+Ejemplo
+
+Read the post
+Leer el artículo
+
+In this volume
+En este volumen
+
+min
+min
+
+Every post
+Todos los artículos
+
+Browse by
+Explorar por
+
+month.
+mes.
+
+Sample posts
+Artículos de ejemplo
+
+The first post is on its way.
+El primer artículo está en camino.
+
+New posts,
+Artículos nuevos,
+
+no noise.
+sin ruido.
+
+Add the feed to your reader and each new post arrives on its own.
+Añade el canal a tu lector y cada artículo nuevo llegará solo.
+
+Open the feed
+Abrir el canal
+
+Copy the feed link
+Copiar el enlace del canal
+
+Short writing on design, motion and building.
+Textos breves sobre diseño, movimiento y desarrollo.
+
+The blog
+El blog
+
+Sample post
+Artículo de ejemplo
+
+Written by
+Escrito por
+
+Design and code, from Morocco.
+Diseño y código, desde Marruecos.
+
+Still being
+Todavía se está
+
+written.
+escribiendo.
+
+The full text of this post is on its way.
+El texto completo de este artículo está en camino.
+
+Read “
+Leer «
+
+All posts
+Todos los artículos
+
+More posts
+Más artículos
+
+Earlier ·
+Anterior ·
+
+Later ·
+Siguiente ·
+
+In this post
+En este artículo
+
+Back to top, ${0} percent read
+Volver arriba, ${0} por ciento leído
+
+Code in ${0}
+Código en ${0}
+
+Text
+Texto
+
+Background
+Fondo
+
+Examples
+Ejemplos
+
+to 1
+a 1
+
+Passes
+Cumple
+
+Fails
+No cumple
+
+Filter by month
+Filtrar por mes
+
+All
+Todo
+
+posts
+artículos
+
+post
+artículo
+
+Filter by topic
+Filtrar por tema
+
+Search posts
+Buscar artículos
+
+Pages
+Páginas
+
+Night sky
+Cielo nocturno
+
+of
+de
+
+Nothing in this part of the sky.
+No hay nada en esta parte del cielo.
+
+Show all posts
+Mostrar todos los artículos
+
+Tell MTM what you are building, from a website or booking system to a dashboard, mobile app or secure web app, and watch the letter write itself.
+Cuenta a MTM qué quieres crear, desde una web o un sistema de reservas hasta un panel, una app móvil o una app web segura, y mira cómo se escribe la carta.
+
+Best for longer ideas and files.
+Mejor para ideas largas y archivos.
+
+Best for a quick question.
+Mejor para una pregunta rápida.
+
+See how the code is written.
+Mira cómo está escrito el código.
+
+Keep in touch for later.
+Para seguir en contacto.
+
+You'll hear back within ${0}.
+Tendrás respuesta en ${0}.
+
+You'll hear back as soon as I can.
+Tendrás respuesta en cuanto pueda.
+
+I read it
+Lo leo
+
+Your note comes straight to me. ${0}
+Tu nota me llega directamente. ${0}
+
+We talk it through
+Lo hablamos
+
+A short call or a few messages, until the goal is clear to both of us.
+Una llamada corta o unos mensajes, hasta que el objetivo esté claro para los dos.
+
+Next steps
+Siguientes pasos
+
+We agree what happens next, in plain words.
+Acordamos qué viene después, con palabras claras.
+
+Write to MTM
+Escribe a MTM
+
+Or directly
+O directamente
+
+Pick your
+Elige tu
+
+channel.
+canal.
+
+Address
+Dirección
+
+Where the work gets made.
+Donde se hace el trabajo.
+
+After you press send
+Después de enviar
+
+What happens
+Qué pasa
+
+next.
+después.
+
+The CV of ${0}, software engineer in ${1}: profile, selected work and skills, with the full CV on WhatsApp.
+El CV de ${0}, ingeniero de software en ${1}: perfil, proyectos y competencias, con el CV completo por WhatsApp.
+
+Curriculum vitae
+Currículum
+
+The short
+La versión
+
+version.
+corta.
+
+Who I am and what I've built. Ask me for the full CV.
+Quién soy y qué he construido. Pídeme el CV completo.
+
+Ask for my CV on WhatsApp
+Pedir mi CV por WhatsApp
+
+Profile
+Perfil
+
+Experience
+Experiencia
+
+Selected work
+Proyectos destacados
+
+Education
+Formación
+
+Talk to me
+Hablemos
+
+How this site treats your information: no advertising, and your message goes only where you send it. Plain words, nothing hidden.
+Cómo trata esta web tu información: sin publicidad, y tu mensaje solo va donde tú lo envías. Palabras claras, nada oculto.
+
+Your words stay
+Tus palabras siguen siendo
+
+yours.
+tuyas.
+
+This is the personal site of
+Esta es la web personal de
+
+), based in
+), que vive en
+
+. Here is everything it does with your information.
+. Esto es todo lo que hace con tu información.
+
+No advertising
+Sin publicidad
+
+The site runs no advertising tools. Nothing follows you to other sites. Fonts and images come from this site itself.
+La web no usa herramientas publicitarias. Nada te sigue a otros sitios. Las tipografías e imágenes vienen de esta misma web.
+
+What stays in your browser
+Lo que se queda en tu navegador
+
+Your choice of day or night sky, if you make it, so the site looks the same next time.
+Tu elección de cielo de día o de noche, si la haces, para que la web se vea igual la próxima vez.
+
+A note that the opening animation has played, so it does not play again.
+Una nota de que la animación inicial ya se mostró, para no repetirla.
+
+A copy of this site's pages and files, so it opens quickly and works without a connection.
+Una copia de las páginas y archivos de la web, para que abra rápido y funcione sin conexión.
+
+All of this stays on your device. You can remove them by clearing this site's data in your browser.
+Todo esto se queda en tu dispositivo. Puedes eliminarlo borrando los datos de esta web en tu navegador.
+
+When you write to me
+Cuando me escribes
+
+The contact form sends your name, email address and message to this site's server so that I can read it and reply. I do not use it for anything else or pass it on.
+El formulario de contacto envía tu nombre, correo y mensaje al servidor de esta web para que pueda leerlo y responder. No lo uso para nada más ni lo comparto.
+
+When you press "Send my note", your name, email address and message go to
+Al pulsar «Enviar mi nota», tu nombre, correo y mensaje van a
+
+, a service that turns a form into an email to my inbox. It keeps a copy for about 30 days, under its own privacy policy. I use your details only to reply to you.
+, un servicio que convierte un formulario en un correo a mi bandeja. Guarda una copia unos 30 días, según su propia política de privacidad. Uso tus datos solo para responderte.
+
+If you choose WhatsApp instead, the site opens it with your message written and nothing is sent until you press send there. WhatsApp handles it under its own privacy policy.
+Si prefieres WhatsApp, la web lo abre con tu mensaje escrito y no se envía nada hasta que pulses enviar allí. WhatsApp lo trata según su propia política de privacidad.
+
+The contact form writes your message and opens it in
+El formulario de contacto escribe tu mensaje y lo abre en
+
+WhatsApp or your email app, whichever you choose
+WhatsApp o tu app de correo, lo que elijas
+
+your email app
+tu app de correo
+
+. Nothing is sent until you press send there, and the site keeps no copy.
+. No se envía nada hasta que pulses enviar allí, y la web no guarda copia.
+
+Messages sent through WhatsApp are also handled by WhatsApp under its own privacy policy.
+Los mensajes enviados por WhatsApp también los trata WhatsApp según su propia política de privacidad.
+
+The contact form is not connected yet, so nothing you type in it leaves your browser.
+El formulario de contacto aún no está conectado, así que nada de lo que escribas sale de tu navegador.
+
+I keep messages only as long as needed to answer you and to follow up on the work we discuss.
+Conservo los mensajes solo el tiempo necesario para responderte y dar seguimiento al trabajo del que hablemos.
+
+The chat helper
+El asistente de chat
+
+The helper in the corner gives automatic replies. What you type stays on the page you are using and is not saved. It is sent only if you open one of the links it offers, such as WhatsApp or email, and press send there.
+El asistente de la esquina da respuestas automáticas. Lo que escribes se queda en la página y no se guarda. Solo se envía si abres uno de los enlaces que ofrece, como WhatsApp o el correo, y pulsas enviar allí.
+
+The kinds of project I build: websites, mobile and desktop apps, dashboards, online stores, automations and SEO improvements.
+Los tipos de proyecto que construyo: webs, apps móviles y de escritorio, paneles, tiendas online, automatizaciones y mejoras de SEO.
+
+Kinds of project
+Tipos de proyecto
+
+Thank you
+Gracias
+
+Your note to MTM is on its way. Here is what happens next, and where to look around in the meantime.
+Tu nota para MTM está en camino. Esto es lo que pasa ahora y dónde puedes mirar mientras tanto.
+
+Selected work: websites, a beauty store redesign, a bus tour booking system, a café ordering system, a school website and a habit app.
+Proyectos: webs, el rediseño de una tienda de belleza, reservas de autobús, pedidos para un café, la web de un colegio y una app de hábitos.
+
+Search ready
+Listo para buscadores
+
+Titles, sitemap and structured data.
+Títulos, mapa del sitio y datos estructurados.
+
+Phone first
+Primero el móvil
+
+Designed for thumbs, then larger screens.
+Pensado para el pulgar y luego para pantallas mayores.
+
+Secure basics
+Seguridad básica
+
+Checked input, safe sign-in and private files.
+Datos validados, acceso seguro y archivos privados.
+
+Automated tests for what must not break.
+Pruebas automáticas para lo que no debe fallar.
+
+Projects
+Proyectos
+
+Made to
+Hechos para
+
+be used.
+usarse.
+
+Each project with its own character.
+Cada proyecto con su propio carácter.
+
+Pick a planet, or read them as a list.
+Elige un planeta o léelos como lista.
+
+In every build
+En cada desarrollo
+
+The parts you
+Las partes que
+
+don't see.
+no se ven.
+
+Hello ${0}, ${1}
+Hola ${0}, ${1}
+
+Instagram
+Instagram
+
+Gmail
+Gmail
+
+WhatsApp
+WhatsApp
+
+Chat helper
+Asistente de chat
+
+helper
+asistente
+
+Automatic replies
+Respuestas automáticas
+
+Close chat
+Cerrar chat
+
+Conversation
+Conversación
+
+You said:
+Has dicho:
+
+Reply:
+Respuesta:
+
+Reply on WhatsApp
+Responder por WhatsApp
+
+Thinking
+Pensando
+
+Suggested questions
+Preguntas sugeridas
+
+Write your message
+Escribe tu mensaje
+
+Your message
+Tu mensaje
+
+Send message
+Enviar mensaje
+
+Close the chat helper
+Cerrar el asistente de chat
+
+Open the chat helper
+Abrir el asistente de chat
+
+as soon as I can
+cuanto antes
+
+Note sent
+Nota enviada
+
+Your note is on its way to my inbox. I'll reply to ${0}${1}.
+Tu nota va camino de mi bandeja. Responderé a ${0}${1}.
+
+One more tap
+Un toque más
+
+WhatsApp opened with your note written. Press send there and it reaches me.
+WhatsApp se ha abierto con tu nota escrita. Pulsa enviar allí y me llegará.
+
+Open WhatsApp again
+Abrir WhatsApp de nuevo
+
+One more step
+Un paso más
+
+Your email app opened with your note written. Press send there and it reaches me.
+Tu app de correo se ha abierto con tu nota escrita. Pulsa enviar allí y me llegará.
+
+Open the email again
+Abrir el correo de nuevo
+
+Thanks for stopping by. If you wrote to me, I'll reply${0}.
+Gracias por pasar. Si me escribiste, responderé${0}.
+
+Talk soon,
+Hablamos pronto,
+
+Back home
+Volver al inicio
+
+Forgot something?
+¿Se te olvidó algo?
+
+Write another note
+Escribir otra nota
+
+You?
+¿Tú?
+
+The next project
+El próximo proyecto
+
+There's room for
+Hay sitio para
+
+your planet.
+tu planeta.
+
+Tell me what you are building. A website, an app, a dashboard or something else.
+Cuéntame qué estás creando. Una web, una app, un panel u otra cosa.
+
+Ask on WhatsApp
+Preguntar por WhatsApp
+
+Blog posts
+Artículos del blog
+
+Lessons,
+Lecciones,
+
+written down.
+por escrito.
+
+What building these taught me, a page at a time.
+Lo que me enseñó construir esto, página a página.
+
+Pages of blog posts
+Páginas de artículos
+
+Previous page
+Página anterior
+
+Page ${0}
+Página ${0}
+
+Next page
+Página siguiente
+
+Case studies
+Casos de estudio
+
+Step inside
+Entra en
+
+each one.
+cada uno.
+
+The problem, the build and the screens, each told in the project's own colours.
+El problema, el desarrollo y las pantallas, contados con los colores de cada proyecto.
+
+Read the story →
+Leer la historia →
+
+Swipe through
+Desliza por
+
+the work.
+los trabajos.
+
+One card, one story. Slide sideways and open the one that catches you.
+Una tarjeta, una historia. Desliza de lado y abre la que te atrape.
+
+Start swiping
+Empezar a deslizar
+
+Filter by kind
+Filtrar por tipo
+
+Orbit
+Órbita
+
+List
+Lista
+
+projects shown
+proyectos mostrados
+
+Open the case study
+Abrir el caso de estudio
+
+Open the live demo
+Abrir la demo
+
+Ask about this project
+Preguntar por este proyecto
+
+Visit site
+Visitar la web
+
+Project
+Proyecto
+
+What it does
+Qué hace
+
+Type
+Tipo
+
+Read the case study
+Leer el caso de estudio
+
+Nothing in this orbit yet.
+Aún no hay nada en esta órbita.
+
+Show every project
+Mostrar todos los proyectos
+
+${0} ${1} case study
+Caso de estudio ${0} ${1}
+
+All work
+Todos los trabajos
+
+(done)
+(hecho)
+
+(still to do)
+(pendiente)
+
+Held
+Bloqueado
+
+Paid
+Pagado
+
+Expired
+Caducado
+
+Mark paid: ${0}
+Marcar como pagado: ${0}
+
+Mark paid
+Marcar como pagado
+
+Sample data
+Datos de ejemplo
+
+, view full screen
+, ver a pantalla completa
+
+Picture viewer
+Visor de imágenes
+
+Close the viewer
+Cerrar el visor
+
+Previous picture
+Imagen anterior
+
+Show ${0}
+Mostrar ${0}
+
+Next picture
+Imagen siguiente
+
+Trip
+Viaje
+
+Book a trip
+Reservar un viaje
+
+Start over
+Empezar de nuevo
+
+A visitor sees
+El visitante ve
+
+Watermarked preview, safe to show anyone.
+Vista previa con marca de agua, segura para cualquiera.
+
+Sample picture with a watermark
+Imagen de ejemplo con marca de agua
+
+A buyer downloads
+El comprador descarga
+
+The clean original, sent through a signed download link.
+El original limpio, enviado por un enlace de descarga firmado.
+
+Sample picture without a watermark
+Imagen de ejemplo sin marca de agua
+
+Who is looking
+Quién mira
+
+Illustration
+Ilustración
+
+Your spot
+Tu sitio
+
+Seat ${0}
+Asiento ${0}
+
+${0} is held. Pay by bank transfer before the time runs out.
+${0} está bloqueado. Paga por transferencia antes de que acabe el tiempo.
+
+${0} is free again.
+${0} vuelve a estar libre.
+
+Pick a free seat.
+Elige un asiento libre.
+
+Own-vehicle spot selected.
+Plaza para vehículo propio seleccionada.
+
+Seat ${0} selected.
+Asiento ${0} seleccionado.
+
+Front
+Delante
+
+Seats on the bus
+Asientos del autobús
+
+Seat ${0}, ${1}
+Asiento ${0}, ${1}
+
+Join in my own vehicle
+Ir en mi propio vehículo
+
+Release it
+Liberarlo
+
+Hold for 48 hours
+Bloquear 48 horas
+
+taken
+ocupado
+
+free
+libre
+
+selected
+seleccionado
+
+held
+bloqueado
+
+Illustration of the booking site on a laptop and a phone
+Ilustración de la web de reservas en un portátil y un móvil
+
+Photos
+Fotos
+
+Shop
+Tienda
+
+Book a seat
+Reservar asiento
+
+Pick your seat.
+Elige tu asiento.
+
+Choose a seat
+Elegir asiento
+
+Seat 2B held
+Asiento 2B bloqueado
+
+Time check
+Hora actual
+
+Our two
+Nuestros dos
+
+skies.
+cielos.
+
+Comparing your clock with mine.
+Comparando tu reloj con el mío.
+
+Where you are
+Dónde estás
+
+Your local time
+Tu hora local
+
+ABCD
+ABCD
+
+No active bookings yet.
+Aún no hay reservas activas.
+
+${0} active ${1}. ${2} left.
+${0} ${1} en curso. Quedan ${2}.
+
+booking
+reserva
+
+bookings
+reservas
+
+Three in a row: booking now pauses for three months.
+Tres seguidos: las reservas se pausan tres meses.
+
+Traveller A
+Viajero A
+
+Traveller B
+Viajero B
+
+Traveller C
+Viajero C
+
+Traveller D
+Viajero D
+
+Seat 2B
+Asiento 2B
+
+Seat 1A
+Asiento 1A
+
+Seat 3D
+Asiento 3D
+
+Own vehicle
+Vehículo propio
+
+Send my note
+Enviar mi nota
+
+Send on WhatsApp
+Enviar por WhatsApp
+
+Send by email
+Enviar por correo
+
+Sealed and ready to send.
+Sellada y lista para enviar.
+
+Now your email, so I can reply.
+Ahora tu correo, para poder responderte.
+
+Add your name to seal it.
+Añade tu nombre para sellarla.
+
+Add your name and email to seal it.
+Añade tu nombre y correo para sellarla.
+
+That was quick. Give it a few seconds, then send again.
+Qué rapidez. Espera unos segundos y envía de nuevo.
+
+You have sent a few notes just now. Please wait a few minutes before sending another.
+Has enviado varias notas hace un momento. Espera unos minutos antes de enviar otra.
+
+Contact details aren't set up yet, so nothing was sent.
+Los datos de contacto aún no están configurados, así que no se ha enviado nada.
+
+Sending from this page isn't switched on yet. Your words are still here, so please use one of these.
+El envío desde esta página aún no está activado. Tu texto sigue aquí, usa una de estas opciones.
+
+That didn't send. Your words are still here, so please try again.
+No se ha enviado. Tu texto sigue aquí, inténtalo de nuevo.
+
+What do you need?
+¿Qué necesitas?
+
+When?
+¿Cuándo?
+
+Your name
+Tu nombre
+
+How should I call you?
+¿Cómo te llamo?
+
+Anything else? (optional)
+¿Algo más? (opcional)
+
+One or two lines about your idea
+Una o dos líneas sobre tu idea
+
+Company
+Empresa
+
+Send by email instead
+Mejor enviar por correo
+
+Send on WhatsApp instead
+Mejor enviar por WhatsApp
+
+Your details are only used to reply to you.
+Tus datos solo se usan para responderte.
+
+To:
+Para:
+
+From:
+De:
+
+your idea
+tu idea
+
+Hi
+Hola
+
+, I'm
+, soy
+
+your name
+tu nombre
+
+. I'd like help with
+. Necesito ayuda con
+
+. Timing:
+. Plazo:
+
+Talk soon.
+Hablamos pronto.
+
+Sending your note.
+Enviando tu nota.
+
+SendScene.tsx::Your note is on its way.
+Tu nota está en camino.
+
+Your note is on its way.
+Tu nota está en camino.
+
+Talk soon${0}.
+Hablamos pronto${0}.
+
+Hello
+Hola
+
+Sealing your letter
+Sellando tu carta
+
+Thank you, ${0}.
+Gracias, ${0}.
+
+Thank you.
+Gracias.
+
+Project note from ${0}
+Nota de proyecto de ${0}
+
+New project note from ${0}
+Nueva nota de proyecto de ${0}
+
+Dribbble
+Dribbble
+
+Behance
+Behance
+
+a website
+una web
+
+Booking or shop
+Reservas o tienda
+
+online booking or a shop
+reservas online o una tienda
+
+a dashboard
+un panel
+
+a mobile app
+una app móvil
+
+Secure web app
+App web segura
+
+a secure web app
+una app web segura
+
+SEO and speed
+SEO y velocidad
+
+as soon as we can
+cuanto antes
+
+In a few months
+En unos meses
+
+in the next few months
+en los próximos meses
+
+Just exploring
+Solo estoy mirando
+
+I am just exploring
+solo estoy explorando
+
+something new
+algo nuevo
+
+Hi MTM, I'm ${0}.
+Hola MTM, soy ${0}.
+
+I'd like help with ${0}.
+Necesito ayuda con ${0}.
+
+Timing: ${0}.
+Plazo: ${0}.
+
+Reply to: ${0}
+Responder a: ${0}
+
+BlogLibrary.tsx::post
+artículo
+
+BlogLibrary.tsx::posts
+artículos
+
+time.ts::hour
+hora
+
+time.ts::hours
+horas
+
+time.ts::behind
+por detrás de
+
+demos.ts::booking
+reserva
+
+demos.ts::bookings
+reservas
+
+SeatDemo.tsx::taken
+ocupado
+
+SeatDemo.tsx::held
+bloqueado
+
+SeatDemo.tsx::free
+libre
+
+Switch to light mode
+Cambiar al modo claro
+
+Switch to dark mode
+Cambiar al modo oscuro
+
+A clear title and a description people want to open
+Un título claro y una descripción que apetece abrir
+
+${0} logo
+Logotipo de ${0}
+
+Safe sign-in
+Acceso seguro
+
+FAQ
+Preguntas frecuentes
+
+Questions
+Preguntas
+
+Asked often,
+Preguntas comunes,
+
+answered simply.
+respuestas claras.
+
+Short answers about what I build, where I am based, how projects are shown here and how to reach me.
+Respuestas breves sobre lo que creo, dónde vivo, cómo se muestran los proyectos y cómo contactarme.
+
+How are client projects shown here?
+¿Cómo se muestran aquí los proyectos de clientes?
+
+Once a project is finished, its owner chooses how it appears in this portfolio. It can be published as it is, with its name and live link. Or, to keep the client’s privacy, it can appear as a replica: the idea, the features and the case study are shown under a different brand created for that purpose, with no details about the client. So a project you see here may be a replica rather than the client’s own site.
+Cuando un proyecto está terminado, su propietario elige cómo aparece en este portafolio. Puede publicarse tal cual, con su nombre y su enlace. O, para proteger la privacidad del cliente, puede aparecer como una réplica: la idea, las funciones y el caso de estudio se muestran bajo otra marca creada para ello, sin ningún dato del cliente. Por eso, un proyecto que veas aquí puede ser una réplica y no la propia web del cliente.
+
+Quotes.tsx::Visit
+Visitar

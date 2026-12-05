@@ -72,12 +72,12 @@ mots.
 هم.
 
 Sample words for the live demos, until real visitors share theirs.
-Avis d’exemple pour les démos en ligne, en attendant ceux de vrais visiteurs.
-آراء نموذجية للعروض الحية، إلى أن يشاركنا زوار حقيقيون آراءهم.
+Exemple pour les démos en ligne, en attendant ceux de vrais visiteurs.
+أمثلة للعروض الحية، إلى أن يشاركنا زوار حقيقيون آراءهم.
 
 Sample quote
 Avis d’exemple
-رأي نموذجي
+مثال
 
 More on how I work
 En savoir plus sur ma méthode
@@ -97,7 +97,7 @@ Solide à l’usage.
 
 Hey, I'm Mohamed Taoufik Marsou, a software engineer. I like interfaces people enjoy and systems they can rely on. If it looks great but breaks on a busy day, I'm not done.
 Bonjour, je suis Mohamed Taoufik Marsou, ingénieur logiciel. J’aime les interfaces agréables et les systèmes fiables. Si c’est beau mais que ça casse un jour d’affluence, je n’ai pas fini.
-مرحبًا، أنا محمد توفيق مرسو، مهندس برمجيات. أحب الواجهات الممتعة والأنظمة التي يُعتمد عليها. إن كان الشكل رائعًا لكنه يتعطل في يوم مزدحم، فعملي لم ينتهِ بعد.
+مرحبًا، أنا محمد توفيق مرصو، مهندس برمجيات. أحب الواجهات الممتعة والأنظمة التي يُعتمد عليها. إن كان الشكل رائعًا لكنه يتعطل في يوم مزدحم، فعملي لم ينتهِ بعد.
 
 Built to be found
 Conçu pour être trouvé
@@ -351,13 +351,13 @@ Open the blog
 Ouvrir le blog
 افتح المدونة
 
-Notes from
-Notes depuis
-ملاحظات من
+Notes on
+Notes sur
+مقالات عن
 
-the night side.
-la face nocturne.
-جانب الليل.
+design and code.
+le design et le code.
+التصميم والبرمجة.
 
 Short writing on design, motion and building. The fuller the moon, the longer the read.
 De courts textes sur le design, le mouvement et la fabrication. Plus la lune est pleine, plus la lecture est longue.

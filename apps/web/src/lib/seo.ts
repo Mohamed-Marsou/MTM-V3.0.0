@@ -71,7 +71,7 @@ export function pageMetadata({ title, description, path, image, hidden, article 
 
 /** The same page in each language, as full addresses, for search engines. */
 export function languageLinks(path: string): Record<string, string> {
-  const root = site.url.replace(/\/(fr|ar)$/, "");
+  const root = site.url.replace(/\/(fr|ar|es)$/, "");
   const links = Object.fromEntries(LOCALES.map(({ code, prefix }) => [code, `${root}${prefix}${path}`]));
   return { ...links, "x-default": `${root}${path}` };
 }

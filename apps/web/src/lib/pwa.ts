@@ -25,7 +25,7 @@ export function isSavedAhead(address: string): boolean {
   if (address === OFFLINE_PATH) return false; // Saved on its own, always.
   if (ERROR_PAGES.test(address)) return false;
   // The French and Arabic copies are saved as they are read, not all up front.
-  if (/^\/(fr|ar)\//.test(address)) return false;
+  if (/^\/(fr|ar|es)\//.test(address)) return false;
   if (address.endsWith("/")) return true;
   if (address.startsWith("/_next/static/")) return /\.(js|css|woff2)$/.test(address);
   // Page data. "__next._full.txt" repeats "index.txt" and is never asked for.

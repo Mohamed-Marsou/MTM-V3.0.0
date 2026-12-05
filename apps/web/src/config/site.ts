@@ -75,6 +75,7 @@ export const pages = {
   blog: { label: "Blog", href: "/blog/" },
   contact: { label: "Contact", href: "/contact/" },
   cv: { label: "CV", href: "/cv/" },
+  faq: { label: "FAQ", href: "/faq/" },
   privacy: { label: "Privacy", href: "/privacy/" },
   accessibility: { label: "Accessibility", href: "/accessibility/" },
 } as const;
@@ -88,10 +89,10 @@ export const caseStudyHref = (slug: string) => `${pages.work.href}${slug}/`;
 export const postHref = (slug: string) => `${pages.blog.href}${slug}/`;
 export const FEED_PATH = "/blog/feed.xml";
 
-/** Spanish is listed but switched off until its text exists. */
+/** The languages in the menu; one that is not ready shows as "Soon". */
 export const languages = [
   { code: "en", label: "English", short: "EN", dir: "ltr", ready: true },
   { code: "fr", label: "Français", short: "FR", dir: "ltr", ready: true },
   { code: "ar", label: "العربية", short: "AR", dir: "rtl", ready: true },
-  { code: "es", label: "Español", short: "ES", dir: "ltr", ready: false },
+  { code: "es", label: "Español", short: "ES", dir: "ltr", ready: true },
 ] as const;

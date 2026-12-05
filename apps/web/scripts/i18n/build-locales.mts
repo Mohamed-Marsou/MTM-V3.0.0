@@ -1,5 +1,5 @@
-// After the English build: builds the French and Arabic sites from translated
-// copies of the source, into out/fr and out/ar. Arabic styles are turned around.
+// After the English build: builds the French, Arabic and Spanish sites from translated
+// copies of the source, into out/fr, out/ar and out/es. Arabic styles are turned around.
 import { execSync } from "node:child_process";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
@@ -28,7 +28,7 @@ async function translate(file: string, to: string, all: Record<string, string>) 
 }
 
 const only = process.argv.slice(2) as Lang[];
-for (const lang of only.length ? only : (["fr", "ar"] as const)) {
+for (const lang of only.length ? only : (["fr", "ar", "es"] as const)) {
   const work = join(repo, ".locales", lang, "web");
   const lib = join(work, "node_modules", "@mtm", "shared");
   await rm(work, { recursive: true, force: true });

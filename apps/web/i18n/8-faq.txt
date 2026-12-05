@@ -1,0 +1,31 @@
+FAQ
+FAQ
+الأسئلة الشائعة
+
+Questions
+Questions
+الأسئلة
+
+Asked often,
+Souvent demandé,
+أسئلة متكررة،
+
+answered simply.
+simplement répondu.
+وأجوبة بسيطة.
+
+Short answers about what I build, where I am based, how projects are shown here and how to reach me.
+Réponses courtes : ce que je crée, où je suis, comment les projets sont présentés et comment me joindre.
+أجوبة قصيرة عمّا أبنيه، ومكان إقامتي، وطريقة عرض المشاريع هنا، وكيفية التواصل معي.
+
+How are client projects shown here?
+Comment les projets clients sont-ils présentés ici ?
+كيف تُعرض مشاريع العملاء هنا؟
+
+Once a project is finished, its owner chooses how it appears in this portfolio. It can be published as it is, with its name and live link. Or, to keep the client’s privacy, it can appear as a replica: the idea, the features and the case study are shown under a different brand created for that purpose, with no details about the client. So a project you see here may be a replica rather than the client’s own site.
+Une fois le projet terminé, son propriétaire choisit la façon dont il apparaît dans ce portfolio. Il peut être publié tel quel, avec son nom et son lien en ligne. Ou, pour préserver la confidentialité du client, il peut apparaître sous forme de réplique : l’idée, les fonctionnalités et l’étude de cas sont présentées sous une autre marque créée à cet effet, sans aucun détail sur le client. Un projet visible ici peut donc être une réplique plutôt que le site même du client.
+بعد إنجاز المشروع، يختار صاحبه طريقة ظهوره في معرض الأعمال. يمكن نشره كما هو، باسمه ورابطه المباشر. أو، حفاظًا على خصوصية العميل، يمكن عرضه كنسخة مماثلة: تُقدَّم الفكرة والمزايا ودراسة الحالة تحت علامة مختلفة أُنشئت لهذا الغرض، دون أي تفاصيل عن العميل. لذلك قد يكون مشروع تراه هنا نسخة مماثلة وليس موقع العميل نفسه.
+
+Quotes.tsx::Visit
+Voir
+زيارة

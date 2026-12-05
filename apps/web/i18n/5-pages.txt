@@ -1,6 +1,6 @@
 Meet Mohamed Taoufik Marsou, a software engineer who loves building beautiful things that do a real job.
 Découvrez Mohamed Taoufik Marsou, ingénieur logiciel qui aime créer de belles choses vraiment utiles.
-تعرّف على محمد توفيق مرسو، مهندس برمجيات يحب بناء أشياء جميلة تؤدي عملًا حقيقيًا.
+تعرّف على محمد توفيق مرصو، مهندس برمجيات يحب بناء أشياء جميلة تؤدي عملًا حقيقيًا.
 
 I write code that makes
 J’écris du code qui rend
@@ -218,9 +218,9 @@ The contact form is delivered by an outside service, and WhatsApp is an outside 
 Le formulaire est acheminé par un service externe, et WhatsApp est une application externe, avec leurs propres pages.
 تُوصَّل رسائل النموذج عبر خدمة خارجية، وWhatsApp تطبيق خارجي، ولكل منهما صفحاته.
 
-The site is available in English, French and Arabic.
-Le site existe en anglais, en français et en arabe.
-الموقع متاح بالإنجليزية والفرنسية والعربية.
+The site is available in English, French, Arabic and Spanish.
+Le site existe en anglais, en français, en arabe et en espagnol.
+الموقع متاح بالإنجليزية والفرنسية والعربية والإسبانية.
 
 It is checked with automated tools in the Chrome and Safari engines. It has not yet been tested with every screen reader and device.
 Il est vérifié avec des outils automatiques sur les moteurs Chrome et Safari. Il n’a pas encore été testé avec tous les lecteurs d’écran et appareils.
@@ -270,9 +270,9 @@ Volume 1
 Volume 1
 المجلد 1
 
-Notes from the night side
-Notes depuis la face nocturne
-ملاحظات من جانب الليل
+Notes on design and code
+Notes sur le design et le code
+مقالات عن التصميم والبرمجة
 
 The
 Le
