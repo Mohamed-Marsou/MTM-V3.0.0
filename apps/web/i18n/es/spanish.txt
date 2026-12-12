@@ -3378,3 +3378,18 @@ Cuando un proyecto está terminado, su propietario elige cómo aparece en este p
 
 Quotes.tsx::Visit
 Visitar
+
+Coming soon
+Próximamente
+
+The first post is on its way. Until then, the rest of the site is right here.
+La primera entrada está en camino. Mientras tanto, el resto del sitio está aquí.
+
+The first post
+La primera entrada
+
+is on its way.
+está en camino.
+
+Until then, the rest of the site is right here.
+Mientras tanto, el resto del sitio está aquí.

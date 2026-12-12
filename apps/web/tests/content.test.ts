@@ -8,7 +8,8 @@ describe("content", () => {
   it("parses every project, post, case study and service", async () => {
     const [projects, posts, studies, services] = await Promise.all([getProjects(), getPosts(), getCaseStudies(), getServices()]);
     expect(projects.length).toBeGreaterThan(0);
-    expect(posts.length).toBeGreaterThan(0);
+    // The blog may be empty while the final posts are written, so no count is checked.
+    expect(Array.isArray(posts)).toBe(true);
     expect(studies.length).toBeGreaterThan(0);
     expect(services.services.length).toBeGreaterThan(0);
   });
@@ -104,7 +105,9 @@ describe("content sources", () => {
     expect(await repository.getFaq()).toEqual(await getFaq());
     expect(await repository.getQuotes()).toEqual(await getQuotes());
     expect(await repository.getCv()).toEqual(await getCv());
-    expect(await repository.getPost("designing-for-dark-mode")).toMatchObject({ topic: "interface" });
+    // Only when the blog has posts: the first one is found by its address.
+    const [first] = await getPosts();
+    if (first) expect(await repository.getPost(first.slug)).toMatchObject({ slug: first.slug });
     expect(await repository.getPost("nothing")).toBeNull();
   });
 

@@ -18,13 +18,30 @@ import "@/styles/pages/article.scss";
 
 export const dynamicParams = false;
 
+/**
+ * A static site must build at least one page for this route. While the blog has no posts,
+ * that one page says the first post is coming. It is hidden from search engines and left out
+ * of the sitemap, and it disappears by itself as soon as there is a real post.
+ */
+const WAITING = "coming-soon";
+
 export async function generateStaticParams() {
-  return (await getPosts()).map((post) => ({ slug: post.slug }));
+  const posts = await getPosts();
+  return posts.length > 0 ? posts.map((post) => ({ slug: post.slug })) : [{ slug: WAITING }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
+  if (!post && slug === WAITING && (await getPosts()).length === 0) {
+    return pageMetadata({
+      title: "Coming soon",
+      description: "The first post is on its way. Until then, the rest of the site is right here.",
+      path: postHref(slug),
+      image: "blog",
+      hidden: true,
+    });
+  }
   if (!post) return {};
   return pageMetadata({
     title: post.title,
@@ -41,6 +58,27 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const posts = await getPosts();
   const post = posts.find((item) => item.slug === slug);
+  if (!post && posts.length === 0 && slug === WAITING) {
+    return (
+      <main id="main">
+        <section className="pageHero wrap">
+          <Stars count={30} />
+          <div className="intro">
+            <p className="kicker fade f1">Blog</p>
+            <h1 className="disp pageTitle fade">
+              The first post <em>is on its way.</em>
+            </h1>
+            <p className="lead fade f2">Until then, the rest of the site is right here.</p>
+            <div className="actions fade f3">
+              <Link className="btn" href={pages.blog.href}>
+                The blog
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
   if (!post) notFound();
   const { earlier, later } = neighbours(posts, slug);
   const title = splitTitle(post.title);

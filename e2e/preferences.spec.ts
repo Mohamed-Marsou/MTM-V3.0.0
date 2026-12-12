@@ -144,6 +144,8 @@ test("fields show a solid ring when focused", async ({ page }, info) => {
   ]) {
     await open(page, path);
     const target = page.locator(field).first();
+    // The blog's search box only exists when the blog has posts.
+    if (field === ".search" && (await target.count()) === 0) continue;
     if (field === ".search") await page.getByRole("searchbox").focus();
     else await target.focus();
     await expect(target).toHaveCSS("outline-style", "solid");
@@ -246,7 +248,7 @@ test.describe("high contrast", () => {
 test("paper gets the words without the furniture", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-chrome", "once is enough");
   await page.emulateMedia({ media: "print" });
-  for (const path of ["/", "/cv/", "/blog/designing-for-dark-mode/"]) {
+  for (const path of ["/", "/cv/"]) {
     await open(page, path);
     await expect(page.locator(".navbar")).toBeHidden();
     await expect(page.locator("footer.footer")).toBeHidden();

@@ -1,4 +1,4 @@
-import { expect, isCompact, open, test } from "./fixtures";
+import { expect, isCompact, open, postExists, test } from "./fixtures";
 
 test("capability tabs on the home page show their scene", async ({ page }) => {
   await open(page, "/");
@@ -166,6 +166,7 @@ test("the FAQ answers the 72 hours and the payment plan, by subject", async ({ p
 });
 
 test("the blog filters by month, topic and words", async ({ page }) => {
+  test.skip(!(await postExists(page, "designing-for-dark-mode")), "written for the sample posts");
   await open(page, "/blog/");
   const posts = page.locator(".alGrid > li");
   await expect(posts).toHaveCount(10);
@@ -184,6 +185,7 @@ test("the blog filters by month, topic and words", async ({ page }) => {
 });
 
 test("the night sky shows every post on wide screens only", async ({ page }) => {
+  test.skip(!(await postExists(page, "designing-for-dark-mode")), "written for the sample posts");
   await open(page, "/blog/");
   if (isCompact(page)) {
     await expect(page.getByRole("button", { name: "Night sky" })).toBeHidden();
@@ -198,6 +200,7 @@ test("the night sky shows every post on wide screens only", async ({ page }) => 
 });
 
 test("an article checks contrast, ticks its list and follows the reader", async ({ page }) => {
+  test.skip(!(await postExists(page, "designing-for-dark-mode")), "written for the sample posts");
   await open(page, "/blog/designing-for-dark-mode/");
   const moon = page.locator(".arMoon");
   await expect(moon).toHaveClass(/away/);
@@ -223,6 +226,7 @@ test("an article checks contrast, ticks its list and follows the reader", async 
 });
 
 test("an unfinished post says so and points to a finished one", async ({ page }) => {
+  test.skip(!(await postExists(page, "workmanship-like-a-pro")), "written for the sample posts");
   await open(page, "/blog/workmanship-like-a-pro/");
   await expect(page.locator(".arSoon")).toContainText("Still being written.");
   await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);

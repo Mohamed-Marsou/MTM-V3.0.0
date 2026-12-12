@@ -28,6 +28,8 @@ export default function PostPages({ posts }: { posts: PostCard[] }) {
   const [turned, setTurned] = useState(false);
   const section = useRef<HTMLElement>(null);
   const { items, current, pages } = pageOf(posts, page);
+  // No posts yet: no shelf either.
+  if (posts.length === 0) return null;
 
   const turnTo = (next: number) => {
     if (next < 1 || next > pages || next === current) return;

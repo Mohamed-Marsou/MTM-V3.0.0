@@ -12,8 +12,6 @@ export const PAGES = [
   "/work/habit-tracker/",
   "/services/",
   "/blog/",
-  "/blog/designing-for-dark-mode/",
-  "/blog/workmanship-like-a-pro/",
   "/contact/",
   "/cv/",
   "/privacy/",
@@ -30,6 +28,11 @@ export async function ready(page: Page) {
     const button = document.querySelector(".themeBtn");
     return !document.documentElement.hasAttribute("data-loading") && !!button && Object.keys(button).some((key) => key.startsWith("__react"));
   });
+}
+
+/** True when the blog has this post. The blog may be empty while the final posts are written. */
+export async function postExists(page: Page, slug: string) {
+  return (await page.request.get(`/blog/${slug}/`)).ok();
 }
 
 export async function open(page: Page, path: string) {

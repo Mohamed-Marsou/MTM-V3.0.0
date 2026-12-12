@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { languages, navLinks, pages, site } from "@/config/site";
 import { filterPosts, gridSpans, isPublished, monthsOf, neighbours, splitTitle, toCard, pageOf } from "@/lib/blog";
+import type { Post } from "@mtm/shared";
 import { getPosts } from "@/lib/content/repository";
 import { escapeXml, rssFeed } from "@/lib/feed";
 import { formatDate, joinWords, moonPhase, shortDate } from "@/lib/format";
@@ -68,24 +69,50 @@ describe("languages", () => {
 
 describe("the blog", () => {
   const all = { topic: "all", month: "all", query: "" } as const;
+  // Tests use their own posts, so they hold whether the blog has none, one or many.
+  const post = (slug: string, title: string, topic: Post["topic"], date: string, body?: Post["body"]): Post => ({
+    slug,
+    title,
+    category: "Workflow",
+    topic,
+    date,
+    minutes: 6,
+    excerpt: `About ${title}`,
+    sample: false,
+    body,
+  });
+  const quote = [{ type: "quote", text: "a", accent: "b" }] as Post["body"];
+  const posts = [
+    post("designing-for-dark-mode", "Designing for Dark Mode", "interface", "2026-04-12", quote),
+    post("kind-feedback", "Getting Kind Feedback", "people", "2026-04-02", quote),
+    post("calm-process", "A Calm Process", "process", "2026-02-20", quote),
+  ];
 
-  it("filters by topic, month and words", async () => {
-    const posts = (await getPosts()).map(toCard);
-    expect(filterPosts(posts, all)).toHaveLength(posts.length);
-    expect(filterPosts(posts, { ...all, topic: "people" }).every((post) => post.topic === "people")).toBe(true);
-    expect(filterPosts(posts, { ...all, month: "2026-04" }).map((post) => post.date.slice(0, 7))).toEqual(["2026-04", "2026-04"]);
-    expect(filterPosts(posts, { ...all, query: "  DARK mode " }).map((post) => post.slug)).toContain("designing-for-dark-mode");
-    expect(filterPosts(posts, { ...all, query: "zzzz" })).toEqual([]);
+  it("filters by topic, month and words", () => {
+    const cards = posts.map(toCard);
+    expect(filterPosts(cards, all)).toHaveLength(cards.length);
+    expect(filterPosts(cards, { ...all, topic: "people" }).every((item) => item.topic === "people")).toBe(true);
+    expect(filterPosts(cards, { ...all, month: "2026-04" }).map((item) => item.date.slice(0, 7))).toEqual(["2026-04", "2026-04"]);
+    expect(filterPosts(cards, { ...all, query: "  DARK mode " }).map((item) => item.slug)).toEqual(["designing-for-dark-mode"]);
+    expect(filterPosts(cards, { ...all, query: "zzzz" })).toEqual([]);
+    expect(filterPosts([], all)).toEqual([]);
   });
 
-  it("leaves the full text out of the list", async () => {
-    expect((await getPosts()).map(toCard).every((post) => !("body" in post))).toBe(true);
+  it("leaves the full text out of the list", () => {
+    expect(posts.map(toCard).every((item) => !("body" in item))).toBe(true);
   });
 
-  it("counts months, oldest first", async () => {
-    const months = monthsOf((await getPosts()).map(toCard));
-    expect(months.map((month) => month.label)).toEqual(["Jan", "Feb", "Mar", "Apr", "May", "Jun"]);
-    expect(months.reduce((sum, month) => sum + month.count, 0)).toBe(10);
+  it("counts months, oldest first", () => {
+    const months = monthsOf(posts.map(toCard));
+    expect(months.map((month) => month.label)).toEqual(["Feb", "Apr"]);
+    expect(months.map((month) => month.count)).toEqual([1, 2]);
+    expect(monthsOf([])).toEqual([]);
+  });
+
+  it("reads the posts of the site, however many there are", async () => {
+    const real = (await getPosts()).map(toCard);
+    expect(real.every((item) => !("body" in item))).toBe(true);
+    expect(filterPosts(real, all)).toHaveLength(real.length);
   });
 
   it("always fills the last row of the grid", () => {
@@ -117,11 +144,11 @@ describe("the blog", () => {
     expect(splitTitle("Calm by Design")).toEqual({ start: "Calm by", end: "Design" });
   });
 
-  it("publishes only finished posts that are not samples", async () => {
-    const [post] = await getPosts();
-    expect(isPublished({ ...post, sample: false, body: [{ type: "quote", text: "a", accent: "b" }] })).toBe(true);
-    expect(isPublished({ ...post, sample: false, body: undefined })).toBe(false);
-    expect(isPublished({ ...post, sample: true, body: [{ type: "quote", text: "a", accent: "b" }] })).toBe(false);
+  it("publishes only finished posts that are not samples", () => {
+    const [finished] = posts;
+    expect(isPublished({ ...finished, sample: false, body: quote })).toBe(true);
+    expect(isPublished({ ...finished, sample: false, body: undefined })).toBe(false);
+    expect(isPublished({ ...finished, sample: true, body: quote })).toBe(false);
   });
 
   it("keeps every star inside the sky, newest on the right", () => {

@@ -36,7 +36,6 @@ const PAGES = [
   "/work/deverda/",
   "/services/",
   "/blog/",
-  "/blog/workmanship-like-a-pro/",
   "/contact/",
   "/privacy/",
   "/thank-you/",

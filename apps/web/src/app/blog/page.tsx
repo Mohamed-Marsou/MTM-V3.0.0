@@ -36,7 +36,7 @@ export default async function BlogPage() {
         <p className="alRule fade f1">
           <span>Volume 1</span>
           <span>Notes on design and code</span>
-          <span>{years.length > 1 ? `${years[0]} – ${years[years.length - 1]}` : years[0]}</span>
+          {years.length > 0 && <span>{years.length > 1 ? `${years[0]} – ${years[years.length - 1]}` : years[0]}</span>}
         </p>
         <h1 className="disp fade">
           The <em>Blog.</em>

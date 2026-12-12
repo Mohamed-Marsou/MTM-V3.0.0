@@ -9,3 +9,23 @@ Logo ${0}
 Safe sign-in
 Connexion sûre
 دخول آمن
+
+Coming soon
+Bientôt
+قريبًا
+
+The first post is on its way. Until then, the rest of the site is right here.
+Le premier article arrive. En attendant, le reste du site est juste ici.
+المقال الأول في الطريق. وإلى أن يصل، بقية الموقع هنا بين يديك.
+
+The first post
+Le premier article
+المقال الأول
+
+is on its way.
+arrive bientôt.
+في الطريق.
+
+Until then, the rest of the site is right here.
+En attendant, le reste du site est juste ici.
+وإلى أن يصل، بقية الموقع هنا.
