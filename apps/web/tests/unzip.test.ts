@@ -1,5 +1,6 @@
 /** The geometry and the link rules of the way to the contact page. */
 import { describe, expect, it } from "vitest";
+import { turnAround } from "../scripts/i18n/rtl.mts";
 import { approachFrame, contactTarget, crossingPath, heightAt, waitingSpot, zipFrame, type Point } from "@/lib/unzip";
 
 const WIDTH = 400;
@@ -113,5 +114,15 @@ describe("which clicks travel by letter", () => {
 
   it("does nothing on the contact page itself", () => {
     expect(go(click("/contact/"), { ...here, pathname: "/contact/" })).toBeNull();
+  });
+});
+
+describe("the Arabic styles", () => {
+  it("leave the letter alone: a script places it from the left edge", () => {
+    const css = turnAround(".unzipLetter{position:absolute;left:0;top:0}.unzipBody{left:calc(var(--letter) / -2)}.card{margin-left:4px}");
+    expect(css).toContain(".unzipLetter{position:absolute;left:0;top:0}");
+    expect(css).toContain(".unzipBody{left:calc(var(--letter) / -2)}");
+    // Everything else is still turned around.
+    expect(css).toContain(".card{margin-right:4px}");
   });
 });
