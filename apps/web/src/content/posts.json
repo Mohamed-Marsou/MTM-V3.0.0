@@ -936,5 +936,247 @@
       }
     ],
     "minutes": 6
+  },
+  {
+    "slug": "accessibility-testing-the-way-people-use-a-site",
+    "title": "Accessible by default: testing the way people use a site",
+    "category": "Accessibility",
+    "topic": "process",
+    "date": "2026-12-12",
+    "excerpt": "How to test a website the way real people use it: keyboard, zoom, contrast, screen reader, touch targets and automated checks, and what each one misses.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Most accessibility testing is a handful of checks you can do in ten minutes with no special tools: use only the keyboard, zoom the page, look at contrast, listen to the page with a screen reader, and check the size of the buttons. Then run an automated scan to catch the repetitive mistakes. The W3C is clear that [tools cannot do it all](https://www.w3.org/WAI/test-evaluate/tools/): some checks cannot be automated and need a person."
+          },
+          {
+            "type": "paragraph",
+            "text": "So you need both, and the order matters. Do the human checks first, because they tell you whether the page works. The scan tells you whether you forgot something obvious."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "start",
+        "title": "Start with the checks anyone can do",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The W3C's [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) page is a good first review. It starts with simple things: the page title, text alternatives for images, contrast, resizing text, and keyboard access with a visible focus. None of it needs a specialist."
+          },
+          {
+            "type": "paragraph",
+            "text": "I follow the same spirit. Before running anything automated, use the page the way a person with a keyboard, a small screen or a screen reader would. The rest of this post is that routine, in the order I recommend."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "keyboard",
+        "title": "1. Use only the keyboard",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "WCAG asks that all functionality is [operable through a keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), and that the keyboard focus indicator is [visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html). The check is easy to describe and surprisingly revealing: put the mouse aside and use the page with Tab, Shift and Tab, Enter, Space, Escape and the arrow keys."
+          },
+          {
+            "type": "checklist",
+            "title": "What to look for with the keyboard",
+            "items": [
+              "Can I reach every link, button and field?",
+              "Can I always see where the focus is?",
+              "Does the order of the focus make sense?",
+              "Can I open and close menus and dialogs, and get out of them?",
+              "Is there a way to skip the menu and reach the content?"
+            ],
+            "done": "Keyboard checked"
+          },
+          {
+            "type": "paragraph",
+            "text": "My own site's accessibility statement says links, buttons and fields can be reached with the keyboard and show a solid outline, and that a skip link comes first on every page. Those claims are only worth something if they are tested the way I just described, because a statement that nobody tests is only a promise."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "zoom",
+        "title": "2. Zoom the page, and shrink the screen",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Two criteria cover this. [Resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) asks that text can be enlarged up to 200 percent without loss of content or functionality. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) asks that content works without scrolling in two directions at a width of 320 CSS pixels, which the W3C notes is equivalent to a 1280 pixel wide window at 400% zoom."
+          },
+          {
+            "type": "paragraph",
+            "text": "In practice: zoom the browser to 200%, then 400%, and make the window narrow. Does text get cut off? Do buttons overlap? Does a menu become unusable? These are the problems that make a page impossible to read for someone who needs large text."
+          },
+          {
+            "type": "paragraph",
+            "text": "[Halfway](/work/halfway/), a café ordering site, is the kind of project where this matters: guests order from their phone, in English, French or Arabic, so a narrow screen is the normal case, not the edge case."
+          },
+          {
+            "type": "paragraph",
+            "text": "My portfolio's browser tests run on a phone 320 pixels wide and with the browser's text size doubled, so these checks run on every change, not only when I remember."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "contrast",
+        "title": "3. Look at contrast",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Contrast is measurable, which makes it the easiest check to make objective. WCAG asks for a ratio of at least 4.5 to 1 for normal text and 3 to 1 for large text ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html))."
+          },
+          {
+            "type": "paragraph",
+            "text": "Check text against the background it actually sits on, including text over photos, grey captions and the text on buttons. Check each theme separately: a colour that passes in the dark theme can fail in the light one. I go through the numbers in [my post on interfaces and AI assistants](/blog/beautiful-interfaces-with-an-ai-assistant/), including the orange that needed a different value in each theme."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "reader",
+        "title": "4. Listen to the page with a screen reader",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "This is the check people skip, because it feels unfamiliar. You do not need to become an expert to learn a lot from it. [NVDA](https://www.nvaccess.org/) is a free screen reader for Windows, and phones and computers usually include their own."
+          },
+          {
+            "type": "paragraph",
+            "text": "Close your eyes, or turn the screen off, and listen. Does the page have a sensible title? Are the headings in an order that makes the page understandable? Do the links say where they go, or do you hear \"click here\" five times? Does each button and form field have a name? Does an image have a description that means something?"
+          },
+          {
+            "type": "paragraph",
+            "text": "A word of caution about limits. A test by a sighted developer is not the same as the experience of someone who relies on a screen reader. My site's accessibility statement says it has not yet been tested with every screen reader and device, and I would rather say that than imply more."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "touch",
+        "title": "5. Check the size of touch targets",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "WCAG 2.2 added a minimum size for targets: at least 24 by 24 CSS pixels for pointer inputs, with exceptions, such as when undersized targets have enough space around them ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html))."
+          },
+          {
+            "type": "paragraph",
+            "text": "On a phone, a small link in a crowded list is a real problem for people with limited dexterity and for anyone walking or holding the phone with one hand. Tap everything on a real phone. My own tests also check tap target and input sizes, so a button that shrinks by accident fails the check."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Automation finds the obvious.",
+        "accent": "People find the rest."
+      },
+      {
+        "type": "section",
+        "id": "auto",
+        "title": "6. Run automated checks, and know their limits",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Automated checks are fast and they never get tired. They find missing alt attributes, low contrast, missing form labels and invalid structure in seconds, on every page. My portfolio's browser tests run an automated accessibility engine in both themes, and a test fails on any console or script error."
+          },
+          {
+            "type": "paragraph",
+            "text": "But they cannot judge meaning. A tool can see that an image has alt text, and cannot tell you the text is useless. It can see that a heading exists, and cannot tell whether the order helps. It cannot decide whether the focus order feels natural. That is why the W3C says some checks cannot be automated."
+          },
+          {
+            "type": "paragraph",
+            "text": "The way I use them: automation as a safety net that runs every time, and the human checks above as the real test."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "routine",
+        "title": "A routine you can repeat",
+        "blocks": [
+          {
+            "type": "checklist",
+            "title": "The ten-minute accessibility check",
+            "items": [
+              "Use the page with the keyboard only",
+              "Zoom to 200% and 400%, and narrow the window",
+              "Check text contrast in every theme",
+              "Listen to the page with a screen reader",
+              "Tap everything on a real phone",
+              "Run the automated scan and fix what it finds"
+            ],
+            "done": "Routine done"
+          },
+          {
+            "type": "paragraph",
+            "text": "Do it for the pages that matter most first: the home page, the main way to buy or book, and the contact form. A short check on the key path teaches you more than a long audit of everything at once."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "limits",
+        "title": "What this does not replace",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "None of this replaces an audit by specialists or testing with disabled people. My own site's statement says it targets WCAG 2.2 level AA, that this is my own assessment, and that it has not been audited by an outside organisation. You can read that on my [accessibility page](/accessibility/). I think that kind of plain statement of limits is part of accessibility too."
+          },
+          {
+            "type": "paragraph",
+            "text": "Treat these checks as the floor, not the ceiling. They catch the problems that stop people at the door, and they make a later audit cheaper and faster."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Where do I start if I have no time?** With the keyboard. Ten minutes of Tab will show you more than most reports."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Is an automated tool enough?** No. The W3C says some checks cannot be automated. Use a tool as a safety net and a person for the rest."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Do I need to buy a screen reader?** Not to start. NVDA is free on Windows, and many phones and computers have one built in."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Which standard should I aim for?** WCAG 2.2 level AA is the usual target, and it is the one my site aims for."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026, all from W3C pages and NV Access: [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/), and the WCAG 2.2 Understanding pages for [keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) and [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). NVDA is described as free on the [NV Access site](https://www.nvaccess.org/)."
+          },
+          {
+            "type": "paragraph",
+            "text": "This post is a practical guide, not a legal or audit document. If you want to compare notes on testing a site, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 6
   }
 ]
