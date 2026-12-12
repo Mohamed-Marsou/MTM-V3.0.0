@@ -7,7 +7,7 @@ import { getPosts } from "@/lib/content/repository";
 import { escapeXml, rssFeed } from "@/lib/feed";
 import { formatDate, joinWords, moonPhase, shortDate } from "@/lib/format";
 import { highlightCss } from "@/lib/highlight";
-import { samePath } from "@/lib/paths";
+import { samePath, withoutBase } from "@/lib/paths";
 import { skyPoints } from "@/lib/sky";
 import { makeStars } from "@/lib/stars";
 import { planetPlace } from "@/lib/work";
@@ -45,6 +45,11 @@ describe("pages", () => {
   it("matches paths with or without a trailing slash", () => {
     expect(samePath("/about", "/about/")).toBe(true);
     expect(samePath("/", "/")).toBe(true);
+    expect(withoutBase("/fr/contact/", "/fr")).toBe("/contact/");
+    expect(withoutBase("/fr", "/fr")).toBe("/");
+    expect(withoutBase("/fr/contact/?needs=seo#top", "/fr")).toBe("/contact/?needs=seo#top");
+    expect(withoutBase("/french/", "/fr")).toBe("/french/");
+    expect(withoutBase("/contact/", "")).toBe("/contact/");
     expect(samePath("/about/", "/work/")).toBe(false);
   });
 });

@@ -103,6 +103,14 @@ describe("which clicks travel by letter", () => {
     expect(go(value)).toBeNull();
   });
 
+  it("works on the French, Arabic and Spanish sites, where the address starts with the language", () => {
+    const french = { ...here, pathname: "/fr/work/" };
+    expect(contactTarget(click("/fr/contact/?needs=seo"), french, "/fr/contact/")).toBe("/fr/contact/?needs=seo");
+    // The English link does not count on the French site, and the French one not on the contact page.
+    expect(contactTarget(click("/contact/"), french, "/fr/contact/")).toBeNull();
+    expect(contactTarget(click("/fr/contact/"), { ...here, pathname: "/fr/contact/" }, "/fr/contact/")).toBeNull();
+  });
+
   it("does nothing on the contact page itself", () => {
     expect(go(click("/contact/"), { ...here, pathname: "/contact/" })).toBeNull();
   });

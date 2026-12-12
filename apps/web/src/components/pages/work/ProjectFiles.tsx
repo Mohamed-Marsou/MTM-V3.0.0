@@ -21,7 +21,7 @@ export default function ProjectFiles({ projects, studies }: { projects: Project[
         {projects.map((project) => {
           const study = studies.find((item) => item.slug === project.slug);
           if (!study) return null;
-          const picture = study.cover ?? study.screens.items.find((screen) => screen.label === "Home")?.image;
+          const picture = study.cover ?? study.screens.items.find((screen) => /home/i.test(screen.image.src))?.image; // by file name: the label changes with the language
           return (
             <li key={project.slug} className={`wkFile reveal file-${study.skin}`}>
               <div className="wkFileArt" aria-hidden="true">

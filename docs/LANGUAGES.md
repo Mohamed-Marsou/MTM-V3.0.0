@@ -21,6 +21,12 @@ Spanish is in `apps/web/i18n/es/`, in pairs: English, Spanish.
 A line with no translation shows in English; the build does not stop.
 `npm run dev` shows English only.
 
+## Rules for code
+
+- On `/fr/`, `/ar/` and `/es/` the address starts with the language and the text of the data is translated.
+  So code must not compare an address with `"/contact/"` alone (use `BASE` and `withoutBase`), and must not
+  compare data text with an English word (use a flag or the file name, like `coming` on a project).
+
 ## Arabic voice
 
 Standard Arabic with a rare Moroccan touch, never overused. These are the only ones:

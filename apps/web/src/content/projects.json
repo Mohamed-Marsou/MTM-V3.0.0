@@ -134,6 +134,7 @@
       "builtWith": "Mobile app",
       "status": "Planning"
     },
-    "badge": "Incoming"
+    "badge": "Incoming",
+    "coming": true
   }
 ]

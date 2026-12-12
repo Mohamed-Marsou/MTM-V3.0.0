@@ -43,6 +43,8 @@ export const projectSchema = z.object({
   kinds: z.array(z.enum(["website", "booking", "shop", "app"])).min(1),
   /** A short tag on the work page's planet, such as "Latest" or "Incoming". */
   badge: z.string().min(1).max(14).optional(),
+  /** Styles the badge as "coming soon". A flag, because the badge text changes with the language. */
+  coming: z.boolean().optional(),
   /** One row of the work page's list. */
   ledger: z.object({ what: text, builtWith: text, status: text }),
 });

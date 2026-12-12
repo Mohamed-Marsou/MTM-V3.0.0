@@ -4,7 +4,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Logo from "@/components/ui/Logo";
+import { BASE } from "@/config/i18n";
 import { pages } from "@/config/site";
+import { withoutBase } from "@/lib/paths";
 import { animate } from "@/lib/flight";
 import { motionOff } from "@/lib/motion";
 import { approachFrame, ARRIVE_MS, contactTarget, crossingPath, UNZIP_MS, waitingSpot, zipFrame, type Point, type ZipFrame } from "@/lib/unzip";
@@ -128,8 +130,10 @@ export default function ContactTransition() {
   useEffect(() => {
     // Caught on the way down, before the link starts its own navigation.
     const onClick = (event: MouseEvent) => {
-      const target = contactTarget(event, window.location, pages.contact.href);
-      if (!target || motionOff()) return;
+      // The link in the page is "/fr/contact/" on the French site; the router wants "/contact/".
+      const found = contactTarget(event, window.location, `${BASE}${pages.contact.href}`);
+      if (!found || motionOff()) return;
+      const target = withoutBase(found, BASE);
       event.preventDefault();
       router.prefetch(target);
       setHref((current) => current ?? target);

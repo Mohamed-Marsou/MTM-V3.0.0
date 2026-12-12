@@ -113,7 +113,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                 >
                   <span className="disc" aria-hidden="true" />
                   <span className="pName">{project.shortTitle}</span>
-                  {project.badge && <span className={`pBadge ${project.badge === "Incoming" ? "coming" : ""}`}>{project.badge}</span>}
+                  {project.badge && <span className={`pBadge ${project.coming ? "coming" : ""}`}>{project.badge}</span>}
                 </Link>
               );
             })}
@@ -161,7 +161,7 @@ export default function WorkExplorer({ projects, studies }: WorkExplorerProps) {
                   <span className="lName">
                     <span className={`mini ${PLANET_COLOR[project.cover]}`} aria-hidden="true" />
                     <b className="disp">{project.title}</b>
-                    {project.badge && <span className={`pBadge ${project.badge === "Incoming" ? "coming" : ""}`}>{project.badge}</span>}
+                    {project.badge && <span className={`pBadge ${project.coming ? "coming" : ""}`}>{project.badge}</span>}
                   </span>
                   <span>{project.ledger.what}</span>
                   <span>{project.ledger.builtWith}</span>

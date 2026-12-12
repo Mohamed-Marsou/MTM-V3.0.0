@@ -2,7 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { samePath } from "@/lib/paths";
+import { BASE } from "@/config/i18n";
+import { samePath, withoutBase } from "@/lib/paths";
 
 /**
  * A page opened from a link starts at the top, even if the last one was scrolled
@@ -17,7 +18,8 @@ export default function StartAtTop() {
   useEffect(() => {
     // Jumps within a page also fire this, so only a change of page counts.
     const onPop = () => {
-      if (!samePath(window.location.pathname, shown.current)) fromHistory.current = true;
+      // The browser address has the language in front (/fr/...); usePathname() does not.
+      if (!samePath(withoutBase(window.location.pathname, BASE), shown.current)) fromHistory.current = true;
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
