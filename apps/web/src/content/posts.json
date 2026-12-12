@@ -243,5 +243,234 @@
       }
     ],
     "minutes": 7
+  },
+  {
+    "slug": "claude-code-setup-memory-skills-hooks-mcp",
+    "title": "My Claude Code setup: memory file, skills, hooks and MCP, and when to use each",
+    "category": "Process",
+    "topic": "process",
+    "date": "2026-12-12",
+    "excerpt": "Which Claude Code feature for which job: a memory file, skills, hooks, subagents or MCP. A decision guide from the official docs and my own setup.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Claude Code has five ways to shape how it works with you, and they are easy to mix up. Use the memory file for facts and habits. Use a skill for a procedure you repeat. Use a hook for a rule that must never be skipped. Use a subagent for noisy work you only need a summary of. Use MCP to reach data that lives in another tool."
+          },
+          {
+            "type": "paragraph",
+            "text": "Everything below is the reasoning behind that list. I take the behaviour from the official documentation, and I say what I actually have set up and what I do not. My setup is small, and I would rather show that than pretend."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "memory",
+        "title": "Memory file: facts and habits, not guarantees",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The memory file is CLAUDE.md, a markdown file that Claude Code reads at the start of a session. There is one for you across all projects, in ~/.claude/CLAUDE.md, and one for each project that you can share with your team, in ./CLAUDE.md or ./.claude/CLAUDE.md."
+          },
+          {
+            "type": "paragraph",
+            "text": "The [documentation](https://code.claude.com/docs/en/memory) is direct about what it is: Claude treats CLAUDE.md files as context, not enforced configuration. The file is delivered as a user message after the system prompt, and there is no guarantee of strict compliance, especially for vague or conflicting instructions. So a memory file is advice. Good advice, read every session, but advice."
+          },
+          {
+            "type": "paragraph",
+            "text": "What makes advice work is being specific. The docs give the contrast: \"Run npm test before committing\" works better than \"Test your changes\". They also suggest keeping each file under about 200 lines, because longer files cost context and reduce how well Claude follows them."
+          },
+          {
+            "type": "paragraph",
+            "text": "My own user-level file is short and holds one thing, the rules for images on every project. Here is an excerpt:"
+          },
+          {
+            "type": "code",
+            "filename": "~/.claude/CLAUDE.md (excerpt)",
+            "code": "Images: always free, high quality, WebP\n- Use only free-licence, high-quality photos.\n- Convert every image that ships to WebP.\n- Keep a credits file per project: photographer, link, licence.\n- Write real alt text, set width and height."
+          },
+          {
+            "type": "paragraph",
+            "text": "That rule applies to every project, including the photos on [Halfway](/work/halfway/). It belongs in a memory file because it is a habit, not a procedure, and it is true everywhere."
+          },
+          {
+            "type": "paragraph",
+            "text": "Claude Code can also keep its own notes. This is called auto memory, and its index file, MEMORY.md, loads at the start of each session, up to the first 200 lines or 25KB. Mine holds about two dozen small notes: where each project stands, and the corrections I gave when something went wrong. I treat it as a notebook, not as rules, and I check what a note says before I trust it, because notes go stale."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "A memory file is advice.",
+        "accent": "A hook is a wall."
+      },
+      {
+        "type": "section",
+        "id": "skills",
+        "title": "Skills: a procedure you keep repeating",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A [skill](https://code.claude.com/docs/en/skills) is a folder with a SKILL.md file that teaches Claude a task. Claude uses a skill when it is relevant, or you can call it yourself with /skill-name. The documentation gives a simple test for when to write one: when you keep pasting the same instructions, checklist or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact."
+          },
+          {
+            "type": "paragraph",
+            "text": "That is the line I use between the two. \"Never publish a photo without its credit\" is a fact, so it goes in the memory file. \"Run the type check, then the lint, then the tests, then the build, then read the report\" is a procedure, so it is a skill."
+          },
+          {
+            "type": "paragraph",
+            "text": "A good first skill is a release checklist, and it is the first one I would write myself. It saves you from typing the same list before every release, and it gives Claude the same steps in the same order each time."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "hooks",
+        "title": "Hooks: rules that must always run",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A [hook](https://code.claude.com/docs/en/hooks-guide) is a shell command that Claude Code runs at a fixed point in its work, for example just before a file is edited. The documentation describes the point of it: hooks give deterministic control, so certain actions always happen rather than relying on the model to choose to run them."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is the difference that matters. If I write \"never edit the lock file\" in the memory file, Claude will usually follow it. If I need it to be true every time, the docs say to use a PreToolUse hook, which blocks an action regardless of what Claude decides."
+          },
+          {
+            "type": "paragraph",
+            "text": "To be honest about my own setup: my user settings file has no hooks yet. The first one I would add is the one the documentation walks through. It blocks edits to files like .env and package-lock.json. It is a PreToolUse hook on Edit and Write that calls a small script, and the script exits with code 2 when the file path matches a protected pattern. The settings look like this:"
+          },
+          {
+            "type": "code",
+            "filename": ".claude/settings.json",
+            "code": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/protect-files.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "A hook runs code on your computer, so read it before you add it, the way you would read any script you install. And keep hooks for rules that are really non-negotiable. A rule that is only nice to have belongs in the memory file."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "subagents",
+        "title": "Subagents: keep the noise out",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A [subagent](https://code.claude.com/docs/en/sub-agents) is a helper that works in its own context window, with its own instructions and tool access. The documentation points at the best use: operations that produce a lot of output, such as running tests, fetching documentation or reading logs. The verbose output stays in the subagent's context and only the summary comes back to your main conversation."
+          },
+          {
+            "type": "paragraph",
+            "text": "The example in the docs is the one I would copy: use a subagent to run the test suite and report only the failing tests with their error messages. My portfolio's full check builds the site and runs browser tests across several screens, which is a lot of output I do not need to read when everything passes."
+          },
+          {
+            "type": "paragraph",
+            "text": "There is a cost. A subagent sends its own requests, and those count toward the same usage limits as your main conversation. So I use one when the noise is big, not for every small question."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "mcp",
+        "title": "MCP: reach a tool Claude cannot see",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MCP, the Model Context Protocol, is an [open standard](https://code.claude.com/docs/en/mcp) that lets Claude Code connect to external tools and data sources. The documentation says to connect a server when you find yourself copying data into chat from another tool, like an issue tracker or a monitoring dashboard."
+          },
+          {
+            "type": "paragraph",
+            "text": "I use it for design. I have the Figma plugin enabled, which lets the assistant read my design file instead of me describing screens in words. That is the situation the docs describe: the information lives in another tool."
+          },
+          {
+            "type": "paragraph",
+            "text": "I keep the list of connected tools short. Every connection is one more thing the assistant can touch, and I only want it to touch what the task needs."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "pick",
+        "title": "Pick by the job",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When I am not sure which one to use, I ask what kind of thing I am trying to say."
+          },
+          {
+            "type": "checklist",
+            "title": "Which one for which job",
+            "items": [
+              "A fact or a habit that is true every time: the memory file",
+              "A procedure I repeat in the same order: a skill",
+              "A rule that must never be skipped: a hook",
+              "Noisy work where I only need a summary: a subagent",
+              "Data that lives in another tool: an MCP server"
+            ],
+            "done": "Chosen"
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "limits",
+        "title": "What I have not set up, and what I would do first",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "To keep this honest: I have no hooks in my user settings and no custom subagents. My memory file is short, and my notes folder is a notebook that I check before I trust it. If I had to improve one thing this week, I would add the file-protection hook, because it turns a piece of advice I already believe into a rule that cannot be skipped."
+          },
+          {
+            "type": "paragraph",
+            "text": "The general rule I take from the docs is to start with the cheapest tool that is strong enough. Most of what people put into skills is really a fact that fits in a memory file. And a memory-file rule that must never be broken belongs in a hook."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Where does CLAUDE.md go?** In ~/.claude/CLAUDE.md for all your projects, and in ./CLAUDE.md or ./.claude/CLAUDE.md for the rules your team shares."
+          },
+          {
+            "type": "paragraph",
+            "text": "**How long should it be?** The documentation suggests under about 200 lines per file. Shorter and more specific is better, because long files cost context and reduce how well the instructions are followed."
+          },
+          {
+            "type": "paragraph",
+            "text": "**What is the difference between a skill and a subagent?** A skill is instructions that Claude follows inside your conversation. A subagent is a separate worker with its own context, used to keep noisy work away from your main conversation."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Can a memory file stop Claude from doing something?** Not reliably. It is context, not enforced configuration. To block an action every time, use a hook."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026, all from the official Claude Code documentation: [memory](https://code.claude.com/docs/en/memory), [hooks guide](https://code.claude.com/docs/en/hooks-guide), [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents) and [MCP](https://code.claude.com/docs/en/mcp). Features change, so check the docs before you rely on a detail."
+          },
+          {
+            "type": "paragraph",
+            "text": "If you are setting this up for your own projects and want to compare notes, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 7
   }
 ]

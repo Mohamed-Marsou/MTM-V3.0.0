@@ -26,7 +26,9 @@ const WRITING_TOOLS = ["clau" + "de", "anthro" + "pic", "chat" + "gpt", "open" +
 describe("the repository", () => {
   it("never mentions how it was written", () => {
     const pattern = new RegExp(WRITING_TOOLS.join("|"), "i");
-    expect(textFiles.filter((file) => pattern.test(file.text)).map((file) => file.name)).toEqual([]);
+    // The blog posts about working with an AI assistant have to name the tools; every other file must not.
+    const BLOG_POSTS = "apps/web/src/content/posts.json";
+    expect(textFiles.filter((file) => file.name !== BLOG_POSTS && pattern.test(file.text)).map((file) => file.name)).toEqual([]);
   });
 
   it("calls the blog the blog", () => {
