@@ -728,5 +728,213 @@
       }
     ],
     "minutes": 6
+  },
+  {
+    "slug": "working-independently-in-morocco-status-invoices-pay",
+    "title": "Working independently in Morocco: status, invoices and pay",
+    "category": "Independent work",
+    "topic": "people",
+    "date": "2026-12-12",
+    "excerpt": "The auto-entrepreneur status in Morocco for independent developers: who it suits, what it gives, what you must do, and how to invoice and get paid from abroad.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If you build websites or software on your own account in Morocco, the auto-entrepreneur status is often the simplest legal route. The law that created it, [Law 114-13](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf), covers individuals who provide services and collect no more than 200,000 dirhams a year. In exchange you get a light tax regime, no commercial register, and a short list of duties."
+          },
+          {
+            "type": "paragraph",
+            "text": "This post separates three kinds of information. What comes from the text of the law, what comes only from press reports of the tax office's guide, and what I could not check at all. It is not tax or legal advice: confirm every figure with an accountant before you rely on it."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "who",
+        "title": "Who the status is for",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law defines an auto-entrepreneur as a natural person working on their own account, in an industrial, commercial or craft activity or as a service provider, whose annual turnover actually collected does not exceed a ceiling. The ceiling is 500,000 dirhams for industrial, commercial and craft activities, and 200,000 dirhams for services."
+          },
+          {
+            "type": "paragraph",
+            "text": "Software and web work fall under services, so the number to remember is 200,000. Note the word collected. It counts the money you have received in the year, not the invoices you have sent. Divided over twelve months, 200,000 dirhams is about 16,700 dirhams a month on average. That is my calculation, not a figure from the law."
+          },
+          {
+            "type": "paragraph",
+            "text": "The status is for individuals. If you want partners, employees or a company that is separate from you, this is not the right tool."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "gives",
+        "title": "What the status gives you",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law lists the benefits. You get a specific tax regime, social and medical coverage, an exemption from keeping accounts under the Code of Commerce, and an exemption from registering in the commercial register. It also says that your main residence cannot be seized for debts linked to the activity."
+          },
+          {
+            "type": "paragraph",
+            "text": "Press coverage of the tax office's 2026 guide adds two more: no VAT while your turnover stays under the VAT threshold, and a five-year exemption from the professional tax. I could not open the tax office's own pages, so treat those two points as reported rather than checked."
+          },
+          {
+            "type": "paragraph",
+            "text": "These benefits are why the status is popular with developers, designers and writers who work alone. The price of the simplicity is the ceiling."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The ceiling is the price",
+        "accent": "of the simplicity."
+      },
+      {
+        "type": "section",
+        "id": "duties",
+        "title": "What you must do",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law creates a national register of auto-entrepreneurs, kept by a managing body. To get the benefits you apply to be registered there, with the declaration of existence required by the tax code, and you declare the turnover you collected, monthly or quarterly, whichever you choose. You pay the tax and the social contribution with each declaration."
+          },
+          {
+            "type": "checklist",
+            "title": "Your routine as an auto-entrepreneur",
+            "items": [
+              "Register in the national register of auto-entrepreneurs",
+              "Keep a record of every payment you receive",
+              "Declare the turnover you collected, monthly or quarterly",
+              "Pay the tax and the social contribution with each declaration",
+              "Watch the yearly ceiling and the one-client limit below",
+              "Never leave a whole year without a declaration"
+            ],
+            "done": "Routine set"
+          },
+          {
+            "type": "paragraph",
+            "text": "The last item matters because the law allows removal from the register when no turnover, or a zero turnover, is declared for a whole calendar year, apart from the year you register. The practical advice is dull and it works: keep one simple sheet where every payment is written down on the day it arrives, with the client, the date, the amount and the currency. Your declarations are built from that sheet."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tax",
+        "title": "The tax, and the 80,000 dirham rule",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The rates are not in the law itself, and the tax office's site would not open for me, so this section comes from a [report in Le Matin](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) on the tax office's 2026 guide. According to that report, the rate is 1% of the turnover collected for services and 0.5% for commercial, industrial and craft activities, and these rates settle your income tax."
+          },
+          {
+            "type": "paragraph",
+            "text": "The same report points to a rule that surprises people. For service providers, if the turnover from one single client goes above 80,000 dirhams in a year, the part above that amount is subject to a 30% withholding, taken by that client. The report says the 200,000 dirham ceiling is therefore not the only limit to watch."
+          },
+          {
+            "type": "paragraph",
+            "text": "I think this is the most overlooked rule for developers, because many of us end up with one large client. If that is you, ask your accountant how it applies before you sign a contract that depends on one customer."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "invoices",
+        "title": "Invoices",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An invoice should let a client understand what they are paying for and let you prove what you received. As practical advice, not as a legal checklist, I put these on every invoice: my name and activity, my registration details, the client's name, the date, a number, a description of the work, the amount, the currency and how to pay."
+          },
+          {
+            "type": "paragraph",
+            "text": "The legally required mentions are a question for your accountant. I could not source an official list, so I am not going to invent one."
+          },
+          {
+            "type": "paragraph",
+            "text": "Two habits help more than any template. Number your invoices in order without gaps, and say the payment terms on the invoice and in the contract, so nobody has to remember a verbal agreement."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "abroad",
+        "title": "Getting paid from abroad",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Clients abroad change a few practical things: the currency, the fees and the delay. Agree on those before you start. Decide who pays the transfer fees, which currency the invoice is in, and when the payment is due."
+          },
+          {
+            "type": "paragraph",
+            "text": "A project like [Theo Hartley Bus Tours](/work/theo-hartley-bus-tours/) shows why this matters. Its photo shop sells files by email, so a buyer can be in any country, and the question \"who pays me, and in which currency\" comes with the first order."
+          },
+          {
+            "type": "paragraph",
+            "text": "I will not state rules on foreign income, currency exchange or reporting, because I could not source them from an official page. Ask your bank how it treats payments from abroad and what documents it wants, and ask your accountant how to declare them. Keep every invoice and every payment confirmation."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "limits",
+        "title": "When the status stops fitting",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Press coverage of the tax office's guide says that exceeding the ceilings once does not end the status straight away. The law also says that moving to a company status ends your place in the register. According to that report, the regime stays in place unless the limits are exceeded for two consecutive years, after which you move to another tax regime, unless you choose one of the simplified options yourself."
+          },
+          {
+            "type": "paragraph",
+            "text": "A good sign that you have outgrown it is the moment you want to hire someone, work with partners, or take on projects bigger than the ceiling allows. At that point you are looking at a company, and the right person to talk to is an accountant."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Do I have to register in the commercial register?** No. The law exempts auto-entrepreneurs from it."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Can I work for clients abroad?** The law does not say anything about the location of your clients, and the ceiling counts the money collected. Ask your bank and your accountant how payments from abroad are handled."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Is the ceiling really 200,000 dirhams for services?** The law as published in 2015 says so, and a press report on the 2026 guide gives the same figure. Check the current text, because laws change."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Is this the same as a company?** No. It is an individual status, with the lighter rules and the limits that come with it."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026: the official text of [Law 114-13 on the status of the auto-entrepreneur](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf) on the Ministry of Justice portal, and a [Le Matin report](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) of 19 August 2026 on the tax office's guide. The tax office's own site would not open for me, so the rates and the 80,000 dirham rule come from the press report. I did not source the ICE requirement, invoice mentions or foreign exchange rules, so they are left out."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is not tax or legal advice. If you are deciding on your status, talk to an accountant, and if you want to compare notes on working independently as a developer, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 6
   }
 ]
