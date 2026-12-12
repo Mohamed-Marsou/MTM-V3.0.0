@@ -20,6 +20,8 @@
 .arText section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 112px; }
 .arText h2 { font-size: clamp(1.875rem, 3.4vw, 2.625rem); line-height: 1.14; }
 .arText section > p { font-size: 1.125rem; line-height: 1.8; color: color-mix(in srgb, var(--ink) 55%, var(--muted)); }
+.arText section > p strong { color: var(--ink); font-weight: 700; }
+.arText section > p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ember); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .arFigure { display: flex; flex-direction: column; gap: 16px; margin: 8px 0 0; }
 .arFigure figcaption { font-size: .875rem; font-weight: 600; color: var(--muted); }
 

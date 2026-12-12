@@ -1,1 +1,247 @@
-[]
+[
+  {
+    "slug": "stop-vibe-coding-plan-for-side-projects",
+    "title": "Stop vibe coding: a plan for clean side projects with an AI assistant",
+    "category": "Process",
+    "topic": "process",
+    "date": "2026-12-12",
+    "excerpt": "A plan for side projects with an AI assistant: write the spec first, keep tasks small, test before merging, read every diff and scan for security holes.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Vibe coding is fine for a demo you will throw away. For a side project you want to keep, it gets expensive fast. The fix is not to stop using an AI assistant. It is to put a plan around it: write down what you are building before you prompt, keep each task small, run tests before anything is merged, read every diff, and scan for security problems."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is the plan I follow, and the reason behind each step. None of it is complicated. The hard part is doing it when the assistant is fast and the screen already looks right."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "what",
+        "title": "What vibe coding is, and where it works",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The term was coined in February 2025 by Andrej Karpathy. It describes a way of working where you accept what the assistant writes without reading it closely and steer with follow-up prompts, instead of reviewing the code ([Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) has a short summary)."
+          },
+          {
+            "type": "paragraph",
+            "text": "I have no problem with that for a weekend experiment. If the code will be deleted on Monday, speed matters more than structure. My problem starts when a throwaway turns into something real and nobody can explain how it works, including me."
+          },
+          {
+            "type": "paragraph",
+            "text": "GitHub describes the same pattern in its write-up on [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/): you describe a goal, get code back, and it looks right but does not quite work. It says this approach can be great for quick prototypes and is less reliable for serious applications or existing codebases, and that the issue is not the assistant's ability but our approach. I agree with that framing, and it is the one I build on."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Treat the assistant like a literal-minded colleague,",
+        "accent": "not like a search box."
+      },
+      {
+        "type": "section",
+        "id": "spec",
+        "title": "1. Write the spec before the prompt",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A spec is a short page that says what the thing should do and what it should not do. It is not a design document. It is something you can check the result against."
+          },
+          {
+            "type": "paragraph",
+            "text": "GitHub's open source toolkit, Spec Kit, splits the work into phases: specify, plan, tasks, implement. The rule I like most is that you do not move to the next phase until the current one is validated. I do not need the whole toolkit for a side project, but I keep the order: what and why first, how second."
+          },
+          {
+            "type": "code",
+            "filename": "spec.md",
+            "code": "Goal: a visitor can hold a seat on a departure.\nOut of scope: payments, accounts, refunds.\nDone when:\n- a held seat expires on its own\n- two people cannot hold the same seat\n- the page still works with no scripts"
+          },
+          {
+            "type": "paragraph",
+            "text": "Writing it forces me to decide things I would otherwise leave to the assistant, like what happens when two people reach for the same seat at the same moment. Those are the decisions that turn into bugs later, and an assistant will happily pick an answer for you if you do not."
+          },
+          {
+            "type": "paragraph",
+            "text": "On the [habit tracker](/work/habit-tracker/), which is still in planning and not released, I wrote the principles first, long-term progress and no guilt, before any code existed. That page is the first thing an assistant will read when I start building."
+          },
+          {
+            "type": "paragraph",
+            "text": "A spec also gives you something to go back to. When the assistant drifts, you do not argue with it. You point at the spec, fix the spec if it was wrong, and ask again."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "small",
+        "title": "2. Keep tasks small",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "One task is one change I can read in a few minutes. \"Add a seat hold that expires after 48 hours\" is a task. \"Build the booking system\" is not. GitHub's description of the tasks phase says the same thing: small, reviewable chunks that each solve a specific piece of the puzzle."
+          },
+          {
+            "type": "paragraph",
+            "text": "Small tasks make the assistant's mistakes small too. They also give me a clean place to stop. If a task goes wrong, I throw it away and write a better description, instead of arguing with a long conversation that has already gone off track."
+          },
+          {
+            "type": "paragraph",
+            "text": "The trade-off is real: small tasks mean more round trips, more commits and more reading. I accept that, because a long run that I cannot review is the slow option in the end."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tests",
+        "title": "3. Tests before merging",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "I do not merge code because it looks right. An assistant will often write code that looks right and does not work, which is exactly the pattern GitHub describes. A test does not care how confident the code looks."
+          },
+          {
+            "type": "paragraph",
+            "text": "On my portfolio, one command, npm run check, runs type checking, lint, unit tests, a build, an SEO check and the browser tests across several screens. A browser test fails on any console or script error. That is a lot for a personal site, and it is the reason I can let an assistant touch it without holding my breath."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ask for the test first, run it, and watch it fail. Then write the code and watch it pass. A test you have never seen fail may not be testing anything. And when the assistant writes the tests, read them the way you read the code."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tests cost time to write and to keep. For a one-evening toy they are not worth it. For anything you plan to keep, they are the cheapest insurance you have."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "diff",
+        "title": "4. Read every diff",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Reading the diff is the step people skip, and it is the step that makes the others work. I read what changed before I accept it, line by line, the way I would read a colleague's pull request."
+          },
+          {
+            "type": "checklist",
+            "title": "What I look for in a diff",
+            "items": [
+              "Files I did not ask it to touch",
+              "Code that was deleted, not only added",
+              "New packages I do not recognise",
+              "Keys, tokens or addresses written straight into the code",
+              "Tests that were changed to make them pass"
+            ],
+            "done": "Diff read"
+          },
+          {
+            "type": "paragraph",
+            "text": "The last item matters most. An assistant that is stuck can make a failing test pass by changing the test instead of the code. If a test changed, I want to know why before I accept anything."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is also where you learn your own project. If I cannot explain a change in one sentence, I do not merge it. Either I ask the assistant to explain, or I ask for a simpler version."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "security",
+        "title": "5. Scan for security holes",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Working code is not the same as safe code. Veracode tested more than 100 large language models across four programming languages and found that 45 percent of the code samples failed its security tests and introduced vulnerabilities from the OWASP Top 10 ([Veracode's report summary](https://www.veracode.com/blog/genai-code-security-report/))."
+          },
+          {
+            "type": "paragraph",
+            "text": "Read that number with care. It comes from Veracode's own benchmark, it is not a measure of all AI-written code, and Veracode sells security tools. But the direction is what I take from it: an assistant that produces code that runs has told you nothing about whether the code is safe."
+          },
+          {
+            "type": "paragraph",
+            "text": "My routine is short. I run a dependency audit, I run the security rules in my linter, and I check by hand every place where outside input enters the app: forms, addresses in the URL, uploads. The [OWASP Top 10](https://owasp.org/Top10/) is a good list of what to look for in those places."
+          },
+          {
+            "type": "paragraph",
+            "text": "None of this replaces a proper review if real money or personal data is involved. It catches the common mistakes before they ship."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "cost",
+        "title": "What this costs, and when to skip it",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "I expect this plan to be slower in the first hour and calmer after that, because you stop fixing things you never understood. I have not measured it, so take that as my opinion, not data."
+          },
+          {
+            "type": "paragraph",
+            "text": "Skip the plan for a one-evening demo, a script you will run once, or anything you are going to delete. Keep it for anything with users, money, personal data or your name on it."
+          },
+          {
+            "type": "checklist",
+            "title": "A first week plan",
+            "items": [
+              "Write one page: the goal, what is out of scope, and how you will know it is done",
+              "Split it into tasks you can read in five minutes",
+              "Write the test first and watch it fail",
+              "Read the diff before you accept it",
+              "Run the audit and check every place where input enters",
+              "Commit after each task that passes"
+            ],
+            "done": "Plan ready"
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Is vibe coding always a bad idea?** No. It is a fast way to explore an idea you will throw away. It becomes a problem when the result is kept without being understood."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Do I need a special tool for spec-driven development?** No. GitHub's Spec Kit is one open source option and it works with several assistants, but a plain text file kept in the repository is enough to start."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Can the assistant write the tests?** Yes, and it is a good use of it. Read them like code, and watch each one fail before you trust it."
+          },
+          {
+            "type": "paragraph",
+            "text": "**How do I know the code is safe?** You do not, from reading alone. Run audits and scans, and check how input is handled yourself."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026: [Veracode, 2025 GenAI Code Security Report summary](https://www.veracode.com/blog/genai-code-security-report/), [GitHub blog on spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/), [Vibe coding on Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) and the [OWASP Top 10](https://owasp.org/Top10/)."
+          },
+          {
+            "type": "paragraph",
+            "text": "If you are building a side project with an assistant and want to compare notes, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 7
+  }
+]

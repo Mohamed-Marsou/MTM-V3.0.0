@@ -1,14 +1,41 @@
 import type { ArticleBlock, ArticlePart } from "@mtm/shared";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import CopyButton from "@/components/ui/CopyButton";
 import { highlightCss } from "@/lib/highlight";
 import Checklist from "./Checklist";
 import ContrastChecker from "./ContrastChecker";
 
+/**
+ * Inside a paragraph, "**bold**" and "[text](https://address)" or "[text](/site/path/)" are understood.
+ * Nothing else is: the text is never turned into HTML. A site path gets the language prefix from Next's basePath.
+ */
+const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https:\/\/|\/)[^)\s]+\))/g;
+
+function Inline({ text }: { text: string }) {
+  return text.split(INLINE).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (!link) return part;
+    const [, label, href] = link as unknown as [string, string, string];
+    return href.startsWith("https://") ? (
+      <a key={index} href={href} target="_blank" rel="noopener noreferrer">
+        {label}
+      </a>
+    ) : (
+      <Link key={index} href={href}>
+        {label}
+      </Link>
+    );
+  });
+}
+
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "paragraph":
-      return <p>{block.text}</p>;
+      return <p>
+          <Inline text={block.text} />
+        </p>;
     case "layers":
       return (
         <figure className="arFigure">
