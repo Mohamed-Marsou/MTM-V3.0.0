@@ -472,5 +472,261 @@
       }
     ],
     "minutes": 7
+  },
+  {
+    "slug": "beautiful-interfaces-with-an-ai-assistant",
+    "title": "Beautiful interfaces with an AI assistant, not generic",
+    "category": "Interface",
+    "topic": "interface",
+    "date": "2026-12-12",
+    "excerpt": "How to design interfaces with an AI assistant that do not look generic: a design file first, written tokens, real photography, restraint and contrast checks.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Left alone, an AI assistant draws the average interface. Anthropic says so about its own model: without direction, Claude samples from the high-probability centre of what it has seen, and for customer-facing products that generic look [undermines brand identity](https://claude.com/blog/improving-frontend-design-through-skills) and makes interfaces recognisable and easy to dismiss."
+          },
+          {
+            "type": "paragraph",
+            "text": "The cure is direction before code. Have a design file before the first prompt, write your design decisions down as tokens, use real photography, keep the design restrained, and check contrast with numbers. Here is how I do each of those, with the values from my own site."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "why",
+        "title": "Why generated interfaces look alike",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The reason is simple. An assistant has seen a huge number of interfaces, and the safe choices appear in most of them. Safe fonts, safe colours, safe spacing. Asked for a landing page, it gives you the middle of that pile."
+          },
+          {
+            "type": "paragraph",
+            "text": "The good news, in Anthropic's own words, is that the model is highly steerable. Tell it to avoid certain fonts or to use atmospheric backgrounds instead of solid colours, and the results improve. The same article explains that good frontend guidance has to cover several things at once: typography, colour, motion and backgrounds. You have to say which defaults to avoid and which alternatives to prefer ([source](https://claude.com/blog/improving-frontend-design-through-skills))."
+          },
+          {
+            "type": "paragraph",
+            "text": "I agree, with one addition. A list of things to avoid is thin. A short list of things to do, written down once and reused, works better. That is what the next steps are about."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "Tell it what to avoid,",
+        "accent": "but give it what to be."
+      },
+      {
+        "type": "section",
+        "id": "file",
+        "title": "1. Make the design before the code",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The most useful thing I can give an assistant is a design to match. Sketch the key screens first, choose the type and the colours, and only then start prompting. A design file gives the assistant something concrete, and it gives me something to judge the result against."
+          },
+          {
+            "type": "paragraph",
+            "text": "[Halfway](/work/halfway/) went in that order: a design step first, then the build. I would not do it differently with an assistant. If anything, the assistant makes it more important, because it can produce ten versions of a screen in a minute and you need a reason to choose one."
+          },
+          {
+            "type": "paragraph",
+            "text": "Without a design, I end up reviewing whatever the assistant decided. With one, I review the difference between the design and the code, which is a much smaller job."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tokens",
+        "title": "2. Write the decisions down as tokens",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A design token is a named value: a colour, a font size, a space. You decide it once and use it everywhere. For an assistant, tokens are the clearest brief there is, because there is nothing left to guess."
+          },
+          {
+            "type": "paragraph",
+            "text": "My portfolio defines its colours once, as variables, and every component uses the names. This is the real file, shortened to four of the values:"
+          },
+          {
+            "type": "code",
+            "filename": "_tokens.scss (shortened)",
+            "code": ":root {\n  --bg: #090a0f;\n  --ink: #eeedf4;\n  --muted: #a7a9ba;\n  --ember: #ff9e6b;\n}\n\n:root[data-theme=\"light\"] {\n  --bg: #f9f8fd;\n  --ink: #17162e;\n  --muted: #55546f;\n  --ember: #bd430c;\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "Two things to notice. The names say what a colour is for, not what it looks like: ink is the text colour and muted is the quieter text colour. And the accent, ember, is a different value in each theme. I will come back to why."
+          },
+          {
+            "type": "paragraph",
+            "text": "When I ask an assistant for a new component, I point it at the tokens and tell it not to introduce a colour that is not in the file. That one sentence removes most of the drift."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "photos",
+        "title": "3. Use real photography",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The fastest way to make an interface look generated is to fill it with generated imagery: glossy blobs, abstract gradients, illustrations that belong to no place. Real photography does the opposite. It says that someone, somewhere, made this."
+          },
+          {
+            "type": "paragraph",
+            "text": "My rule on my own work is simple: free-licence, high-quality photos, converted to WebP, with credits kept in a file and real alt text. No generated hero images unless the client asks for them. A good photo saves you from a screen that looks like every other screen."
+          },
+          {
+            "type": "paragraph",
+            "text": "There is a practical benefit too. A photo has a subject, a light and a mood, so the rest of the design has something to respond to. A gradient has nothing to say."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "restraint",
+        "title": "4. Choose restraint",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Generic designs often try to do everything: three fonts, five colours, an animation on each section. Restraint is the opposite habit, and it is the one I find hardest to teach an assistant."
+          },
+          {
+            "type": "paragraph",
+            "text": "Anthropic's own example prompt for typography makes a point I like: pick one distinctive font and use it decisively, with real contrast between weights and big jumps in size rather than small ones ([source](https://claude.com/blog/improving-frontend-design-through-skills))."
+          },
+          {
+            "type": "paragraph",
+            "text": "I take that further. One display font, one body font, one accent colour, and spacing from a short scale. When the assistant suggests a fourth colour, the answer is no. A design with fewer choices looks more deliberate, because it is."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "contrast",
+        "title": "5. Check contrast with numbers",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Taste is not enough here, because contrast is measurable. WCAG 2.2 asks for a contrast ratio of at least 4.5 to 1 for normal text, and 3 to 1 for large text, which it defines as 18 point or 14 point bold ([W3C]({WCAG}))."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is where my accent colour earns its two values. The orange I use in the dark theme has a ratio of about 9.75 to 1 on the dark background. Put the same orange on the light background and the ratio falls to about 1.9 to 1, which fails. So the light theme uses a darker orange, which reaches about 5 to 1. Try the three pairs below."
+          },
+          {
+            "type": "contrast",
+            "sample": {
+              "heading": "A heading in the accent colour",
+              "body": "Body text on the same background. Change the pair and watch the ratio."
+            },
+            "presets": [
+              {
+                "label": "Accent, dark theme",
+                "text": "#ff9e6b",
+                "background": "#090a0f"
+              },
+              {
+                "label": "Same accent on the light page",
+                "text": "#ff9e6b",
+                "background": "#f9f8fd"
+              },
+              {
+                "label": "Accent, light theme",
+                "text": "#bd430c",
+                "background": "#f9f8fd"
+              }
+            ],
+            "caption": "The same brand colour needs a different value on a light background."
+          },
+          {
+            "type": "paragraph",
+            "text": "An assistant will happily give you a pale grey caption on a white card, because it looks refined. Check every text colour against the background it sits on, and do it again when you add a theme."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "review",
+        "title": "6. Review like a designer",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When the assistant hands code back, I review the screen first and the code second. I look at it at phone width, then at desktop width, then with the text size enlarged. Most problems show up there. My portfolio's browser tests also run on a phone 320 pixels wide and with the browser text size doubled, so the same checks run for me every time."
+          },
+          {
+            "type": "checklist",
+            "title": "What I check on every screen",
+            "items": [
+              "One clear focal point, and one clear next action",
+              "Every colour and size comes from the tokens",
+              "Text passes the contrast ratios, in every theme",
+              "Photos have alt text and a credit",
+              "It still works at a narrow width and with larger text"
+            ],
+            "done": "Screen reviewed"
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "limits",
+        "title": "Where an assistant helps, and where it does not",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An assistant is excellent at the tedious part: turning a design into components, building states I forgot, and writing the same layout in three variants. It is poor at deciding what the design should feel like, and it will not notice that your brand colour fails on a white card."
+          },
+          {
+            "type": "paragraph",
+            "text": "So I keep the decisions and give it the execution. The result is not faster at every moment, but it is more consistent, and the interface looks like it belongs to one person."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Do I need a special skill or tool for this?** Not to start. The practices above work with any assistant. Anthropic also publishes a frontend design skill, which is a way of loading design guidance only when a design task comes up, so it does not weigh on other work."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Can I use generated images?** You can, but on my own work I do not use them as hero images. Real, free-licence photography with credits looks less generic and avoids licence questions."
+          },
+          {
+            "type": "paragraph",
+            "text": "**How many colours should I use?** As few as you can defend. A neutral set, one accent and a clear text colour are enough for most interfaces."
+          },
+          {
+            "type": "paragraph",
+            "text": "**How do I know the contrast is good enough?** Measure it. Use the ratios in WCAG: 4.5 to 1 for normal text and 3 to 1 for large text."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026: [Anthropic, improving frontend design through Skills](https://claude.com/blog/improving-frontend-design-through-skills) and [W3C, Understanding contrast (minimum) in WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). The colour values and ratios come from my own site's token file, and I calculated the ratios with the WCAG formula."
+          },
+          {
+            "type": "paragraph",
+            "text": "If you are building an interface with an assistant and want a second pair of eyes, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 6
   }
 ]
