@@ -1,11 +1,11 @@
 [
   {
-    "slug": "stop-vibe-coding-plan-for-side-projects",
-    "title": "Stop vibe coding: a plan for clean side projects",
-    "category": "Process",
+    "slug": "accessibility-testing-the-way-people-use-a-site",
+    "title": "Accessible by default: testing the way people use a site",
+    "category": "Accessibility",
     "topic": "process",
     "date": "2026-12-12",
-    "excerpt": "A plan for side projects with an AI assistant: write the spec first, keep tasks small, test before merging, read every diff and scan for security holes.",
+    "excerpt": "How to test a website the way real people use it: keyboard, zoom, contrast, screen reader, touch targets and automated checks, and what each one misses.",
     "sample": false,
     "body": [
       {
@@ -15,420 +15,188 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Vibe coding is fine for a demo you will throw away. For a side project you want to keep, it gets expensive fast. The fix is not to stop using an AI assistant. It is to put a plan around it: write down what you are building before you prompt, keep each task small, run tests before anything is merged, read every diff, and scan for security problems."
+            "text": "Most accessibility testing is a handful of checks you can do in ten minutes with no special tools: use only the keyboard, zoom the page, look at contrast, listen to the page with a screen reader, and check the size of the buttons. Then run an automated scan to catch the repetitive mistakes. The W3C is clear that [tools cannot do it all](https://www.w3.org/WAI/test-evaluate/tools/): some checks cannot be automated and need a person."
           },
           {
             "type": "paragraph",
-            "text": "This is the plan I follow, and the reason behind each step. None of it is complicated. The hard part is doing it when the assistant is fast and the screen already looks right."
+            "text": "So you need both, and the order matters. Do the human checks first, because they tell you whether the page works. The scan tells you whether you forgot something obvious."
           }
         ]
       },
       {
         "type": "section",
-        "id": "what",
-        "title": "What vibe coding is, and where it works",
+        "id": "start",
+        "title": "Start with the checks anyone can do",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "The term was coined in February 2025 by Andrej Karpathy. It describes a way of working where you accept what the assistant writes without reading it closely and steer with follow-up prompts, instead of reviewing the code ([Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) has a short summary)."
+            "text": "The W3C's [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) page is a good first review. It starts with simple things: the page title, text alternatives for images, contrast, resizing text, and keyboard access with a visible focus. None of it needs a specialist."
           },
           {
             "type": "paragraph",
-            "text": "I have no problem with that for a weekend experiment. If the code will be deleted on Monday, speed matters more than structure. My problem starts when a throwaway turns into something real and nobody can explain how it works, including me."
+            "text": "I follow the same spirit. Before running anything automated, use the page the way a person with a keyboard, a small screen or a screen reader would. The rest of this post is that routine, in the order I recommend."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "keyboard",
+        "title": "1. Use only the keyboard",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "WCAG asks that all functionality is [operable through a keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), and that the keyboard focus indicator is [visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html). The check is easy to describe and surprisingly revealing: put the mouse aside and use the page with Tab, Shift and Tab, Enter, Space, Escape and the arrow keys."
+          },
+          {
+            "type": "checklist",
+            "title": "What to look for with the keyboard",
+            "items": [
+              "Can I reach every link, button and field?",
+              "Can I always see where the focus is?",
+              "Does the order of the focus make sense?",
+              "Can I open and close menus and dialogs, and get out of them?",
+              "Is there a way to skip the menu and reach the content?"
+            ],
+            "done": "Keyboard checked"
           },
           {
             "type": "paragraph",
-            "text": "GitHub describes the same pattern in its write-up on [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/): you describe a goal, get code back, and it looks right but does not quite work. It says this approach can be great for quick prototypes and is less reliable for serious applications or existing codebases, and that the issue is not the assistant's ability but our approach. I agree with that framing, and it is the one I build on."
+            "text": "My own site's accessibility statement says links, buttons and fields can be reached with the keyboard and show a solid outline, and that a skip link comes first on every page. Those claims are only worth something if they are tested the way I just described, because a statement that nobody tests is only a promise."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "zoom",
+        "title": "2. Zoom the page, and shrink the screen",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Two criteria cover this. [Resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) asks that text can be enlarged up to 200 percent without loss of content or functionality. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) asks that content works without scrolling in two directions at a width of 320 CSS pixels, which the W3C notes is equivalent to a 1280 pixel wide window at 400% zoom."
+          },
+          {
+            "type": "paragraph",
+            "text": "In practice: zoom the browser to 200%, then 400%, and make the window narrow. Does text get cut off? Do buttons overlap? Does a menu become unusable? These are the problems that make a page impossible to read for someone who needs large text."
+          },
+          {
+            "type": "paragraph",
+            "text": "[Halfway](/work/halfway/), a café ordering site, is the kind of project where this matters: guests order from their phone, in English, French or Arabic, so a narrow screen is the normal case, not the edge case."
+          },
+          {
+            "type": "paragraph",
+            "text": "My portfolio's browser tests run on a phone 320 pixels wide and with the browser's text size doubled, so these checks run on every change, not only when I remember."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "contrast",
+        "title": "3. Look at contrast",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Contrast is measurable, which makes it the easiest check to make objective. WCAG asks for a ratio of at least 4.5 to 1 for normal text and 3 to 1 for large text ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html))."
+          },
+          {
+            "type": "paragraph",
+            "text": "Check text against the background it actually sits on, including text over photos, grey captions and the text on buttons. Check each theme separately: a colour that passes in the dark theme can fail in the light one. I go through the numbers in [my post on interfaces and AI assistants](/blog/beautiful-interfaces-with-an-ai-assistant/), including the orange that needed a different value in each theme."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "reader",
+        "title": "4. Listen to the page with a screen reader",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "This is the check people skip, because it feels unfamiliar. You do not need to become an expert to learn a lot from it. [NVDA](https://www.nvaccess.org/) is a free screen reader for Windows, and phones and computers usually include their own."
+          },
+          {
+            "type": "paragraph",
+            "text": "Close your eyes, or turn the screen off, and listen. Does the page have a sensible title? Are the headings in an order that makes the page understandable? Do the links say where they go, or do you hear \"click here\" five times? Does each button and form field have a name? Does an image have a description that means something?"
+          },
+          {
+            "type": "paragraph",
+            "text": "A word of caution about limits. A test by a sighted developer is not the same as the experience of someone who relies on a screen reader. My site's accessibility statement says it has not yet been tested with every screen reader and device, and I would rather say that than imply more."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "touch",
+        "title": "5. Check the size of touch targets",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "WCAG 2.2 added a minimum size for targets: at least 24 by 24 CSS pixels for pointer inputs, with exceptions, such as when undersized targets have enough space around them ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html))."
+          },
+          {
+            "type": "paragraph",
+            "text": "On a phone, a small link in a crowded list is a real problem for people with limited dexterity and for anyone walking or holding the phone with one hand. Tap everything on a real phone. My own tests also check tap target and input sizes, so a button that shrinks by accident fails the check."
           }
         ]
       },
       {
         "type": "quote",
-        "text": "Treat the assistant like a literal-minded colleague,",
-        "accent": "not like a search box."
+        "text": "Automation finds the obvious.",
+        "accent": "People find the rest."
       },
       {
         "type": "section",
-        "id": "spec",
-        "title": "1. Write the spec before the prompt",
+        "id": "auto",
+        "title": "6. Run automated checks, and know their limits",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "A spec is a short page that says what the thing should do and what it should not do. It is not a design document. It is something you can check the result against."
+            "text": "Automated checks are fast and they never get tired. They find missing alt attributes, low contrast, missing form labels and invalid structure in seconds, on every page. My portfolio's browser tests run an automated accessibility engine in both themes, and a test fails on any console or script error."
           },
           {
             "type": "paragraph",
-            "text": "GitHub's open source toolkit, Spec Kit, splits the work into phases: specify, plan, tasks, implement. The rule I like most is that you do not move to the next phase until the current one is validated. I do not need the whole toolkit for a side project, but I keep the order: what and why first, how second."
-          },
-          {
-            "type": "code",
-            "filename": "spec.md",
-            "code": "Goal: a visitor can hold a seat on a departure.\nOut of scope: payments, accounts, refunds.\nDone when:\n- a held seat expires on its own\n- two people cannot hold the same seat\n- the page still works with no scripts"
+            "text": "But they cannot judge meaning. A tool can see that an image has alt text, and cannot tell you the text is useless. It can see that a heading exists, and cannot tell whether the order helps. It cannot decide whether the focus order feels natural. That is why the W3C says some checks cannot be automated."
           },
           {
             "type": "paragraph",
-            "text": "Writing it forces me to decide things I would otherwise leave to the assistant, like what happens when two people reach for the same seat at the same moment. Those are the decisions that turn into bugs later, and an assistant will happily pick an answer for you if you do not."
-          },
-          {
-            "type": "paragraph",
-            "text": "On the [habit tracker](/work/habit-tracker/), which is still in planning and not released, I wrote the principles first, long-term progress and no guilt, before any code existed. That page is the first thing an assistant will read when I start building."
-          },
-          {
-            "type": "paragraph",
-            "text": "A spec also gives you something to go back to. When the assistant drifts, you do not argue with it. You point at the spec, fix the spec if it was wrong, and ask again."
+            "text": "The way I use them: automation as a safety net that runs every time, and the human checks above as the real test."
           }
         ]
       },
       {
         "type": "section",
-        "id": "small",
-        "title": "2. Keep tasks small",
+        "id": "routine",
+        "title": "A routine you can repeat",
         "blocks": [
-          {
-            "type": "paragraph",
-            "text": "One task is one change I can read in a few minutes. \"Add a seat hold that expires after 48 hours\" is a task. \"Build the booking system\" is not. GitHub's description of the tasks phase says the same thing: small, reviewable chunks that each solve a specific piece of the puzzle."
-          },
-          {
-            "type": "paragraph",
-            "text": "Small tasks make the assistant's mistakes small too. They also give me a clean place to stop. If a task goes wrong, I throw it away and write a better description, instead of arguing with a long conversation that has already gone off track."
-          },
-          {
-            "type": "paragraph",
-            "text": "The trade-off is real: small tasks mean more round trips, more commits and more reading. I accept that, because a long run that I cannot review is the slow option in the end."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "tests",
-        "title": "3. Tests before merging",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "I do not merge code because it looks right. An assistant will often write code that looks right and does not work, which is exactly the pattern GitHub describes. A test does not care how confident the code looks."
-          },
-          {
-            "type": "paragraph",
-            "text": "On my portfolio, one command, npm run check, runs type checking, lint, unit tests, a build, an SEO check and the browser tests across several screens. A browser test fails on any console or script error. That is a lot for a personal site, and it is the reason I can let an assistant touch it without holding my breath."
-          },
-          {
-            "type": "paragraph",
-            "text": "Ask for the test first, run it, and watch it fail. Then write the code and watch it pass. A test you have never seen fail may not be testing anything. And when the assistant writes the tests, read them the way you read the code."
-          },
-          {
-            "type": "paragraph",
-            "text": "Tests cost time to write and to keep. For a one-evening toy they are not worth it. For anything you plan to keep, they are the cheapest insurance you have."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "diff",
-        "title": "4. Read every diff",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Reading the diff is the step people skip, and it is the step that makes the others work. I read what changed before I accept it, line by line, the way I would read a colleague's pull request."
-          },
           {
             "type": "checklist",
-            "title": "What I look for in a diff",
+            "title": "The ten-minute accessibility check",
             "items": [
-              "Files I did not ask it to touch",
-              "Code that was deleted, not only added",
-              "New packages I do not recognise",
-              "Keys, tokens or addresses written straight into the code",
-              "Tests that were changed to make them pass"
+              "Use the page with the keyboard only",
+              "Zoom to 200% and 400%, and narrow the window",
+              "Check text contrast in every theme",
+              "Listen to the page with a screen reader",
+              "Tap everything on a real phone",
+              "Run the automated scan and fix what it finds"
             ],
-            "done": "Diff read"
+            "done": "Routine done"
           },
           {
             "type": "paragraph",
-            "text": "The last item matters most. An assistant that is stuck can make a failing test pass by changing the test instead of the code. If a test changed, I want to know why before I accept anything."
-          },
-          {
-            "type": "paragraph",
-            "text": "This is also where you learn your own project. If I cannot explain a change in one sentence, I do not merge it. Either I ask the assistant to explain, or I ask for a simpler version."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "security",
-        "title": "5. Scan for security holes",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Working code is not the same as safe code. Veracode tested more than 100 large language models across four programming languages and found that 45 percent of the code samples failed its security tests and introduced vulnerabilities from the OWASP Top 10 ([Veracode's report summary](https://www.veracode.com/blog/genai-code-security-report/))."
-          },
-          {
-            "type": "paragraph",
-            "text": "Read that number with care. It comes from Veracode's own benchmark, it is not a measure of all AI-written code, and Veracode sells security tools. But the direction is what I take from it: an assistant that produces code that runs has told you nothing about whether the code is safe."
-          },
-          {
-            "type": "paragraph",
-            "text": "My routine is short. I run a dependency audit, I run the security rules in my linter, and I check by hand every place where outside input enters the app: forms, addresses in the URL, uploads. The [OWASP Top 10](https://owasp.org/Top10/) is a good list of what to look for in those places."
-          },
-          {
-            "type": "paragraph",
-            "text": "None of this replaces a proper review if real money or personal data is involved. It catches the common mistakes before they ship."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "cost",
-        "title": "What this costs, and when to skip it",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "I expect this plan to be slower in the first hour and calmer after that, because you stop fixing things you never understood. I have not measured it, so take that as my opinion, not data."
-          },
-          {
-            "type": "paragraph",
-            "text": "Skip the plan for a one-evening demo, a script you will run once, or anything you are going to delete. Keep it for anything with users, money, personal data or your name on it."
-          },
-          {
-            "type": "checklist",
-            "title": "A first week plan",
-            "items": [
-              "Write one page: the goal, what is out of scope, and how you will know it is done",
-              "Split it into tasks you can read in five minutes",
-              "Write the test first and watch it fail",
-              "Read the diff before you accept it",
-              "Run the audit and check every place where input enters",
-              "Commit after each task that passes"
-            ],
-            "done": "Plan ready"
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "faq",
-        "title": "Questions people ask",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "**Is vibe coding always a bad idea?** No. It is a fast way to explore an idea you will throw away. It becomes a problem when the result is kept without being understood."
-          },
-          {
-            "type": "paragraph",
-            "text": "**Do I need a special tool for spec-driven development?** No. GitHub's Spec Kit is one open source option and it works with several assistants, but a plain text file kept in the repository is enough to start."
-          },
-          {
-            "type": "paragraph",
-            "text": "**Can the assistant write the tests?** Yes, and it is a good use of it. Read them like code, and watch each one fail before you trust it."
-          },
-          {
-            "type": "paragraph",
-            "text": "**How do I know the code is safe?** You do not, from reading alone. Run audits and scans, and check how input is handled yourself."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "sources",
-        "title": "Sources and a note",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Checked on 12 December 2026: [Veracode, 2025 GenAI Code Security Report summary](https://www.veracode.com/blog/genai-code-security-report/), [GitHub blog on spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/), [Vibe coding on Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) and the [OWASP Top 10](https://owasp.org/Top10/)."
-          },
-          {
-            "type": "paragraph",
-            "text": "If you are building a side project with an assistant and want to compare notes, [reach me](/contact/)."
-          }
-        ]
-      }
-    ],
-    "minutes": 7
-  },
-  {
-    "slug": "claude-code-setup-memory-skills-hooks-mcp",
-    "title": "My Claude Code setup: memory, skills, hooks and MCP",
-    "category": "Process",
-    "topic": "process",
-    "date": "2026-12-12",
-    "excerpt": "Which Claude Code feature for which job: a memory file, skills, hooks, subagents or MCP. A decision guide from the official docs and my own setup.",
-    "sample": false,
-    "body": [
-      {
-        "type": "section",
-        "id": "short",
-        "title": "The short version",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Claude Code has five ways to shape how it works with you, and they are easy to mix up. Use the memory file for facts and habits. Use a skill for a procedure you repeat. Use a hook for a rule that must never be skipped. Use a subagent for noisy work you only need a summary of. Use MCP to reach data that lives in another tool."
-          },
-          {
-            "type": "paragraph",
-            "text": "Everything below is the reasoning behind that list. I take the behaviour from the official documentation, and I say what I actually have set up and what I do not. My setup is small, and I would rather show that than pretend."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "memory",
-        "title": "Memory file: facts and habits, not guarantees",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The memory file is CLAUDE.md, a markdown file that Claude Code reads at the start of a session. There is one for you across all projects, in ~/.claude/CLAUDE.md, and one for each project that you can share with your team, in ./CLAUDE.md or ./.claude/CLAUDE.md."
-          },
-          {
-            "type": "paragraph",
-            "text": "The [documentation](https://code.claude.com/docs/en/memory) is direct about what it is: Claude treats CLAUDE.md files as context, not enforced configuration. The file is delivered as a user message after the system prompt, and there is no guarantee of strict compliance, especially for vague or conflicting instructions. So a memory file is advice. Good advice, read every session, but advice."
-          },
-          {
-            "type": "paragraph",
-            "text": "What makes advice work is being specific. The docs give the contrast: \"Run npm test before committing\" works better than \"Test your changes\". They also suggest keeping each file under about 200 lines, because longer files cost context and reduce how well Claude follows them."
-          },
-          {
-            "type": "paragraph",
-            "text": "My own user-level file is short and holds one thing, the rules for images on every project. Here is an excerpt:"
-          },
-          {
-            "type": "code",
-            "filename": "~/.claude/CLAUDE.md (excerpt)",
-            "code": "Images: always free, high quality, WebP\n- Use only free-licence, high-quality photos.\n- Convert every image that ships to WebP.\n- Keep a credits file per project: photographer, link, licence.\n- Write real alt text, set width and height."
-          },
-          {
-            "type": "paragraph",
-            "text": "That rule applies to every project, including the photos on [Halfway](/work/halfway/). It belongs in a memory file because it is a habit, not a procedure, and it is true everywhere."
-          },
-          {
-            "type": "paragraph",
-            "text": "Claude Code can also keep its own notes. This is called auto memory, and its index file, MEMORY.md, loads at the start of each session, up to the first 200 lines or 25KB. Mine holds about two dozen small notes: where each project stands, and the corrections I gave when something went wrong. I treat it as a notebook, not as rules, and I check what a note says before I trust it, because notes go stale."
-          }
-        ]
-      },
-      {
-        "type": "quote",
-        "text": "A memory file is advice.",
-        "accent": "A hook is a wall."
-      },
-      {
-        "type": "section",
-        "id": "skills",
-        "title": "Skills: a procedure you keep repeating",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "A [skill](https://code.claude.com/docs/en/skills) is a folder with a SKILL.md file that teaches Claude a task. Claude uses a skill when it is relevant, or you can call it yourself with /skill-name. The documentation gives a simple test for when to write one: when you keep pasting the same instructions, checklist or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact."
-          },
-          {
-            "type": "paragraph",
-            "text": "That is the line I use between the two. \"Never publish a photo without its credit\" is a fact, so it goes in the memory file. \"Run the type check, then the lint, then the tests, then the build, then read the report\" is a procedure, so it is a skill."
-          },
-          {
-            "type": "paragraph",
-            "text": "A good first skill is a release checklist, and it is the first one I would write myself. It saves you from typing the same list before every release, and it gives Claude the same steps in the same order each time."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "hooks",
-        "title": "Hooks: rules that must always run",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "A [hook](https://code.claude.com/docs/en/hooks-guide) is a shell command that Claude Code runs at a fixed point in its work, for example just before a file is edited. The documentation describes the point of it: hooks give deterministic control, so certain actions always happen rather than relying on the model to choose to run them."
-          },
-          {
-            "type": "paragraph",
-            "text": "This is the difference that matters. If I write \"never edit the lock file\" in the memory file, Claude will usually follow it. If I need it to be true every time, the docs say to use a PreToolUse hook, which blocks an action regardless of what Claude decides."
-          },
-          {
-            "type": "paragraph",
-            "text": "To be honest about my own setup: my user settings file has no hooks yet. The first one I would add is the one the documentation walks through. It blocks edits to files like .env and package-lock.json. It is a PreToolUse hook on Edit and Write that calls a small script, and the script exits with code 2 when the file path matches a protected pattern. The settings look like this:"
-          },
-          {
-            "type": "code",
-            "filename": ".claude/settings.json",
-            "code": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/protect-files.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}"
-          },
-          {
-            "type": "paragraph",
-            "text": "A hook runs code on your computer, so read it before you add it, the way you would read any script you install. And keep hooks for rules that are really non-negotiable. A rule that is only nice to have belongs in the memory file."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "subagents",
-        "title": "Subagents: keep the noise out",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "A [subagent](https://code.claude.com/docs/en/sub-agents) is a helper that works in its own context window, with its own instructions and tool access. The documentation points at the best use: operations that produce a lot of output, such as running tests, fetching documentation or reading logs. The verbose output stays in the subagent's context and only the summary comes back to your main conversation."
-          },
-          {
-            "type": "paragraph",
-            "text": "The example in the docs is the one I would copy: use a subagent to run the test suite and report only the failing tests with their error messages. My portfolio's full check builds the site and runs browser tests across several screens, which is a lot of output I do not need to read when everything passes."
-          },
-          {
-            "type": "paragraph",
-            "text": "There is a cost. A subagent sends its own requests, and those count toward the same usage limits as your main conversation. So I use one when the noise is big, not for every small question."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "mcp",
-        "title": "MCP: reach a tool Claude cannot see",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "MCP, the Model Context Protocol, is an [open standard](https://code.claude.com/docs/en/mcp) that lets Claude Code connect to external tools and data sources. The documentation says to connect a server when you find yourself copying data into chat from another tool, like an issue tracker or a monitoring dashboard."
-          },
-          {
-            "type": "paragraph",
-            "text": "I use it for design. I have the Figma plugin enabled, which lets the assistant read my design file instead of me describing screens in words. That is the situation the docs describe: the information lives in another tool."
-          },
-          {
-            "type": "paragraph",
-            "text": "I keep the list of connected tools short. Every connection is one more thing the assistant can touch, and I only want it to touch what the task needs."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "pick",
-        "title": "Pick by the job",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "When I am not sure which one to use, I ask what kind of thing I am trying to say."
-          },
-          {
-            "type": "checklist",
-            "title": "Which one for which job",
-            "items": [
-              "A fact or a habit that is true every time: the memory file",
-              "A procedure I repeat in the same order: a skill",
-              "A rule that must never be skipped: a hook",
-              "Noisy work where I only need a summary: a subagent",
-              "Data that lives in another tool: an MCP server"
-            ],
-            "done": "Chosen"
+            "text": "Do it for the pages that matter most first: the home page, the main way to buy or book, and the contact form. A short check on the key path teaches you more than a long audit of everything at once."
           }
         ]
       },
       {
         "type": "section",
         "id": "limits",
-        "title": "What I have not set up, and what I would do first",
+        "title": "What this does not replace",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "To keep this honest: I have no hooks in my user settings and no custom subagents. My memory file is short, and my notes folder is a notebook that I check before I trust it. If I had to improve one thing this week, I would add the file-protection hook, because it turns a piece of advice I already believe into a rule that cannot be skipped."
+            "text": "None of this replaces an audit by specialists or testing with disabled people. My own site's statement says it targets WCAG 2.2 level AA, that this is my own assessment, and that it has not been audited by an outside organisation. You can read that on my [accessibility page](/accessibility/). I think that kind of plain statement of limits is part of accessibility too."
           },
           {
             "type": "paragraph",
-            "text": "The general rule I take from the docs is to start with the cheapest tool that is strong enough. Most of what people put into skills is really a fact that fits in a memory file. And a memory-file rule that must never be broken belongs in a hook."
+            "text": "Treat these checks as the floor, not the ceiling. They catch the problems that stop people at the door, and they make a later audit cheaper and faster."
           }
         ]
       },
@@ -439,19 +207,19 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "**Where does CLAUDE.md go?** In ~/.claude/CLAUDE.md for all your projects, and in ./CLAUDE.md or ./.claude/CLAUDE.md for the rules your team shares."
+            "text": "**Where do I start if I have no time?** With the keyboard. Ten minutes of Tab will show you more than most reports."
           },
           {
             "type": "paragraph",
-            "text": "**How long should it be?** The documentation suggests under about 200 lines per file. Shorter and more specific is better, because long files cost context and reduce how well the instructions are followed."
+            "text": "**Is an automated tool enough?** No. The W3C says some checks cannot be automated. Use a tool as a safety net and a person for the rest."
           },
           {
             "type": "paragraph",
-            "text": "**What is the difference between a skill and a subagent?** A skill is instructions that Claude follows inside your conversation. A subagent is a separate worker with its own context, used to keep noisy work away from your main conversation."
+            "text": "**Do I need to buy a screen reader?** Not to start. NVDA is free on Windows, and many phones and computers have one built in."
           },
           {
             "type": "paragraph",
-            "text": "**Can a memory file stop Claude from doing something?** Not reliably. It is context, not enforced configuration. To block an action every time, use a hook."
+            "text": "**Which standard should I aim for?** WCAG 2.2 level AA is the usual target, and it is the one my site aims for."
           }
         ]
       },
@@ -462,23 +230,231 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Checked on 12 December 2026, all from the official Claude Code documentation: [memory](https://code.claude.com/docs/en/memory), [hooks guide](https://code.claude.com/docs/en/hooks-guide), [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents) and [MCP](https://code.claude.com/docs/en/mcp). Features change, so check the docs before you rely on a detail."
+            "text": "Checked on 12 December 2026, all from W3C pages and NV Access: [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/), and the WCAG 2.2 Understanding pages for [keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) and [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). NVDA is described as free on the [NV Access site](https://www.nvaccess.org/)."
           },
           {
             "type": "paragraph",
-            "text": "If you are setting this up for your own projects and want to compare notes, [reach me](/contact/)."
+            "text": "This post is a practical guide, not a legal or audit document. If you want to compare notes on testing a site, [reach me](/contact/)."
           }
         ]
       }
     ],
-    "minutes": 7
+    "minutes": 6
+  },
+  {
+    "slug": "working-independently-in-morocco-status-invoices-pay",
+    "title": "Working independently in Morocco: status, invoices and pay",
+    "category": "Independent work",
+    "topic": "people",
+    "date": "2026-11-13",
+    "excerpt": "The auto-entrepreneur status in Morocco for independent developers: who it suits, what it gives, what you must do, and how to invoice and get paid from abroad.",
+    "sample": false,
+    "body": [
+      {
+        "type": "section",
+        "id": "short",
+        "title": "The short version",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If you build websites or software on your own account in Morocco, the auto-entrepreneur status is often the simplest legal route. The law that created it, [Law 114-13](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf), covers individuals who provide services and collect no more than 200,000 dirhams a year. In exchange you get a light tax regime, no commercial register, and a short list of duties."
+          },
+          {
+            "type": "paragraph",
+            "text": "This post separates three kinds of information. What comes from the text of the law, what comes only from press reports of the tax office's guide, and what I could not check at all. It is not tax or legal advice: confirm every figure with an accountant before you rely on it."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "who",
+        "title": "Who the status is for",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law defines an auto-entrepreneur as a natural person working on their own account, in an industrial, commercial or craft activity or as a service provider, whose annual turnover actually collected does not exceed a ceiling. The ceiling is 500,000 dirhams for industrial, commercial and craft activities, and 200,000 dirhams for services."
+          },
+          {
+            "type": "paragraph",
+            "text": "Software and web work fall under services, so the number to remember is 200,000. Note the word collected. It counts the money you have received in the year, not the invoices you have sent. Divided over twelve months, 200,000 dirhams is about 16,700 dirhams a month on average. That is my calculation, not a figure from the law."
+          },
+          {
+            "type": "paragraph",
+            "text": "The status is for individuals. If you want partners, employees or a company that is separate from you, this is not the right tool."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "gives",
+        "title": "What the status gives you",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law lists the benefits. You get a specific tax regime, social and medical coverage, an exemption from keeping accounts under the Code of Commerce, and an exemption from registering in the commercial register. It also says that your main residence cannot be seized for debts linked to the activity."
+          },
+          {
+            "type": "paragraph",
+            "text": "Press coverage of the tax office's 2026 guide adds two more: no VAT while your turnover stays under the VAT threshold, and a five-year exemption from the professional tax. I could not open the tax office's own pages, so treat those two points as reported rather than checked."
+          },
+          {
+            "type": "paragraph",
+            "text": "These benefits are why the status is popular with developers, designers and writers who work alone. The price of the simplicity is the ceiling."
+          }
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "The ceiling is the price",
+        "accent": "of the simplicity."
+      },
+      {
+        "type": "section",
+        "id": "duties",
+        "title": "What you must do",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The law creates a national register of auto-entrepreneurs, kept by a managing body. To get the benefits you apply to be registered there, with the declaration of existence required by the tax code, and you declare the turnover you collected, monthly or quarterly, whichever you choose. You pay the tax and the social contribution with each declaration."
+          },
+          {
+            "type": "checklist",
+            "title": "Your routine as an auto-entrepreneur",
+            "items": [
+              "Register in the national register of auto-entrepreneurs",
+              "Keep a record of every payment you receive",
+              "Declare the turnover you collected, monthly or quarterly",
+              "Pay the tax and the social contribution with each declaration",
+              "Watch the yearly ceiling and the one-client limit below",
+              "Never leave a whole year without a declaration"
+            ],
+            "done": "Routine set"
+          },
+          {
+            "type": "paragraph",
+            "text": "The last item matters because the law allows removal from the register when no turnover, or a zero turnover, is declared for a whole calendar year, apart from the year you register. The practical advice is dull and it works: keep one simple sheet where every payment is written down on the day it arrives, with the client, the date, the amount and the currency. Your declarations are built from that sheet."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tax",
+        "title": "The tax, and the 80,000 dirham rule",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The rates are not in the law itself, and the tax office's site would not open for me, so this section comes from a [report in Le Matin](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) on the tax office's 2026 guide. According to that report, the rate is 1% of the turnover collected for services and 0.5% for commercial, industrial and craft activities, and these rates settle your income tax."
+          },
+          {
+            "type": "paragraph",
+            "text": "The same report points to a rule that surprises people. For service providers, if the turnover from one single client goes above 80,000 dirhams in a year, the part above that amount is subject to a 30% withholding, taken by that client. The report says the 200,000 dirham ceiling is therefore not the only limit to watch."
+          },
+          {
+            "type": "paragraph",
+            "text": "I think this is the most overlooked rule for developers, because many of us end up with one large client. If that is you, ask your accountant how it applies before you sign a contract that depends on one customer."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "invoices",
+        "title": "Invoices",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An invoice should let a client understand what they are paying for and let you prove what you received. As practical advice, not as a legal checklist, I put these on every invoice: my name and activity, my registration details, the client's name, the date, a number, a description of the work, the amount, the currency and how to pay."
+          },
+          {
+            "type": "paragraph",
+            "text": "The legally required mentions are a question for your accountant. I could not source an official list, so I am not going to invent one."
+          },
+          {
+            "type": "paragraph",
+            "text": "Two habits help more than any template. Number your invoices in order without gaps, and say the payment terms on the invoice and in the contract, so nobody has to remember a verbal agreement."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "abroad",
+        "title": "Getting paid from abroad",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Clients abroad change a few practical things: the currency, the fees and the delay. Agree on those before you start. Decide who pays the transfer fees, which currency the invoice is in, and when the payment is due."
+          },
+          {
+            "type": "paragraph",
+            "text": "A project like [Theo Hartley Bus Tours](/work/theo-hartley-bus-tours/) shows why this matters. Its photo shop sells files by email, so a buyer can be in any country, and the question \"who pays me, and in which currency\" comes with the first order."
+          },
+          {
+            "type": "paragraph",
+            "text": "I will not state rules on foreign income, currency exchange or reporting, because I could not source them from an official page. Ask your bank how it treats payments from abroad and what documents it wants, and ask your accountant how to declare them. Keep every invoice and every payment confirmation."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "limits",
+        "title": "When the status stops fitting",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Press coverage of the tax office's guide says that exceeding the ceilings once does not end the status straight away. The law also says that moving to a company status ends your place in the register. According to that report, the regime stays in place unless the limits are exceeded for two consecutive years, after which you move to another tax regime, unless you choose one of the simplified options yourself."
+          },
+          {
+            "type": "paragraph",
+            "text": "A good sign that you have outgrown it is the moment you want to hire someone, work with partners, or take on projects bigger than the ceiling allows. At that point you are looking at a company, and the right person to talk to is an accountant."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "faq",
+        "title": "Questions people ask",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "**Do I have to register in the commercial register?** No. The law exempts auto-entrepreneurs from it."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Can I work for clients abroad?** The law does not say anything about the location of your clients, and the ceiling counts the money collected. Ask your bank and your accountant how payments from abroad are handled."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Is the ceiling really 200,000 dirhams for services?** The law as published in 2015 says so, and a press report on the 2026 guide gives the same figure. Check the current text, because laws change."
+          },
+          {
+            "type": "paragraph",
+            "text": "**Is this the same as a company?** No. It is an individual status, with the lighter rules and the limits that come with it."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "sources",
+        "title": "Sources and a note",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Checked on 12 December 2026: the official text of [Law 114-13 on the status of the auto-entrepreneur](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf) on the Ministry of Justice portal, and a [Le Matin report](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) of 19 August 2026 on the tax office's guide. The tax office's own site would not open for me, so the rates and the 80,000 dirham rule come from the press report. I did not source the ICE requirement, invoice mentions or foreign exchange rules, so they are left out."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is not tax or legal advice. If you are deciding on your status, talk to an accountant, and if you want to compare notes on working independently as a developer, [reach me](/contact/)."
+          }
+        ]
+      }
+    ],
+    "minutes": 6
   },
   {
     "slug": "beautiful-interfaces-with-an-ai-assistant",
     "title": "Beautiful interfaces with an AI assistant, not generic",
     "category": "Interface",
     "topic": "interface",
-    "date": "2026-12-12",
+    "date": "2026-10-02",
     "excerpt": "How to design interfaces with an AI assistant that do not look generic: a design file first, written tokens, real photography, restraint and contrast checks.",
     "sample": false,
     "body": [
@@ -730,12 +706,12 @@
     "minutes": 6
   },
   {
-    "slug": "working-independently-in-morocco-status-invoices-pay",
-    "title": "Working independently in Morocco: status, invoices and pay",
-    "category": "Independent work",
-    "topic": "people",
-    "date": "2026-12-12",
-    "excerpt": "The auto-entrepreneur status in Morocco for independent developers: who it suits, what it gives, what you must do, and how to invoice and get paid from abroad.",
+    "slug": "claude-code-setup-memory-skills-hooks-mcp",
+    "title": "My Claude Code setup: memory, skills, hooks and MCP",
+    "category": "Process",
+    "topic": "process",
+    "date": "2026-08-21",
+    "excerpt": "Which Claude Code feature for which job: a memory file, skills, hooks, subagents or MCP. A decision guide from the official docs and my own setup.",
     "sample": false,
     "body": [
       {
@@ -745,154 +721,175 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "If you build websites or software on your own account in Morocco, the auto-entrepreneur status is often the simplest legal route. The law that created it, [Law 114-13](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf), covers individuals who provide services and collect no more than 200,000 dirhams a year. In exchange you get a light tax regime, no commercial register, and a short list of duties."
+            "text": "Claude Code has five ways to shape how it works with you, and they are easy to mix up. Use the memory file for facts and habits. Use a skill for a procedure you repeat. Use a hook for a rule that must never be skipped. Use a subagent for noisy work you only need a summary of. Use MCP to reach data that lives in another tool."
           },
           {
             "type": "paragraph",
-            "text": "This post separates three kinds of information. What comes from the text of the law, what comes only from press reports of the tax office's guide, and what I could not check at all. It is not tax or legal advice: confirm every figure with an accountant before you rely on it."
+            "text": "Everything below is the reasoning behind that list. I take the behaviour from the official documentation, and I say what I actually have set up and what I do not. My setup is small, and I would rather show that than pretend."
           }
         ]
       },
       {
         "type": "section",
-        "id": "who",
-        "title": "Who the status is for",
+        "id": "memory",
+        "title": "Memory file: facts and habits, not guarantees",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "The law defines an auto-entrepreneur as a natural person working on their own account, in an industrial, commercial or craft activity or as a service provider, whose annual turnover actually collected does not exceed a ceiling. The ceiling is 500,000 dirhams for industrial, commercial and craft activities, and 200,000 dirhams for services."
+            "text": "The memory file is CLAUDE.md, a markdown file that Claude Code reads at the start of a session. There is one for you across all projects, in ~/.claude/CLAUDE.md, and one for each project that you can share with your team, in ./CLAUDE.md or ./.claude/CLAUDE.md."
           },
           {
             "type": "paragraph",
-            "text": "Software and web work fall under services, so the number to remember is 200,000. Note the word collected. It counts the money you have received in the year, not the invoices you have sent. Divided over twelve months, 200,000 dirhams is about 16,700 dirhams a month on average. That is my calculation, not a figure from the law."
+            "text": "The [documentation](https://code.claude.com/docs/en/memory) is direct about what it is: Claude treats CLAUDE.md files as context, not enforced configuration. The file is delivered as a user message after the system prompt, and there is no guarantee of strict compliance, especially for vague or conflicting instructions. So a memory file is advice. Good advice, read every session, but advice."
           },
           {
             "type": "paragraph",
-            "text": "The status is for individuals. If you want partners, employees or a company that is separate from you, this is not the right tool."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "gives",
-        "title": "What the status gives you",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The law lists the benefits. You get a specific tax regime, social and medical coverage, an exemption from keeping accounts under the Code of Commerce, and an exemption from registering in the commercial register. It also says that your main residence cannot be seized for debts linked to the activity."
+            "text": "What makes advice work is being specific. The docs give the contrast: \"Run npm test before committing\" works better than \"Test your changes\". They also suggest keeping each file under about 200 lines, because longer files cost context and reduce how well Claude follows them."
           },
           {
             "type": "paragraph",
-            "text": "Press coverage of the tax office's 2026 guide adds two more: no VAT while your turnover stays under the VAT threshold, and a five-year exemption from the professional tax. I could not open the tax office's own pages, so treat those two points as reported rather than checked."
+            "text": "My own user-level file is short and holds one thing, the rules for images on every project. Here is an excerpt:"
+          },
+          {
+            "type": "code",
+            "filename": "~/.claude/CLAUDE.md (excerpt)",
+            "code": "Images: always free, high quality, WebP\n- Use only free-licence, high-quality photos.\n- Convert every image that ships to WebP.\n- Keep a credits file per project: photographer, link, licence.\n- Write real alt text, set width and height."
           },
           {
             "type": "paragraph",
-            "text": "These benefits are why the status is popular with developers, designers and writers who work alone. The price of the simplicity is the ceiling."
+            "text": "That rule applies to every project, including the photos on [Halfway](/work/halfway/). It belongs in a memory file because it is a habit, not a procedure, and it is true everywhere."
+          },
+          {
+            "type": "paragraph",
+            "text": "Claude Code can also keep its own notes. This is called auto memory, and its index file, MEMORY.md, loads at the start of each session, up to the first 200 lines or 25KB. Mine holds about two dozen small notes: where each project stands, and the corrections I gave when something went wrong. I treat it as a notebook, not as rules, and I check what a note says before I trust it, because notes go stale."
           }
         ]
       },
       {
         "type": "quote",
-        "text": "The ceiling is the price",
-        "accent": "of the simplicity."
+        "text": "A memory file is advice.",
+        "accent": "A hook is a wall."
       },
       {
         "type": "section",
-        "id": "duties",
-        "title": "What you must do",
+        "id": "skills",
+        "title": "Skills: a procedure you keep repeating",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "The law creates a national register of auto-entrepreneurs, kept by a managing body. To get the benefits you apply to be registered there, with the declaration of existence required by the tax code, and you declare the turnover you collected, monthly or quarterly, whichever you choose. You pay the tax and the social contribution with each declaration."
+            "text": "A [skill](https://code.claude.com/docs/en/skills) is a folder with a SKILL.md file that teaches Claude a task. Claude uses a skill when it is relevant, or you can call it yourself with /skill-name. The documentation gives a simple test for when to write one: when you keep pasting the same instructions, checklist or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact."
+          },
+          {
+            "type": "paragraph",
+            "text": "That is the line I use between the two. \"Never publish a photo without its credit\" is a fact, so it goes in the memory file. \"Run the type check, then the lint, then the tests, then the build, then read the report\" is a procedure, so it is a skill."
+          },
+          {
+            "type": "paragraph",
+            "text": "A good first skill is a release checklist, and it is the first one I would write myself. It saves you from typing the same list before every release, and it gives Claude the same steps in the same order each time."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "hooks",
+        "title": "Hooks: rules that must always run",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A [hook](https://code.claude.com/docs/en/hooks-guide) is a shell command that Claude Code runs at a fixed point in its work, for example just before a file is edited. The documentation describes the point of it: hooks give deterministic control, so certain actions always happen rather than relying on the model to choose to run them."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is the difference that matters. If I write \"never edit the lock file\" in the memory file, Claude will usually follow it. If I need it to be true every time, the docs say to use a PreToolUse hook, which blocks an action regardless of what Claude decides."
+          },
+          {
+            "type": "paragraph",
+            "text": "To be honest about my own setup: my user settings file has no hooks yet. The first one I would add is the one the documentation walks through. It blocks edits to files like .env and package-lock.json. It is a PreToolUse hook on Edit and Write that calls a small script, and the script exits with code 2 when the file path matches a protected pattern. The settings look like this:"
+          },
+          {
+            "type": "code",
+            "filename": ".claude/settings.json",
+            "code": "{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/protect-files.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+          },
+          {
+            "type": "paragraph",
+            "text": "A hook runs code on your computer, so read it before you add it, the way you would read any script you install. And keep hooks for rules that are really non-negotiable. A rule that is only nice to have belongs in the memory file."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "subagents",
+        "title": "Subagents: keep the noise out",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "A [subagent](https://code.claude.com/docs/en/sub-agents) is a helper that works in its own context window, with its own instructions and tool access. The documentation points at the best use: operations that produce a lot of output, such as running tests, fetching documentation or reading logs. The verbose output stays in the subagent's context and only the summary comes back to your main conversation."
+          },
+          {
+            "type": "paragraph",
+            "text": "The example in the docs is the one I would copy: use a subagent to run the test suite and report only the failing tests with their error messages. My portfolio's full check builds the site and runs browser tests across several screens, which is a lot of output I do not need to read when everything passes."
+          },
+          {
+            "type": "paragraph",
+            "text": "There is a cost. A subagent sends its own requests, and those count toward the same usage limits as your main conversation. So I use one when the noise is big, not for every small question."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "mcp",
+        "title": "MCP: reach a tool Claude cannot see",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "MCP, the Model Context Protocol, is an [open standard](https://code.claude.com/docs/en/mcp) that lets Claude Code connect to external tools and data sources. The documentation says to connect a server when you find yourself copying data into chat from another tool, like an issue tracker or a monitoring dashboard."
+          },
+          {
+            "type": "paragraph",
+            "text": "I use it for design. I have the Figma plugin enabled, which lets the assistant read my design file instead of me describing screens in words. That is the situation the docs describe: the information lives in another tool."
+          },
+          {
+            "type": "paragraph",
+            "text": "I keep the list of connected tools short. Every connection is one more thing the assistant can touch, and I only want it to touch what the task needs."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "pick",
+        "title": "Pick by the job",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When I am not sure which one to use, I ask what kind of thing I am trying to say."
           },
           {
             "type": "checklist",
-            "title": "Your routine as an auto-entrepreneur",
+            "title": "Which one for which job",
             "items": [
-              "Register in the national register of auto-entrepreneurs",
-              "Keep a record of every payment you receive",
-              "Declare the turnover you collected, monthly or quarterly",
-              "Pay the tax and the social contribution with each declaration",
-              "Watch the yearly ceiling and the one-client limit below",
-              "Never leave a whole year without a declaration"
+              "A fact or a habit that is true every time: the memory file",
+              "A procedure I repeat in the same order: a skill",
+              "A rule that must never be skipped: a hook",
+              "Noisy work where I only need a summary: a subagent",
+              "Data that lives in another tool: an MCP server"
             ],
-            "done": "Routine set"
-          },
-          {
-            "type": "paragraph",
-            "text": "The last item matters because the law allows removal from the register when no turnover, or a zero turnover, is declared for a whole calendar year, apart from the year you register. The practical advice is dull and it works: keep one simple sheet where every payment is written down on the day it arrives, with the client, the date, the amount and the currency. Your declarations are built from that sheet."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "tax",
-        "title": "The tax, and the 80,000 dirham rule",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The rates are not in the law itself, and the tax office's site would not open for me, so this section comes from a [report in Le Matin](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) on the tax office's 2026 guide. According to that report, the rate is 1% of the turnover collected for services and 0.5% for commercial, industrial and craft activities, and these rates settle your income tax."
-          },
-          {
-            "type": "paragraph",
-            "text": "The same report points to a rule that surprises people. For service providers, if the turnover from one single client goes above 80,000 dirhams in a year, the part above that amount is subject to a 30% withholding, taken by that client. The report says the 200,000 dirham ceiling is therefore not the only limit to watch."
-          },
-          {
-            "type": "paragraph",
-            "text": "I think this is the most overlooked rule for developers, because many of us end up with one large client. If that is you, ask your accountant how it applies before you sign a contract that depends on one customer."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "invoices",
-        "title": "Invoices",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "An invoice should let a client understand what they are paying for and let you prove what you received. As practical advice, not as a legal checklist, I put these on every invoice: my name and activity, my registration details, the client's name, the date, a number, a description of the work, the amount, the currency and how to pay."
-          },
-          {
-            "type": "paragraph",
-            "text": "The legally required mentions are a question for your accountant. I could not source an official list, so I am not going to invent one."
-          },
-          {
-            "type": "paragraph",
-            "text": "Two habits help more than any template. Number your invoices in order without gaps, and say the payment terms on the invoice and in the contract, so nobody has to remember a verbal agreement."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "abroad",
-        "title": "Getting paid from abroad",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Clients abroad change a few practical things: the currency, the fees and the delay. Agree on those before you start. Decide who pays the transfer fees, which currency the invoice is in, and when the payment is due."
-          },
-          {
-            "type": "paragraph",
-            "text": "A project like [Theo Hartley Bus Tours](/work/theo-hartley-bus-tours/) shows why this matters. Its photo shop sells files by email, so a buyer can be in any country, and the question \"who pays me, and in which currency\" comes with the first order."
-          },
-          {
-            "type": "paragraph",
-            "text": "I will not state rules on foreign income, currency exchange or reporting, because I could not source them from an official page. Ask your bank how it treats payments from abroad and what documents it wants, and ask your accountant how to declare them. Keep every invoice and every payment confirmation."
+            "done": "Chosen"
           }
         ]
       },
       {
         "type": "section",
         "id": "limits",
-        "title": "When the status stops fitting",
+        "title": "What I have not set up, and what I would do first",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Press coverage of the tax office's guide says that exceeding the ceilings once does not end the status straight away. The law also says that moving to a company status ends your place in the register. According to that report, the regime stays in place unless the limits are exceeded for two consecutive years, after which you move to another tax regime, unless you choose one of the simplified options yourself."
+            "text": "To keep this honest: I have no hooks in my user settings and no custom subagents. My memory file is short, and my notes folder is a notebook that I check before I trust it. If I had to improve one thing this week, I would add the file-protection hook, because it turns a piece of advice I already believe into a rule that cannot be skipped."
           },
           {
             "type": "paragraph",
-            "text": "A good sign that you have outgrown it is the moment you want to hire someone, work with partners, or take on projects bigger than the ceiling allows. At that point you are looking at a company, and the right person to talk to is an accountant."
+            "text": "The general rule I take from the docs is to start with the cheapest tool that is strong enough. Most of what people put into skills is really a fact that fits in a memory file. And a memory-file rule that must never be broken belongs in a hook."
           }
         ]
       },
@@ -903,19 +900,19 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "**Do I have to register in the commercial register?** No. The law exempts auto-entrepreneurs from it."
+            "text": "**Where does CLAUDE.md go?** In ~/.claude/CLAUDE.md for all your projects, and in ./CLAUDE.md or ./.claude/CLAUDE.md for the rules your team shares."
           },
           {
             "type": "paragraph",
-            "text": "**Can I work for clients abroad?** The law does not say anything about the location of your clients, and the ceiling counts the money collected. Ask your bank and your accountant how payments from abroad are handled."
+            "text": "**How long should it be?** The documentation suggests under about 200 lines per file. Shorter and more specific is better, because long files cost context and reduce how well the instructions are followed."
           },
           {
             "type": "paragraph",
-            "text": "**Is the ceiling really 200,000 dirhams for services?** The law as published in 2015 says so, and a press report on the 2026 guide gives the same figure. Check the current text, because laws change."
+            "text": "**What is the difference between a skill and a subagent?** A skill is instructions that Claude follows inside your conversation. A subagent is a separate worker with its own context, used to keep noisy work away from your main conversation."
           },
           {
             "type": "paragraph",
-            "text": "**Is this the same as a company?** No. It is an individual status, with the lighter rules and the limits that come with it."
+            "text": "**Can a memory file stop Claude from doing something?** Not reliably. It is context, not enforced configuration. To block an action every time, use a hook."
           }
         ]
       },
@@ -926,24 +923,24 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Checked on 12 December 2026: the official text of [Law 114-13 on the status of the auto-entrepreneur](https://adala.justice.gov.ma/api/uploads/2024/05/07/Loi%20Relative%20au%20statut%20de%20l%E2%80%99auto-entrepreneur-1715071318209.pdf) on the Ministry of Justice portal, and a [Le Matin report](https://lematin.ma/economie/auto-entrepreneur-ce-que-prevoit-le-regime-fiscal-en-2026/361537) of 19 August 2026 on the tax office's guide. The tax office's own site would not open for me, so the rates and the 80,000 dirham rule come from the press report. I did not source the ICE requirement, invoice mentions or foreign exchange rules, so they are left out."
+            "text": "Checked on 12 December 2026, all from the official Claude Code documentation: [memory](https://code.claude.com/docs/en/memory), [hooks guide](https://code.claude.com/docs/en/hooks-guide), [skills](https://code.claude.com/docs/en/skills), [subagents](https://code.claude.com/docs/en/sub-agents) and [MCP](https://code.claude.com/docs/en/mcp). Features change, so check the docs before you rely on a detail."
           },
           {
             "type": "paragraph",
-            "text": "This is not tax or legal advice. If you are deciding on your status, talk to an accountant, and if you want to compare notes on working independently as a developer, [reach me](/contact/)."
+            "text": "If you are setting this up for your own projects and want to compare notes, [reach me](/contact/)."
           }
         ]
       }
     ],
-    "minutes": 6
+    "minutes": 7
   },
   {
-    "slug": "accessibility-testing-the-way-people-use-a-site",
-    "title": "Accessible by default: testing the way people use a site",
-    "category": "Accessibility",
+    "slug": "stop-vibe-coding-plan-for-side-projects",
+    "title": "Stop vibe coding: a plan for clean side projects",
+    "category": "Process",
     "topic": "process",
-    "date": "2026-12-12",
-    "excerpt": "How to test a website the way real people use it: keyboard, zoom, contrast, screen reader, touch targets and automated checks, and what each one misses.",
+    "date": "2026-07-10",
+    "excerpt": "A plan for side projects with an AI assistant: write the spec first, keep tasks small, test before merging, read every diff and scan for security holes.",
     "sample": false,
     "body": [
       {
@@ -953,188 +950,191 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Most accessibility testing is a handful of checks you can do in ten minutes with no special tools: use only the keyboard, zoom the page, look at contrast, listen to the page with a screen reader, and check the size of the buttons. Then run an automated scan to catch the repetitive mistakes. The W3C is clear that [tools cannot do it all](https://www.w3.org/WAI/test-evaluate/tools/): some checks cannot be automated and need a person."
+            "text": "Vibe coding is fine for a demo you will throw away. For a side project you want to keep, it gets expensive fast. The fix is not to stop using an AI assistant. It is to put a plan around it: write down what you are building before you prompt, keep each task small, run tests before anything is merged, read every diff, and scan for security problems."
           },
           {
             "type": "paragraph",
-            "text": "So you need both, and the order matters. Do the human checks first, because they tell you whether the page works. The scan tells you whether you forgot something obvious."
+            "text": "This is the plan I follow, and the reason behind each step. None of it is complicated. The hard part is doing it when the assistant is fast and the screen already looks right."
           }
         ]
       },
       {
         "type": "section",
-        "id": "start",
-        "title": "Start with the checks anyone can do",
+        "id": "what",
+        "title": "What vibe coding is, and where it works",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "The W3C's [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/) page is a good first review. It starts with simple things: the page title, text alternatives for images, contrast, resizing text, and keyboard access with a visible focus. None of it needs a specialist."
+            "text": "The term was coined in February 2025 by Andrej Karpathy. It describes a way of working where you accept what the assistant writes without reading it closely and steer with follow-up prompts, instead of reviewing the code ([Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) has a short summary)."
           },
           {
             "type": "paragraph",
-            "text": "I follow the same spirit. Before running anything automated, use the page the way a person with a keyboard, a small screen or a screen reader would. The rest of this post is that routine, in the order I recommend."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "keyboard",
-        "title": "1. Use only the keyboard",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "WCAG asks that all functionality is [operable through a keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), and that the keyboard focus indicator is [visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html). The check is easy to describe and surprisingly revealing: put the mouse aside and use the page with Tab, Shift and Tab, Enter, Space, Escape and the arrow keys."
-          },
-          {
-            "type": "checklist",
-            "title": "What to look for with the keyboard",
-            "items": [
-              "Can I reach every link, button and field?",
-              "Can I always see where the focus is?",
-              "Does the order of the focus make sense?",
-              "Can I open and close menus and dialogs, and get out of them?",
-              "Is there a way to skip the menu and reach the content?"
-            ],
-            "done": "Keyboard checked"
+            "text": "I have no problem with that for a weekend experiment. If the code will be deleted on Monday, speed matters more than structure. My problem starts when a throwaway turns into something real and nobody can explain how it works, including me."
           },
           {
             "type": "paragraph",
-            "text": "My own site's accessibility statement says links, buttons and fields can be reached with the keyboard and show a solid outline, and that a skip link comes first on every page. Those claims are only worth something if they are tested the way I just described, because a statement that nobody tests is only a promise."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "zoom",
-        "title": "2. Zoom the page, and shrink the screen",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Two criteria cover this. [Resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) asks that text can be enlarged up to 200 percent without loss of content or functionality. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) asks that content works without scrolling in two directions at a width of 320 CSS pixels, which the W3C notes is equivalent to a 1280 pixel wide window at 400% zoom."
-          },
-          {
-            "type": "paragraph",
-            "text": "In practice: zoom the browser to 200%, then 400%, and make the window narrow. Does text get cut off? Do buttons overlap? Does a menu become unusable? These are the problems that make a page impossible to read for someone who needs large text."
-          },
-          {
-            "type": "paragraph",
-            "text": "[Halfway](/work/halfway/), a café ordering site, is the kind of project where this matters: guests order from their phone, in English, French or Arabic, so a narrow screen is the normal case, not the edge case."
-          },
-          {
-            "type": "paragraph",
-            "text": "My portfolio's browser tests run on a phone 320 pixels wide and with the browser's text size doubled, so these checks run on every change, not only when I remember."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "contrast",
-        "title": "3. Look at contrast",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Contrast is measurable, which makes it the easiest check to make objective. WCAG asks for a ratio of at least 4.5 to 1 for normal text and 3 to 1 for large text ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html))."
-          },
-          {
-            "type": "paragraph",
-            "text": "Check text against the background it actually sits on, including text over photos, grey captions and the text on buttons. Check each theme separately: a colour that passes in the dark theme can fail in the light one. I go through the numbers in [my post on interfaces and AI assistants](/blog/beautiful-interfaces-with-an-ai-assistant/), including the orange that needed a different value in each theme."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "reader",
-        "title": "4. Listen to the page with a screen reader",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "This is the check people skip, because it feels unfamiliar. You do not need to become an expert to learn a lot from it. [NVDA](https://www.nvaccess.org/) is a free screen reader for Windows, and phones and computers usually include their own."
-          },
-          {
-            "type": "paragraph",
-            "text": "Close your eyes, or turn the screen off, and listen. Does the page have a sensible title? Are the headings in an order that makes the page understandable? Do the links say where they go, or do you hear \"click here\" five times? Does each button and form field have a name? Does an image have a description that means something?"
-          },
-          {
-            "type": "paragraph",
-            "text": "A word of caution about limits. A test by a sighted developer is not the same as the experience of someone who relies on a screen reader. My site's accessibility statement says it has not yet been tested with every screen reader and device, and I would rather say that than imply more."
-          }
-        ]
-      },
-      {
-        "type": "section",
-        "id": "touch",
-        "title": "5. Check the size of touch targets",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "WCAG 2.2 added a minimum size for targets: at least 24 by 24 CSS pixels for pointer inputs, with exceptions, such as when undersized targets have enough space around them ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html))."
-          },
-          {
-            "type": "paragraph",
-            "text": "On a phone, a small link in a crowded list is a real problem for people with limited dexterity and for anyone walking or holding the phone with one hand. Tap everything on a real phone. My own tests also check tap target and input sizes, so a button that shrinks by accident fails the check."
+            "text": "GitHub describes the same pattern in its write-up on [spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/): you describe a goal, get code back, and it looks right but does not quite work. It says this approach can be great for quick prototypes and is less reliable for serious applications or existing codebases, and that the issue is not the assistant's ability but our approach. I agree with that framing, and it is the one I build on."
           }
         ]
       },
       {
         "type": "quote",
-        "text": "Automation finds the obvious.",
-        "accent": "People find the rest."
+        "text": "Treat the assistant like a literal-minded colleague,",
+        "accent": "not like a search box."
       },
       {
         "type": "section",
-        "id": "auto",
-        "title": "6. Run automated checks, and know their limits",
+        "id": "spec",
+        "title": "1. Write the spec before the prompt",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Automated checks are fast and they never get tired. They find missing alt attributes, low contrast, missing form labels and invalid structure in seconds, on every page. My portfolio's browser tests run an automated accessibility engine in both themes, and a test fails on any console or script error."
+            "text": "A spec is a short page that says what the thing should do and what it should not do. It is not a design document. It is something you can check the result against."
           },
           {
             "type": "paragraph",
-            "text": "But they cannot judge meaning. A tool can see that an image has alt text, and cannot tell you the text is useless. It can see that a heading exists, and cannot tell whether the order helps. It cannot decide whether the focus order feels natural. That is why the W3C says some checks cannot be automated."
+            "text": "GitHub's open source toolkit, Spec Kit, splits the work into phases: specify, plan, tasks, implement. The rule I like most is that you do not move to the next phase until the current one is validated. I do not need the whole toolkit for a side project, but I keep the order: what and why first, how second."
+          },
+          {
+            "type": "code",
+            "filename": "spec.md",
+            "code": "Goal: a visitor can hold a seat on a departure.\nOut of scope: payments, accounts, refunds.\nDone when:\n- a held seat expires on its own\n- two people cannot hold the same seat\n- the page still works with no scripts"
           },
           {
             "type": "paragraph",
-            "text": "The way I use them: automation as a safety net that runs every time, and the human checks above as the real test."
+            "text": "Writing it forces me to decide things I would otherwise leave to the assistant, like what happens when two people reach for the same seat at the same moment. Those are the decisions that turn into bugs later, and an assistant will happily pick an answer for you if you do not."
+          },
+          {
+            "type": "paragraph",
+            "text": "On the [habit tracker](/work/habit-tracker/), which is still in planning and not released, I wrote the principles first, long-term progress and no guilt, before any code existed. That page is the first thing an assistant will read when I start building."
+          },
+          {
+            "type": "paragraph",
+            "text": "A spec also gives you something to go back to. When the assistant drifts, you do not argue with it. You point at the spec, fix the spec if it was wrong, and ask again."
           }
         ]
       },
       {
         "type": "section",
-        "id": "routine",
-        "title": "A routine you can repeat",
+        "id": "small",
+        "title": "2. Keep tasks small",
         "blocks": [
+          {
+            "type": "paragraph",
+            "text": "One task is one change I can read in a few minutes. \"Add a seat hold that expires after 48 hours\" is a task. \"Build the booking system\" is not. GitHub's description of the tasks phase says the same thing: small, reviewable chunks that each solve a specific piece of the puzzle."
+          },
+          {
+            "type": "paragraph",
+            "text": "Small tasks make the assistant's mistakes small too. They also give me a clean place to stop. If a task goes wrong, I throw it away and write a better description, instead of arguing with a long conversation that has already gone off track."
+          },
+          {
+            "type": "paragraph",
+            "text": "The trade-off is real: small tasks mean more round trips, more commits and more reading. I accept that, because a long run that I cannot review is the slow option in the end."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "tests",
+        "title": "3. Tests before merging",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "I do not merge code because it looks right. An assistant will often write code that looks right and does not work, which is exactly the pattern GitHub describes. A test does not care how confident the code looks."
+          },
+          {
+            "type": "paragraph",
+            "text": "On my portfolio, one command, npm run check, runs type checking, lint, unit tests, a build, an SEO check and the browser tests across several screens. A browser test fails on any console or script error. That is a lot for a personal site, and it is the reason I can let an assistant touch it without holding my breath."
+          },
+          {
+            "type": "paragraph",
+            "text": "Ask for the test first, run it, and watch it fail. Then write the code and watch it pass. A test you have never seen fail may not be testing anything. And when the assistant writes the tests, read them the way you read the code."
+          },
+          {
+            "type": "paragraph",
+            "text": "Tests cost time to write and to keep. For a one-evening toy they are not worth it. For anything you plan to keep, they are the cheapest insurance you have."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "diff",
+        "title": "4. Read every diff",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Reading the diff is the step people skip, and it is the step that makes the others work. I read what changed before I accept it, line by line, the way I would read a colleague's pull request."
+          },
           {
             "type": "checklist",
-            "title": "The ten-minute accessibility check",
+            "title": "What I look for in a diff",
             "items": [
-              "Use the page with the keyboard only",
-              "Zoom to 200% and 400%, and narrow the window",
-              "Check text contrast in every theme",
-              "Listen to the page with a screen reader",
-              "Tap everything on a real phone",
-              "Run the automated scan and fix what it finds"
+              "Files I did not ask it to touch",
+              "Code that was deleted, not only added",
+              "New packages I do not recognise",
+              "Keys, tokens or addresses written straight into the code",
+              "Tests that were changed to make them pass"
             ],
-            "done": "Routine done"
+            "done": "Diff read"
           },
           {
             "type": "paragraph",
-            "text": "Do it for the pages that matter most first: the home page, the main way to buy or book, and the contact form. A short check on the key path teaches you more than a long audit of everything at once."
+            "text": "The last item matters most. An assistant that is stuck can make a failing test pass by changing the test instead of the code. If a test changed, I want to know why before I accept anything."
+          },
+          {
+            "type": "paragraph",
+            "text": "This is also where you learn your own project. If I cannot explain a change in one sentence, I do not merge it. Either I ask the assistant to explain, or I ask for a simpler version."
           }
         ]
       },
       {
         "type": "section",
-        "id": "limits",
-        "title": "What this does not replace",
+        "id": "security",
+        "title": "5. Scan for security holes",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "None of this replaces an audit by specialists or testing with disabled people. My own site's statement says it targets WCAG 2.2 level AA, that this is my own assessment, and that it has not been audited by an outside organisation. You can read that on my [accessibility page](/accessibility/). I think that kind of plain statement of limits is part of accessibility too."
+            "text": "Working code is not the same as safe code. Veracode tested more than 100 large language models across four programming languages and found that 45 percent of the code samples failed its security tests and introduced vulnerabilities from the OWASP Top 10 ([Veracode's report summary](https://www.veracode.com/blog/genai-code-security-report/))."
           },
           {
             "type": "paragraph",
-            "text": "Treat these checks as the floor, not the ceiling. They catch the problems that stop people at the door, and they make a later audit cheaper and faster."
+            "text": "Read that number with care. It comes from Veracode's own benchmark, it is not a measure of all AI-written code, and Veracode sells security tools. But the direction is what I take from it: an assistant that produces code that runs has told you nothing about whether the code is safe."
+          },
+          {
+            "type": "paragraph",
+            "text": "My routine is short. I run a dependency audit, I run the security rules in my linter, and I check by hand every place where outside input enters the app: forms, addresses in the URL, uploads. The [OWASP Top 10](https://owasp.org/Top10/) is a good list of what to look for in those places."
+          },
+          {
+            "type": "paragraph",
+            "text": "None of this replaces a proper review if real money or personal data is involved. It catches the common mistakes before they ship."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "cost",
+        "title": "What this costs, and when to skip it",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "I expect this plan to be slower in the first hour and calmer after that, because you stop fixing things you never understood. I have not measured it, so take that as my opinion, not data."
+          },
+          {
+            "type": "paragraph",
+            "text": "Skip the plan for a one-evening demo, a script you will run once, or anything you are going to delete. Keep it for anything with users, money, personal data or your name on it."
+          },
+          {
+            "type": "checklist",
+            "title": "A first week plan",
+            "items": [
+              "Write one page: the goal, what is out of scope, and how you will know it is done",
+              "Split it into tasks you can read in five minutes",
+              "Write the test first and watch it fail",
+              "Read the diff before you accept it",
+              "Run the audit and check every place where input enters",
+              "Commit after each task that passes"
+            ],
+            "done": "Plan ready"
           }
         ]
       },
@@ -1145,19 +1145,19 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "**Where do I start if I have no time?** With the keyboard. Ten minutes of Tab will show you more than most reports."
+            "text": "**Is vibe coding always a bad idea?** No. It is a fast way to explore an idea you will throw away. It becomes a problem when the result is kept without being understood."
           },
           {
             "type": "paragraph",
-            "text": "**Is an automated tool enough?** No. The W3C says some checks cannot be automated. Use a tool as a safety net and a person for the rest."
+            "text": "**Do I need a special tool for spec-driven development?** No. GitHub's Spec Kit is one open source option and it works with several assistants, but a plain text file kept in the repository is enough to start."
           },
           {
             "type": "paragraph",
-            "text": "**Do I need to buy a screen reader?** Not to start. NVDA is free on Windows, and many phones and computers have one built in."
+            "text": "**Can the assistant write the tests?** Yes, and it is a good use of it. Read them like code, and watch each one fail before you trust it."
           },
           {
             "type": "paragraph",
-            "text": "**Which standard should I aim for?** WCAG 2.2 level AA is the usual target, and it is the one my site aims for."
+            "text": "**How do I know the code is safe?** You do not, from reading alone. Run audits and scans, and check how input is handled yourself."
           }
         ]
       },
@@ -1168,15 +1168,15 @@
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Checked on 12 December 2026, all from W3C pages and NV Access: [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/), and the WCAG 2.2 Understanding pages for [keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html), [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) and [contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). NVDA is described as free on the [NV Access site](https://www.nvaccess.org/)."
+            "text": "Checked on 12 December 2026: [Veracode, 2025 GenAI Code Security Report summary](https://www.veracode.com/blog/genai-code-security-report/), [GitHub blog on spec-driven development](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/), [Vibe coding on Wikipedia](https://en.wikipedia.org/wiki/Vibe_coding) and the [OWASP Top 10](https://owasp.org/Top10/)."
           },
           {
             "type": "paragraph",
-            "text": "This post is a practical guide, not a legal or audit document. If you want to compare notes on testing a site, [reach me](/contact/)."
+            "text": "If you are building a side project with an assistant and want to compare notes, [reach me](/contact/)."
           }
         ]
       }
     ],
-    "minutes": 6
+    "minutes": 7
   }
 ]
